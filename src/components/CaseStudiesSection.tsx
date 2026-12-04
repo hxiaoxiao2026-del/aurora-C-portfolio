@@ -7,6 +7,7 @@ import {
 } from '../data/portfolioData';
 import type { CaseStudy, Lang } from '../types/portfolio';
 import { t } from '../utils/pmmCalculators';
+import { ProgressiveImage } from './ProgressiveImage';
 
 interface CaseStudiesSectionProps {
   lang: Lang;
@@ -36,10 +37,10 @@ function CaseImage({
   }
 
   return (
-    <img
+    <ProgressiveImage
       src={study.image}
       alt={t(study.imageAlt, lang)}
-      referrerPolicy="no-referrer"
+      darkSurface={study.imageDarkBg}
       onError={() => setFailed(true)}
       className={`h-full w-full transition-transform duration-300 ease-out group-hover:scale-[1.02] ${
         study.imageFit === 'contain'

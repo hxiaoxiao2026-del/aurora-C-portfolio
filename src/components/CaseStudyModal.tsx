@@ -22,6 +22,14 @@ export function CaseStudyModal({
   const scrollBodyRef = useRef<HTMLDivElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
 
+  const currentIdx = study ? allStudies.findIndex((item) => item.id === study.id) : -1;
+  const prevStudy =
+    currentIdx >= 0
+      ? allStudies[(currentIdx - 1 + allStudies.length) % allStudies.length]
+      : null;
+  const nextStudy =
+    currentIdx >= 0 ? allStudies[(currentIdx + 1) % allStudies.length] : null;
+
   useEffect(() => {
     if (!study) return;
     closeButtonRef.current?.focus();
@@ -29,6 +37,12 @@ export function CaseStudyModal({
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         onClose();
+      } else if (event.key === 'ArrowRight' && nextStudy) {
+        event.preventDefault();
+        onSelectCase(nextStudy);
+      } else if (event.key === 'ArrowLeft' && prevStudy) {
+        event.preventDefault();
+        onSelectCase(prevStudy);
       }
     };
     const originalOverflow = document.body.style.overflow;
@@ -38,7 +52,7 @@ export function CaseStudyModal({
       document.body.style.overflow = originalOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [study, onClose]);
+  }, [study, onClose, onSelectCase, prevStudy, nextStudy]);
 
   useEffect(() => {
     if (!study) return;
@@ -49,14 +63,6 @@ export function CaseStudyModal({
   }, [study?.id]);
 
   if (!study) return null;
-
-  const currentIdx = allStudies.findIndex((item) => item.id === study.id);
-  const prevStudy =
-    currentIdx >= 0
-      ? allStudies[(currentIdx - 1 + allStudies.length) % allStudies.length]
-      : null;
-  const nextStudy =
-    currentIdx >= 0 ? allStudies[(currentIdx + 1) % allStudies.length] : null;
 
   const handleBodyScroll = () => {
     const el = scrollBodyRef.current;
@@ -308,6 +314,9 @@ export function CaseStudyModal({
 
             <span className="font-mono text-xs text-zinc-500 tabular-nums">
               {String(currentIdx + 1).padStart(2, '0')} / {String(allStudies.length).padStart(2, '0')}
+              <span className="ml-2.5 hidden text-zinc-400 sm:inline">
+                {lang === 'zh' ? '· ←/→ 切换 · ESC 关闭' : '· ←/→ Switch · ESC Close'}
+              </span>
             </span>
 
             <button

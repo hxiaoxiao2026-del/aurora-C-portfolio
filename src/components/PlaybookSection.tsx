@@ -1,4 +1,4 @@
-import { useState, type KeyboardEvent } from 'react';
+import { useRef, useState, type KeyboardEvent } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { OPERATING_PHASES, UI_COPY } from '../data/portfolioData';
 import type { Lang } from '../types/portfolio';
@@ -10,6 +10,15 @@ interface PlaybookSectionProps {
 
 export function PlaybookSection({ lang }: PlaybookSectionProps) {
   const [activePhaseId, setActivePhaseId] = useState<string>(OPERATING_PHASES[0].id);
+  const tablistRef = useRef<HTMLDivElement | null>(null);
+
+  const selectPhaseWithScrollGuard = (nextId: string) => {
+    setActivePhaseId(nextId);
+    const rect = tablistRef.current?.getBoundingClientRect();
+    if (rect && rect.top < 72) {
+      tablistRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   const activeIndex = Math.max(
     0,
@@ -56,9 +65,10 @@ export function PlaybookSection({ lang }: PlaybookSectionProps) {
 
         {/* 4-Phase Interactive Selector */}
         <div
+          ref={tablistRef}
           role="tablist"
           aria-label={lang === 'zh' ? '产品营销四步操盘体系' : '4-Phase Product Marketing Playbook'}
-          className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-10 grid scroll-mt-24 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
         >
           {OPERATING_PHASES.map((phase, idx) => {
             const isSelected = phase.id === activePhase.id;
@@ -179,8 +189,8 @@ export function PlaybookSection({ lang }: PlaybookSectionProps) {
             </span>
             <button
               type="button"
-              onClick={() => setActivePhaseId(nextPhase.id)}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-700 whitespace-nowrap transition-colors hover:bg-zinc-100 hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+              onClick={() => selectPhaseWithScrollGuard(nextPhase.id)}
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-700 whitespace-nowrap transition-colors active:scale-[0.985] hover:bg-zinc-100 hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
             >
               <span>
                 {lang === 'zh' ? '下一阶段：' : 'Next Phase: '}

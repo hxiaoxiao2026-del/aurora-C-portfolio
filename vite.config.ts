@@ -26,6 +26,11 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+          // Prune unreferenced raw upload copies from dist/ so GitHub Pages deploys only lean optimized assets.
+          const distRawUploads = path.resolve(distDir, 'assets/aistudio');
+          if (fs.existsSync(distRawUploads)) {
+            fs.rmSync(distRawUploads, {recursive: true, force: true});
+          }
         },
       },
     ],

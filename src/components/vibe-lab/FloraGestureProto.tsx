@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Play, Volume2 } from 'lucide-react';
+import { Loader2, Play, Volume2 } from 'lucide-react';
 import type { Lang } from '../../types/portfolio';
 import { assetUrl, t } from '../../utils/pmmCalculators';
 import { AgentTransferBar, ProtoBriefStrip } from './ProtoBriefStrip';
@@ -8,10 +8,8 @@ interface FloraGestureProtoProps {
   lang: Lang;
 }
 
-const VIDEO_WEBM = assetUrl('/assets/aistudio/flora-gesture.webm');
-const VIDEO_H264 = assetUrl('/assets/aistudio/flora-gesture-h264.mp4');
-const VIDEO_ORIGINAL = assetUrl('/assets/aistudio/98919a01ee5357019b6aeb4d7be58e33_5defa2f7.mp4');
-const VIDEO_POSTER = assetUrl('/assets/aistudio/image_6b499d94.png');
+const VIDEO_FAST_MP4 = assetUrl('/assets/opt/flora-fast.mp4');
+const VIDEO_POSTER = assetUrl('/assets/opt/flora-poster.webp');
 
 const VIDEO_CHAPTERS = [
   {
@@ -48,16 +46,52 @@ const VIDEO_CHAPTERS = [
 
 export function FloraGestureProto({ lang }: FloraGestureProtoProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const pendingSeekRef = useRef<number | null>(null);
   const [activeChapterId, setActiveChapterId] = useState<string>('peony');
   const [playbackRate, setPlaybackRate] = useState<1 | 0.75>(1);
+  const [hasStarted, setHasStarted] = useState<boolean>(false);
+  const [isBuffering, setIsBuffering] = useState<boolean>(false);
+
+  const playFromOverlay = () => {
+    const el = videoRef.current;
+    if (!el) return;
+    setHasStarted(true);
+    setIsBuffering(el.readyState < 3);
+    el.playbackRate = playbackRate;
+    void el.play().catch(() => {
+      setIsBuffering(false);
+    });
+  };
 
   const handleJump = (id: string, time: number) => {
     setActiveChapterId(id);
+    setHasStarted(true);
     const el = videoRef.current;
     if (!el) return;
-    el.currentTime = time;
     el.playbackRate = playbackRate;
-    void el.play().catch(() => {});
+    if (el.readyState >= 1) {
+      el.currentTime = time;
+      setIsBuffering(el.readyState < 3);
+      void el.play().catch(() => {
+        setIsBuffering(false);
+      });
+    } else {
+      pendingSeekRef.current = time;
+      setIsBuffering(true);
+      el.load();
+      void el.play().catch(() => {});
+    }
+  };
+
+  const handleLoadedMetadata = () => {
+    const el = videoRef.current;
+    if (!el || pendingSeekRef.current === null) return;
+    el.currentTime = pendingSeekRef.current;
+    el.playbackRate = playbackRate;
+    pendingSeekRef.current = null;
+    void el.play().catch(() => {
+      setIsBuffering(false);
+    });
   };
 
   const handleRateChange = (rate: 1 | 0.75) => {
@@ -167,10 +201,17 @@ export function FloraGestureProto({ lang }: FloraGestureProtoProps) {
             <video
               ref={videoRef}
               poster={VIDEO_POSTER}
-              controls
+              controls={hasStarted}
               playsInline
               preload="metadata"
+              onLoadedMetadata={handleLoadedMetadata}
               onTimeUpdate={handleTimeUpdate}
+              onWaiting={() => setIsBuffering(true)}
+              onCanPlay={() => setIsBuffering(false)}
+              onPlaying={() => {
+                setHasStarted(true);
+                setIsBuffering(false);
+              }}
               aria-label={
                 lang === 'zh'
                   ? 'FLORA 手势隔空控制花朵开合实拍演示视频'
@@ -178,10 +219,41 @@ export function FloraGestureProto({ lang }: FloraGestureProtoProps) {
               }
               className="h-full w-full object-contain"
             >
-              <source src={VIDEO_WEBM} type="video/webm" />
-              <source src={VIDEO_H264} type="video/mp4" />
-              <source src={VIDEO_ORIGINAL} type="video/mp4" />
+              <source src={VIDEO_FAST_MP4} type="video/mp4" />
             </video>
+
+            {!hasStarted && (
+              <button
+                type="button"
+                onClick={playFromOverlay}
+                aria-label={
+                  lang === 'zh'
+                    ? '播放 FLORA 手势隔空控花 28 秒实拍演示'
+                    : 'Play 28-second FLORA hand-gesture live demo'
+                }
+                className="group/play absolute inset-0 flex cursor-pointer items-center justify-center bg-black/25 transition-colors duration-200 hover:bg-black/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80"
+              >
+                <span className="inline-flex items-center gap-2.5 rounded-xl border border-white/25 bg-zinc-950/85 px-5 py-3 text-sm font-medium text-white shadow-2xl backdrop-blur-md transition-transform duration-150 group-hover/play:scale-[1.03] group-active/play:scale-[0.98]">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-zinc-950">
+                    <Play className="ml-0.5 h-4 w-4 fill-current" aria-hidden="true" />
+                  </span>
+                  <span>
+                    {lang === 'zh' ? '播放 28 秒手势实拍演示' : 'Play 28s Live Gesture Demo'}
+                  </span>
+                </span>
+              </button>
+            )}
+
+            {isBuffering && (
+              <div
+                role="status"
+                aria-live="polite"
+                className="pointer-events-none absolute top-3.5 right-3.5 inline-flex items-center gap-2 rounded-lg border border-white/15 bg-zinc-950/85 px-3 py-1.5 text-xs font-medium text-zinc-200 backdrop-blur-sm"
+              >
+                <Loader2 className="h-3.5 w-3.5 animate-spin text-blue-400" aria-hidden="true" />
+                <span>{lang === 'zh' ? '视频缓冲中...' : 'Buffering...'}</span>
+              </div>
+            )}
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#0C0C0F] px-4 py-3 text-xs text-zinc-300">
             <span className="font-mono text-[11px] text-zinc-400">

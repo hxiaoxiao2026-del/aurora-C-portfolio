@@ -219,7 +219,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       zh: '联宣沉淀 1,000 万+ PV；更关键的是上市后主动复盘 4 处体验预期差，把用户的「验证成本」压到 3 秒。',
       en: 'Generated 10M+ co-branded PV, then audited 4 real post-launch expectation gaps to cut buyer proof friction down to 3 seconds.',
     },
-    image: assetUrl('/assets/aistudio/image_85a25a93.png'),
+    image: assetUrl('/assets/opt/a810-lead.webp'),
     imageAlt: {
       zh: '70mai A810 4K 旗舰行车记录仪车内前挡实装图',
       en: '70mai A810 4K flagship dashcam installed behind windshield facing modern architecture',
@@ -344,7 +344,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       zh: '用清晰场景梯队切分标准版与 Pro，避免内部互搏，众筹上市登顶品类热卖榜第一。',
       en: 'Cleanly separated Standard vs. Pro tiers on 1.3× a single-SKU budget to prevent cannibalization and hit #1 in category best-sellers.',
     },
-    image: assetUrl('/assets/aistudio/image_1e766073.png'),
+    image: assetUrl('/assets/opt/doorbell-4pro.webp'),
     imageAlt: {
       zh: '小米智能门铃 4 Pro 超清双摄智能安防主视觉',
       en: 'Xiaomi Smart Doorbell 4 Pro dual-camera studio hero visual',
@@ -456,7 +456,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       zh: '在 ¥149 红海价格战中算清毛利安全区，并用单一视觉记忆点打穿同质化竞争、带动水粮联购。',
       en: 'Modeled safe launch margins against ¥149 red-ocean rivals and broke through look-alike feeders with one visual hook that lifted bundle adoption.',
     },
-    image: assetUrl('/assets/aistudio/image_e27f6c65.png'),
+    image: assetUrl('/assets/opt/fountain-2.webp'),
     imageAlt: {
       zh: '米家智能宠物饮水机 2 家居人宠互动实景图',
       en: 'Mijia Smart Pet Fountain 2 home lifestyle scene with owner and cat',
@@ -664,7 +664,7 @@ export const SECONDARY_WORKS: SecondaryWorkItem[] = [
       zh: '面对上市提前 1 个月与原 3D 供应商审核受阻，直接对齐小米负责人并紧急切换战略供应商，保质保量完成天猫众筹与海外同步发布。',
       en: 'Resolved vendor 3D quality failure via direct Xiaomi alignment and supplier switch under a 1-month pull-forward, shipping Tmall crowdfunding & Global launch on time.',
     },
-    image: assetUrl('/assets/aistudio/image_7b046365.png'),
+    image: assetUrl('/assets/opt/bw500-outdoor.webp'),
     imageAlt: {
       zh: '小米室外摄像机 BW500 与太阳能板户外安装实景图',
       en: 'Xiaomi Outdoor Camera BW500 with solar panel mounted outdoors under roof eave',
@@ -688,7 +688,7 @@ export const SECONDARY_WORKS: SecondaryWorkItem[] = [
       zh: '主导官网信息架构策划、视觉与开发落地，并首创 4K 影像内容平台，承接 M800《云南色彩之旅》（400 万+ PV）等专题沉淀。',
       en: 'Led site IA, design, and engineering rollout plus a 4K footage hub hosting co-branded campaigns like M800 Yunnan Journey (4M+ PV).',
     },
-    image: assetUrl('/assets/aistudio/image_221bcd83.png'),
+    image: assetUrl('/assets/opt/official-site.webp'),
     imageAlt: {
       zh: '70mai 国内品牌官网与 4K 影像平台界面展示',
       en: '70mai China official website and 4K footage platform showcase',
@@ -716,7 +716,7 @@ export const SECONDARY_WORKS: SecondaryWorkItem[] = [
       zh: '打通消费者、渠道与小米生态三端叙事，统筹全年 17 个电商大促节点与脉冲式品牌事件，并主导 MaiX 品牌 IP 视觉与应用延展。',
       en: 'Aligned consumer, channel, and Xiaomi ecosystem narratives across 17 annual e-commerce nodes and MaiX brand IP extensions.',
     },
-    image: assetUrl('/assets/aistudio/image_8ad55593.png'),
+    image: assetUrl('/assets/opt/maix-ip.webp'),
     imageAlt: {
       zh: '70mai MaiX 品牌 IP 3D 渲染与线框建模视觉',
       en: '70mai MaiX brand IP 3D render and wireframe model visual',
@@ -744,7 +744,7 @@ export const SECONDARY_WORKS: SecondaryWorkItem[] = [
       zh: '服务联合利华（力士/奥妙）、西门子、顺丰、德业、台铃、中远海运、林内等头部品牌，锤炼 15 秒核心卖点穿透力与高级视觉审美。',
       en: 'Delivered pitches and scripts for Unilever, Siemens, SF Express, Deye, and Rinnai—honing 15-second message clarity and visual taste.',
     },
-    image: assetUrl('/assets/aistudio/image_54227945.png'),
+    image: assetUrl('/assets/opt/agency-tvc.webp'),
     imageAlt: {
       zh: '4K 影像与品牌影视实景画面',
       en: 'Cinematic 4K ocean dusk vehicle interior visual frame',

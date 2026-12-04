@@ -1,8 +1,8 @@
-import { useState, type KeyboardEvent } from 'react';
+import { useRef, useState, type KeyboardEvent } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { UI_COPY } from '../data/portfolioData';
 import type { Lang } from '../types/portfolio';
-import { t } from '../utils/pmmCalculators';
+import { assetUrl, t } from '../utils/pmmCalculators';
 import { AgentBoundaryProto } from './vibe-lab/AgentBoundaryProto';
 import { BundleVisualProto } from './vibe-lab/BundleVisualProto';
 import { ConcurrencyRecoveryProto } from './vibe-lab/ConcurrencyRecoveryProto';
@@ -17,6 +17,23 @@ type LabTab = 'agent' | 'flora' | 'pricing' | 'bundle' | 'concurrency';
 
 export function VibeCodingLab({ lang }: VibeCodingLabProps) {
   const [activeTab, setActiveTab] = useState<LabTab>('agent');
+  const tablistRef = useRef<HTMLDivElement | null>(null);
+  const floraPrefetchedRef = useRef<boolean>(false);
+
+  const prefetchFloraPoster = () => {
+    if (floraPrefetchedRef.current) return;
+    floraPrefetchedRef.current = true;
+    const img = new Image();
+    img.src = assetUrl('/assets/opt/flora-poster.webp');
+  };
+
+  const selectTabWithScrollGuard = (nextId: LabTab) => {
+    setActiveTab(nextId);
+    const rect = tablistRef.current?.getBoundingClientRect();
+    if (rect && rect.top < 72) {
+      tablistRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   const tabs: { id: LabTab; num: string; label: string; sub: string }[] = [
     {
@@ -93,9 +110,10 @@ export function VibeCodingLab({ lang }: VibeCodingLabProps) {
 
         {/* Interactive 5-Tab Switcher (Meltkit Hairline Bento Rail) */}
         <div
+          ref={tablistRef}
           role="tablist"
           aria-label={lang === 'zh' ? 'Vibe Coding 交互原型列表' : 'Vibe Coding Interactive Prototypes'}
-          className="mt-8 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5"
+          className="mt-8 grid scroll-mt-24 grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5"
         >
           {tabs.map((tab, idx) => {
             const isActive = activeTab === tab.id;
@@ -108,6 +126,8 @@ export function VibeCodingLab({ lang }: VibeCodingLabProps) {
                 tabIndex={isActive ? 0 : -1}
                 aria-selected={isActive}
                 aria-controls={`panel-${tab.id}`}
+                onMouseEnter={tab.id === 'flora' ? prefetchFloraPoster : undefined}
+                onFocus={tab.id === 'flora' ? prefetchFloraPoster : undefined}
                 onClick={() => setActiveTab(tab.id)}
                 onKeyDown={(e) => handleTabKeyDown(e, idx)}
                 className={`flex min-h-14 flex-col items-start rounded-xl border p-3.5 text-left transition-all duration-150 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
@@ -152,8 +172,8 @@ export function VibeCodingLab({ lang }: VibeCodingLabProps) {
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#0D0D10] px-5 py-3.5 sm:px-8">
             <button
               type="button"
-              onClick={() => setActiveTab(prevTab.id)}
-              className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-zinc-300 whitespace-nowrap transition-colors hover:border-white/30 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+              onClick={() => selectTabWithScrollGuard(prevTab.id)}
+              className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-zinc-300 whitespace-nowrap transition-colors active:scale-[0.985] hover:border-white/30 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
             >
               <ArrowLeft className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
               <span>
@@ -167,8 +187,8 @@ export function VibeCodingLab({ lang }: VibeCodingLabProps) {
 
             <button
               type="button"
-              onClick={() => setActiveTab(nextTab.id)}
-              className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-white/20 bg-white/[0.06] px-3 py-1.5 text-xs font-medium text-white whitespace-nowrap transition-colors hover:border-white hover:bg-white hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+              onClick={() => selectTabWithScrollGuard(nextTab.id)}
+              className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-white/20 bg-white/[0.06] px-3 py-1.5 text-xs font-medium text-white whitespace-nowrap transition-colors active:scale-[0.985] hover:border-white hover:bg-white hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
             >
               <span>
                 {lang === 'zh' ? '下一个原型：' : 'Next: '}

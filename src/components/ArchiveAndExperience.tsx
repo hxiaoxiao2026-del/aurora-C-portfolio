@@ -8,6 +8,7 @@ import {
 } from '../data/portfolioData';
 import type { Lang } from '../types/portfolio';
 import { t } from '../utils/pmmCalculators';
+import { ProgressiveImage } from './ProgressiveImage';
 
 interface ArchiveAndExperienceProps {
   lang: Lang;
@@ -43,7 +44,7 @@ export function ArchiveAndExperience({ lang }: ArchiveAndExperienceProps) {
             {SECONDARY_WORKS.map((item) => (
               <article
                 key={item.id}
-                className="flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200 bg-white"
+                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200 bg-white transition-colors duration-200 hover:border-zinc-300"
               >
                 {item.image && !failedThumbs[item.id] ? (
                   item.imageFit === 'poster' ? (
@@ -52,17 +53,17 @@ export function ArchiveAndExperience({ lang }: ArchiveAndExperienceProps) {
                         item.imageBgClass ?? 'bg-zinc-950'
                       }`}
                     >
-                      <img
+                      <ProgressiveImage
                         src={item.image}
                         alt=""
-                        aria-hidden="true"
-                        referrerPolicy="no-referrer"
+                        ariaHidden
+                        darkSurface
                         className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-2xl brightness-75"
                       />
-                      <img
+                      <ProgressiveImage
                         src={item.image}
                         alt={item.imageAlt ? t(item.imageAlt, lang) : t(item.title, lang)}
-                        referrerPolicy="no-referrer"
+                        darkSurface
                         onError={() =>
                           setFailedThumbs((prev) => ({ ...prev, [item.id]: true }))
                         }
@@ -71,18 +72,18 @@ export function ArchiveAndExperience({ lang }: ArchiveAndExperienceProps) {
                     </div>
                   ) : (
                     <div
-                      className={`aspect-[16/9] w-full overflow-hidden border-b border-zinc-200 ${
+                      className={`relative aspect-[16/9] w-full overflow-hidden border-b border-zinc-200 ${
                         item.imageBgClass ?? 'bg-zinc-950'
                       }`}
                     >
-                      <img
+                      <ProgressiveImage
                         src={item.image}
                         alt={item.imageAlt ? t(item.imageAlt, lang) : t(item.title, lang)}
-                        referrerPolicy="no-referrer"
+                        darkSurface={item.imageBgClass !== 'bg-white'}
                         onError={() =>
                           setFailedThumbs((prev) => ({ ...prev, [item.id]: true }))
                         }
-                        className={`h-full w-full ${
+                        className={`h-full w-full transition-transform duration-300 ease-out group-hover:scale-[1.02] ${
                           item.imageFit === 'contain'
                             ? 'object-contain'
                             : `object-cover ${item.imagePosition ?? 'object-center'}`

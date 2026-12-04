@@ -3,6 +3,7 @@ import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { CANDIDATE, HERO_METRICS, ORIGINAL_URLS, UI_COPY } from '../data/portfolioData';
 import type { Lang } from '../types/portfolio';
 import { assetUrl, t } from '../utils/pmmCalculators';
+import { ProgressiveImage } from './ProgressiveImage';
 
 interface HeroSectionProps {
   lang: Lang;
@@ -58,12 +59,13 @@ export function HeroSection({ lang, onLangChange }: HeroSectionProps) {
         {/* Editorial Typographic Lead + Refined Compact Identity Row */}
         <div className="max-w-5xl">
           <div className="flex items-center gap-3.5">
-            <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full border border-white/15 bg-zinc-200">
+            <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-white/15 bg-zinc-800">
               {!portraitError ? (
-                <img
+                <ProgressiveImage
                   src={assetUrl('/assets/portfolio/portrait.jpg')}
                   alt={lang === 'zh' ? '黄友情（Aurora）头像' : 'Portrait of Aurora Huang'}
-                  referrerPolicy="no-referrer"
+                  darkSurface
+                  priority
                   onError={() => setPortraitError(true)}
                   className="h-full w-full object-cover object-top"
                 />
@@ -131,10 +133,11 @@ export function HeroSection({ lang, onLangChange }: HeroSectionProps) {
           {/* Left Stage: Seamless Dark-Ground M800 Exploded Hardware Visual */}
           <div className="relative flex min-h-[240px] flex-col justify-end overflow-hidden border-b border-white/10 bg-black lg:col-span-5 lg:min-h-[260px] lg:border-r lg:border-b-0">
             {!visualError ? (
-              <img
+              <ProgressiveImage
                 src={assetUrl('/assets/portfolio/m800-exploded.webp')}
                 alt={t(UI_COPY.hero.bentoCaptionTitle, lang)}
-                referrerPolicy="no-referrer"
+                darkSurface
+                priority
                 onError={() => setVisualError(true)}
                 className="absolute inset-0 h-full w-full object-contain object-center px-3 pt-3 pb-16"
               />
