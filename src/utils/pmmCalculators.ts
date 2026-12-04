@@ -200,3 +200,191 @@ export function buildMailtoHref(form: ContactFormData, lang: Lang): string {
     bodyLines.join('\n'),
   )}`;
 }
+
+export interface ConversionDeltaResult {
+  relativeChangePct: number;
+  formattedDelta: string;
+  outcomeTone: 'positive' | 'warning';
+}
+
+/**
+ * Computes exact relative change (%) between revised and baseline first-month
+ * PDP conversion, bounce, or dwell-time metrics and classifies outcome polarity.
+ */
+export function computeConversionDelta(
+  revisedValue: number,
+  baselineValue: number,
+  metricKind: 'cvr' | 'bounce' | 'dwell_positive' | 'dwell_negative',
+): ConversionDeltaResult {
+  if (!Number.isFinite(baselineValue) || baselineValue <= 0 || !Number.isFinite(revisedValue)) {
+    return {
+      relativeChangePct: 0,
+      formattedDelta: '0.00%',
+      outcomeTone: 'warning',
+    };
+  }
+
+  const scaledRevised = Math.round(revisedValue * 1000);
+  const scaledBaseline = Math.round(baselineValue * 1000);
+  const rawPct = ((scaledRevised - scaledBaseline) / scaledBaseline) * 100;
+  const relativeChangePct =
+    (Math.sign(rawPct) * Math.round(Math.abs(rawPct) * 100)) / 100;
+  const sign = relativeChangePct > 0 ? '+' : '';
+  const formattedDelta = `${sign}${relativeChangePct.toFixed(2)}%`;
+
+  let outcomeTone: 'positive' | 'warning' = 'positive';
+  if (metricKind === 'cvr') {
+    outcomeTone = relativeChangePct >= 0 ? 'positive' : 'warning';
+  } else if (metricKind === 'bounce') {
+    outcomeTone = relativeChangePct <= 0 ? 'positive' : 'warning';
+  } else if (metricKind === 'dwell_positive') {
+    outcomeTone = 'positive';
+  } else {
+    outcomeTone = 'warning';
+  }
+
+  return {
+    relativeChangePct,
+    formattedDelta,
+    outcomeTone,
+  };
+}
+
+export function formatMetricValue(value: number, unit: '%' | 's'): string {
+  return unit === '%' ? `${value.toFixed(2)}%` : `${value.toFixed(2)}s`;
+}
+
+const RISK_PATTERNS: { tag: 'financial' | 'external_comms' | 'cross_app' | 'privacy'; regex: RegExp }[] = [
+  {
+    tag: 'financial',
+    regex: /付|支付|下单|订票|机票|酒店|买|报销|发票|转账|退款|退订|预算|pay|book|checkout|invoice|refund|expense|order/i,
+  },
+  {
+    tag: 'external_comms',
+    regex: /发|发送|回复|群聊|老板|客户|邮件|微信|邀约|通知|候选人|send|reply|email|wechat|slack|client|manager|invite/i,
+  },
+  {
+    tag: 'cross_app',
+    regex: /跨|多平台|比价|整理|汇总|抓取|打开|填表|同步|日程|表格|cross|app|compare|sync|scrape|calendar|sheet|multi/i,
+  },
+  {
+    tag: 'privacy',
+    regex: /聊天|记录|收件箱|私信|通讯录|授权|密码|账号|个人|病历|chat|inbox|private|contacts|permission|account|personal/i,
+  },
+];
+
+export function detectAgentTaskRisks(
+  taskText: string,
+): ('financial' | 'external_comms' | 'cross_app' | 'privacy')[] {
+  const trimmed = taskText.trim();
+  if (!trimmed) return ['cross_app'];
+  const matched = RISK_PATTERNS.filter((p) => p.regex.test(trimmed)).map((p) => p.tag);
+  return matched.length > 0 ? matched : ['cross_app'];
+}
+
+/**
+ * Deterministic Personal Agent Product Marketing simulator.
+ * Models the real tension between landing-page click appeal vs. first-run
+ * expectation satisfaction and Day-7 delegation retention under different
+ * messaging stances, model reliability levels, and UX guardrails.
+ */
+export function simulateAgentTrust(input: {
+  taskText: string;
+  promiseStance: 'overpromise' | 'vague' | 'restrained';
+  modelReliability: number;
+  hasApprovalGate: boolean;
+  hasSourceCitations: boolean;
+  manualRisks?: ('financial' | 'external_comms' | 'cross_app' | 'privacy')[];
+}) {
+  const clamp = (val: number, min: number, max: number) =>
+    Math.min(max, Math.max(min, Math.round(val)));
+
+  const reliability = clamp(
+    Number.isFinite(input.modelReliability) ? input.modelReliability : 70,
+    40,
+    95,
+  );
+  const detectedRisks =
+    input.manualRisks && input.manualRisks.length > 0
+      ? input.manualRisks
+      : detectAgentTaskRisks(input.taskText);
+
+  const hasHighLiability =
+    detectedRisks.includes('financial') || detectedRisks.includes('external_comms');
+  const riskPenalty =
+    detectedRisks.length * 4 + (hasHighLiability ? 10 : 0);
+
+  // Perceived user expectation implied by marketing claim
+  const impliedExpectation =
+    input.promiseStance === 'overpromise'
+      ? 96
+      : input.promiseStance === 'vague'
+        ? 82
+        : 74;
+
+  // Initial click appeal on landing page / ad creative
+  const baseAppeal =
+    input.promiseStance === 'overpromise'
+      ? 87
+      : input.promiseStance === 'vague'
+        ? 63
+        : 79;
+  const appealBonus =
+    (input.hasSourceCitations ? 4 : 0) +
+    (input.promiseStance === 'restrained' && input.hasApprovalGate ? 4 : 0);
+  const clickAppeal = clamp(baseAppeal + appealBonus, 45, 95);
+
+  // Effective user-perceived reliability with UX guardrails
+  const gateBonus = input.hasApprovalGate ? (hasHighLiability ? 16 : 10) : 0;
+  const citationBonus = input.hasSourceCitations ? 8 : 0;
+  const effectiveReliability = clamp(
+    reliability + gateBonus + citationBonus - (input.hasApprovalGate ? riskPenalty * 0.3 : riskPenalty),
+    22,
+    96,
+  );
+
+  // Expectation gap: effective delivery minus promised expectation
+  const expectationGap = Math.round(effectiveReliability - impliedExpectation);
+
+  // First-run satisfaction penalizes negative expectation gaps sharply (1.35x disappointment weight)
+  const rawSatisfaction =
+    expectationGap < 0
+      ? 78 + expectationGap * 1.35
+      : 80 + Math.min(14, expectationGap * 0.65);
+  const firstRunSatisfaction = clamp(rawSatisfaction, 18, 95);
+
+  // Day-7 delegation retention depends heavily on first-run satisfaction & trust safety
+  const stanceRetentionModifier =
+    input.promiseStance === 'restrained'
+      ? 8
+      : input.promiseStance === 'vague'
+        ? -4
+        : -11;
+  const day7Retention = clamp(
+    firstRunSatisfaction * 0.72 +
+      stanceRetentionModifier +
+      (input.hasApprovalGate ? 5 : -6) +
+      (input.hasSourceCitations ? 3 : 0),
+    12,
+    84,
+  );
+
+  let verdictKey: 'trust_collapse' | 'friction_watch' | 'sweet_spot' = 'friction_watch';
+  if (firstRunSatisfaction < 55 || expectationGap <= -18) {
+    verdictKey = 'trust_collapse';
+  } else if (firstRunSatisfaction >= 78 && day7Retention >= 60) {
+    verdictKey = 'sweet_spot';
+  }
+
+  return {
+    detectedRisks,
+    riskPenalty,
+    clickAppeal,
+    firstRunSatisfaction,
+    day7Retention,
+    expectationGap,
+    verdictKey,
+  };
+}
+
+

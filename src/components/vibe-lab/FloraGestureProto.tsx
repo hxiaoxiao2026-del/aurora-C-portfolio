@@ -44,6 +44,36 @@ const VIDEO_CHAPTERS = [
   },
 ] as const;
 
+const DAILY_AI_SLICES = [
+  {
+    index: '01',
+    title: { zh: '日常主力 AI 工具链分工', en: 'Daily Multi-AI Toolchain' },
+    meta: { zh: 'Claude · Cursor · Codex · Gemini', en: 'Claude · Cursor · Codex · Gemini' },
+    body: {
+      zh: '不是临时突击尝鲜，而是每天都在高频混用：Claude 帮我拆定位逻辑与克制改写文案，Gemini 跑多模态素材理解，Cursor / Codex 直接把脑中交互做成可点网页——做 FLORA 时，从聊透 4 种花习性到调通摄像头追踪防抖，全在日常工作流里一天跑完。',
+      en: 'Used daily as a real workflow—not a one-off demo: Claude sharpens positioning and messaging restraint, Gemini handles multimodal asset prep, and Cursor/Codex turn ideas into live interactive pages within a single day.',
+    },
+  },
+  {
+    index: '02',
+    title: { zh: '高频用 Agent 的真实体感', en: 'First-Hand Agent Friction Notes' },
+    meta: { zh: '桌面 Agent · 跨端委派 · 失败阈值', en: 'Desktop Agents · Handoffs · Limits' },
+    body: {
+      zh: '平时拿海内外多款 Agent 处理竞品调研、日程汇总、发票整理等真实杂活，切身踩过「授权弹窗劝退、长任务中断卡死、幻觉硬发」的坑。正是这种重度用户的痛感，让我在做 FLORA 时第一时间加上“无摄像头滑块兜底”，把权限门槛降到最低。',
+      en: 'Using domestic and global Agents daily for real research, summaries, and admin work exposed exact drop-off moments—permission walls, mid-run stalls, and fragile automation—which is why I built a zero-camera slider fallback into FLORA from hour one.',
+    },
+  },
+  {
+    index: '03',
+    title: { zh: '把极客玩意翻译给普通人', en: 'Translating Tech into Mass Delight' },
+    meta: { zh: '3 秒上手 · 自然直觉 · 主动分享', en: '3-Sec Intuition · Organic Sharing' },
+    body: {
+      zh: 'AI 重度用户最容易陷入技术自嗨；我的习惯是每玩透一个新能力，就拿给非科技圈的朋友试玩——不用解释什么是“手部 21 关键点”，只要张手花开、捏指花合，对方 3 秒就能笑出来并顺手录屏转发。这正是做大众 AI 产品营销最核心的体感。',
+      en: 'Power users easily slip into jargon. My personal test is handing every new prototype to non-tech friends: skip explaining 21-point hand tracking—when an open palm blooms a flower in 3 seconds, they smile and record it themselves.',
+    },
+  },
+] as const;
+
 export function FloraGestureProto({ lang }: FloraGestureProtoProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const pendingSeekRef = useRef<number | null>(null);
@@ -123,13 +153,13 @@ export function FloraGestureProto({ lang }: FloraGestureProtoProps) {
         <div>
           <p className="text-xs font-medium text-blue-400">
             {lang === 'zh'
-              ? '多模态视觉交互原型 · 本人出镜实拍演示'
-              : 'Multimodal Vision Prototype · Live On-Camera Walkthrough'}
+              ? 'AI 重度用户的周末个人实作 · 多模态视觉交互原型（本人出镜实拍）'
+              : 'Heavy AI User Side Project · Multimodal Vision Prototype (Filmed Solo)'}
           </p>
           <h3 className="mt-1 text-lg font-semibold text-white">
             {lang === 'zh'
-              ? 'FLORA · 手势隔空控制花朵开合交互网页'
-              : 'FLORA · Webcam Hand-Gesture Botanical Web Experience'}
+              ? 'FLORA · 把日常玩 AI 的灵感做成「3 秒上手」的手势控花网页'
+              : 'FLORA · Turning Everyday AI Tinkering into a 3-Second Gesture Web Experience'}
           </h3>
         </div>
 
@@ -162,32 +192,32 @@ export function FloraGestureProto({ lang }: FloraGestureProtoProps) {
         </div>
       </div>
 
-      {/* 3-Column Context / Design / Delivery Strip */}
+      {/* 3-Column Everyday AI Heavy-User Narrative Strip */}
       <ProtoBriefStrip
         lang={lang}
         columns={[
           {
-            label: { zh: '01 · 交互构思', en: '01 · Concept' },
-            title: { zh: '零学习成本的隔空手势体验', en: 'Zero-Instruction Gesture Control' },
+            label: { zh: '01 · 日常灵感触发', en: '01 · Everyday Spark' },
+            title: { zh: '不是命题作业，是爱玩 AI 的随手实验', en: 'Born from Daily AI Curiosity' },
             body: {
-              zh: '将摄像头手部关键点识别转化为自然直觉：五指张开即“绽放”、指尖捏合即“合拢”，普通人 3 秒上手。',
-              en: 'Maps webcam hand-tracking to pure intuition: open palm to bloom, pinch fingers to close—understood in 3 seconds.',
+              zh: '平时习惯一有新奇念头就拉 AI 搭个小玩具：看完花展突想试试「不点任何按钮，张开手就让屏幕里的花跟着呼吸」，当天晚上就动手把脑洞做成了能打开玩的网页。',
+              en: 'Whenever a spark hits, I prototype it with AI immediately: after a botanical show I wondered if a flower could breathe with my hand—zero buttons—and built it that same night.',
             },
           },
           {
-            label: { zh: '02 · 视觉与兜底', en: '02 · Craft & Fallback' },
-            title: { zh: '明暗双画风切换 + 滑块兜底', en: 'Light/Dark Moods + Slider Fallback' },
+            label: { zh: '02 · 多 AI 工具接力', en: '02 · Multi-AI Relay' },
+            title: { zh: '从画风设定到防抖调优一人跑通', en: 'Solo Relay Across AI Tools' },
             body: {
-              zh: '涵盖牡丹、芍药、昙花、荷花四重主题（昙花自动转入暗夜模式），同时内置底部滑块兼顾无摄像头场景。',
-              en: 'Switches from light gallery Peony to dark-mode Epiphyllum, with a manual progress bar fallback for camera-free viewing.',
+              zh: '先和 Claude / Gemini 敲定牡丹、芍药、昙花、荷花的昼夜节奏与帧序列，再进 Cursor / Codex 边写边调摄像头关键点平滑算法，反复微调阻尼感直到“跟手不抽搐”。',
+              en: 'Co-designed 4 day/night flower moods with Claude & Gemini, then iterated webcam landmark smoothing in Cursor & Codex until petal motion felt fluid rather than jittery.',
             },
           },
           {
-            label: { zh: '03 · 实作验证', en: '03 · Solo Delivery' },
-            title: { zh: '个人 Vibe Coding 独立构建与实拍', en: 'Built & Filmed Solo via Vibe Coding' },
+            label: { zh: '03 · 重度用户的边界直觉', en: '03 · Friction Instinct' },
+            title: { zh: '踩过权限与卡顿的坑，所以默认给兜底', en: 'Built-In Fallback from Real Use' },
             body: {
-              zh: '独立完成排版视觉、摄像头手势联动与音频开关，并本人出镜实录完整操作演示，验证端到端原型交付力。',
-              en: 'Designed, coded, and recorded live on camera solo—proving rapid end-to-end delivery for interactive launch demos.',
+              zh: '自己天天测各类 AI 应用最怕“一上来就要权限、一识别失败就卡死”，所以专门做了底部手动滑块 + 昼夜切换，哪怕不开摄像头或暗光环境也能 3 秒玩懂。',
+              en: 'Daily testing of AI apps taught me permission walls kill curiosity fast—so I paired live hand tracking with a tactile slider fallback that works cleanly even without a camera.',
             },
           },
         ]}
@@ -262,8 +292,8 @@ export function FloraGestureProto({ lang }: FloraGestureProtoProps) {
             <span className="inline-flex items-center gap-1.5 text-[11px] text-zinc-400">
               <Volume2 className="h-3.5 w-3.5 text-zinc-500" aria-hidden="true" />
               {lang === 'zh'
-                ? '含实录背景音效 · 点击右侧节点可直达手势演示片段'
-                : 'Includes audio · Click chapters on the right to jump directly'}
+                ? '本人出镜实录 · 点击右侧节点可直达手势开合片段'
+                : 'Filmed live solo · Click chapters on the right to jump directly'}
             </span>
           </div>
         </div>
@@ -320,31 +350,31 @@ export function FloraGestureProto({ lang }: FloraGestureProtoProps) {
           {/* Concise Interaction Specs */}
           <div className="mt-4 border-t border-white/10 pt-4">
             <p className="text-[11px] font-semibold tracking-wide text-zinc-400">
-              {lang === 'zh' ? '交互设计拆解' : 'Interaction Highlights'}
+              {lang === 'zh' ? '交互打磨细节' : 'Interaction Polish'}
             </p>
             <ul className="mt-2 space-y-1.5 text-xs text-zinc-300">
               <li className="flex gap-2">
                 <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-blue-400" />
                 <span>
                   {lang === 'zh'
-                    ? '手掌张合距离 → 连续帧绽放进度（0%–100%）'
-                    : 'Palm openness → continuous bloom frame scrubbing'}
+                    ? '手掌张合距离 → 平滑阻尼映射到 0%–100% 花朵绽放帧'
+                    : 'Palm openness → damped 0%–100% continuous petal scrubbing'}
                 </span>
               </li>
               <li className="flex gap-2">
                 <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-blue-400" />
                 <span>
                   {lang === 'zh'
-                    ? '4 类花种切换 + 昼夜主题随植物习性自动适配'
-                    : '4 botanical scenes with adaptive day/night themes'}
+                    ? '4 类花种按植物习性自动切换昼夜画廊背景（昙花入夜）'
+                    : '4 botanical themes auto-switch day/night stages by nature'}
                 </span>
               </li>
               <li className="flex gap-2">
                 <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-blue-400" />
                 <span>
                   {lang === 'zh'
-                    ? '摄像头预览窗 + 手动滑块双模式，降低权限门槛'
-                    : 'Live webcam PIP + manual slider fallback for accessibility'}
+                    ? '摄像头画中画 + 底部手动滑块双轨并行，零权限也能玩'
+                    : 'Webcam PIP + manual slider fallback removes permission barriers'}
                 </span>
               </li>
             </ul>
@@ -352,15 +382,50 @@ export function FloraGestureProto({ lang }: FloraGestureProtoProps) {
         </div>
       </div>
 
+      {/* Daily AI & Agent Heavy-User Texture Strip */}
+      <div className="overflow-hidden rounded-xl border border-white/10 bg-[#141418]">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/10 bg-[#101014] px-5 py-3">
+          <p className="text-xs font-semibold text-white">
+            {lang === 'zh'
+              ? '日常 AI & Agent 重度使用切片（来自每天真实工作流的体感）'
+              : 'Everyday AI & Agent Heavy-User Notes (From Daily Real Workflows)'}
+          </p>
+          <span className="font-mono text-[11px] text-zinc-400">
+            {lang === 'zh' ? '工具接力 · 真实踩坑 · 大众翻译' : 'Toolchain · Real Friction · Plain Language'}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-px bg-white/10 md:grid-cols-3">
+          {DAILY_AI_SLICES.map((slice) => (
+            <div key={slice.index} className="bg-[#141418] p-4 sm:p-5">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="font-mono text-[11px] font-semibold text-blue-400 tabular-nums">
+                  {slice.index}
+                </span>
+                <span className="font-mono text-[11px] text-zinc-500">
+                  {t(slice.meta, lang)}
+                </span>
+              </div>
+              <p className="mt-2 text-sm font-semibold text-white">
+                {t(slice.title, lang)}
+              </p>
+              <p className="mt-2 text-xs leading-relaxed text-zinc-300">
+                {t(slice.body, lang)}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
       <AgentTransferBar
         lang={lang}
         headline={{
-          zh: '把多模态 AI 能力翻译成“3 秒看懂、上手就想转发”的互动体验页',
-          en: 'Turn Multimodal AI Capabilities into 3-Second Shareable Interactive Demos',
+          zh: '既能天天深度用 AI/Agent 摸清能力边界，也能亲手做出让普通人 3 秒玩懂的传播体验页',
+          en: 'Combines Daily Power-User Intuition with Solo Delivery of 3-Second Shareable AI Experiences',
         }}
         detail={{
-          zh: '面向阶跃星辰 Personal Agent 与多模态能力发布，不仅能写清卖点文档，更能独立用 Vibe Coding 做出高审美、可录屏传播的互动验证页，缩短从技术发布到大众口碑的距离。',
-          en: 'For StepFun Personal Agent and multimodal launches, I can go beyond messaging docs to solo-build tasteful, camera-ready interactive pages that spark organic user sharing.',
+          zh: '面向阶跃星辰 Personal Agent 与多模态能力发布，我不是站在岸边写稿的营销人——每天都在真实用 Agent 解决杂活、亲手用 Vibe Coding 搭互动原型，因此能把极客能力快速翻译成大众愿意上手并主动转发的产品故事。',
+          en: 'For StepFun Personal Agent launches, I market from inside the daily product habit—using Agents for real tasks and shipping interactive Vibe Coding demos solo to bridge raw model power and everyday adoption.',
         }}
       />
     </div>

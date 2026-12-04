@@ -5,6 +5,10 @@ import {
   calculateHardwareMargin,
   calculateLaunchRisk,
   calculatePetBundle,
+  computeConversionDelta,
+  detectAgentTaskRisks,
+  formatMetricValue,
+  simulateAgentTrust,
   t,
   validateContactForm,
 } from './pmmCalculators';
@@ -165,3 +169,88 @@ test('validateContactForm rejects empty or invalid inputs without silent fallbac
   assert.equal(mailtoZh.startsWith('mailto:2464686132@qq.com?subject='), true);
   assert.equal(mailtoZh.includes(encodeURIComponent('阶跃星辰')), true);
 });
+
+test('computeConversionDelta verifies exact A810 Pro vs M800 first-month lift and bounce drop', () => {
+  const tmallCvr = computeConversionDelta(2.76, 1.28, 'cvr');
+  assert.equal(tmallCvr.formattedDelta, '+115.63%');
+  assert.equal(tmallCvr.outcomeTone, 'positive');
+
+  const tmallBounce = computeConversionDelta(49.16, 60.1, 'bounce');
+  assert.equal(tmallBounce.formattedDelta, '-18.20%');
+  assert.equal(tmallBounce.outcomeTone, 'positive');
+
+  const tmallDwell = computeConversionDelta(19.52, 27.1, 'dwell_positive');
+  assert.equal(tmallDwell.formattedDelta, '-27.97%');
+  assert.equal(tmallDwell.outcomeTone, 'positive');
+
+  const jdCvr = computeConversionDelta(5.03, 1.36, 'cvr');
+  assert.equal(jdCvr.formattedDelta, '+269.85%');
+  assert.equal(jdCvr.outcomeTone, 'positive');
+
+  const jdDwell = computeConversionDelta(72.63, 83.07, 'dwell_positive');
+  assert.equal(jdDwell.formattedDelta, '-12.57%');
+  assert.equal(jdDwell.outcomeTone, 'positive');
+});
+
+test('computeConversionDelta verifies A400 Pro vs A510 channel split including honest Tmall negative signal', () => {
+  const jdCvr = computeConversionDelta(6.49, 3.14, 'cvr');
+  assert.equal(jdCvr.formattedDelta, '+106.69%');
+  assert.equal(jdCvr.outcomeTone, 'positive');
+
+  const jdDwell = computeConversionDelta(58.46, 72.38, 'dwell_positive');
+  assert.equal(jdDwell.formattedDelta, '-19.23%');
+  assert.equal(jdDwell.outcomeTone, 'positive');
+
+  const tmallCvr = computeConversionDelta(1.1, 1.6, 'cvr');
+  assert.equal(tmallCvr.formattedDelta, '-31.25%');
+  assert.equal(tmallCvr.outcomeTone, 'warning');
+
+  const tmallBounce = computeConversionDelta(76.2, 67.42, 'bounce');
+  assert.equal(tmallBounce.formattedDelta, '+13.02%');
+  assert.equal(tmallBounce.outcomeTone, 'warning');
+
+  const tmallDwell = computeConversionDelta(13.18, 21.1, 'dwell_negative');
+  assert.equal(tmallDwell.formattedDelta, '-37.54%');
+  assert.equal(tmallDwell.outcomeTone, 'warning');
+
+  assert.equal(formatMetricValue(5.03, '%'), '5.03%');
+  assert.equal(formatMetricValue(27.1, 's'), '27.10s');
+});
+
+test('detectAgentTaskRisks classifies financial, external comms, and cross-app risks from custom tasks', () => {
+  const risks = detectAgentTaskRisks('帮我跨平台比价订机票并自动付款，再微信发给老板');
+  assert.equal(risks.includes('financial'), true);
+  assert.equal(risks.includes('external_comms'), true);
+  assert.equal(risks.includes('cross_app'), true);
+
+  const fallback = detectAgentTaskRisks('总结一篇文章');
+  assert.deepEqual(fallback, ['cross_app']);
+});
+
+test('simulateAgentTrust demonstrates overpromise trust collapse vs restrained sweet spot', () => {
+  const overpromised = simulateAgentTrust({
+    taskText: '帮我自动回复重要客户邮件并直接订机票付款',
+    promiseStance: 'overpromise',
+    modelReliability: 68,
+    hasApprovalGate: false,
+    hasSourceCitations: false,
+  });
+
+  const restrained = simulateAgentTrust({
+    taskText: '帮我自动回复重要客户邮件并直接订机票付款',
+    promiseStance: 'restrained',
+    modelReliability: 68,
+    hasApprovalGate: true,
+    hasSourceCitations: true,
+  });
+
+  // Overpromising may look flashier on raw click appeal or close,
+  // but restrained + guardrails drastically outperforms on satisfaction & Day-7 retention
+  assert.equal(overpromised.verdictKey, 'trust_collapse');
+  assert.equal(overpromised.expectationGap < -18, true);
+  assert.equal(restrained.verdictKey, 'sweet_spot');
+  assert.equal(restrained.firstRunSatisfaction > overpromised.firstRunSatisfaction + 30, true);
+  assert.equal(restrained.day7Retention > overpromised.day7Retention + 30, true);
+});
+
+

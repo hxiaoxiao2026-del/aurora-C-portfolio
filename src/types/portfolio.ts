@@ -188,3 +188,75 @@ export interface ContactValidationResult {
   valid: boolean;
   errors: Partial<Record<keyof ContactFormData, 'required' | 'invalid_email' | 'too_short'>>;
 }
+
+export type ConversionMetricKind = 'cvr' | 'bounce' | 'dwell_positive' | 'dwell_negative';
+
+export interface ConversionMetricRow {
+  channel: BiText;
+  metric: BiText;
+  metricKind: ConversionMetricKind;
+  unit: '%' | 's';
+  baselineValue: number;
+  revisedValue: number;
+  statusNote: BiText;
+}
+
+export interface ConversionExperiment {
+  id: string;
+  index: string;
+  tabLabel: BiText;
+  title: BiText;
+  periodLabel: BiText;
+  baselineLabel: BiText;
+  revisedLabel: BiText;
+  headlineResult: BiText;
+  whatChanged: BiText;
+  rows: ConversionMetricRow[];
+  diagnosis: BiText;
+  nextIteration: BiText;
+  agentTransfer: BiText;
+}
+
+export interface ChannelIterationNote {
+  id: string;
+  sku: BiText;
+  channel: BiText;
+  action: BiText;
+  proof: BiText;
+}
+
+export interface ConversionSourceSlide {
+  id: string;
+  num: string;
+  experimentId: 'a810-pro' | 'a400-pro';
+  title: BiText;
+  caption: BiText;
+  image: string;
+  imageAlt: BiText;
+}
+
+export type AgentPromiseStance = 'overpromise' | 'vague' | 'restrained';
+
+export type AgentRiskTag = 'financial' | 'external_comms' | 'cross_app' | 'privacy';
+
+export interface AgentSimulationInput {
+  taskText: string;
+  promiseStance: AgentPromiseStance;
+  modelReliability: number; // 40..95
+  hasApprovalGate: boolean;
+  hasSourceCitations: boolean;
+  manualRisks?: AgentRiskTag[];
+}
+
+export interface AgentSimulationResult {
+  detectedRisks: AgentRiskTag[];
+  riskPenalty: number;
+  clickAppeal: number; // 0..100
+  firstRunSatisfaction: number; // 0..100
+  day7Retention: number; // 0..100
+  expectationGap: number; // negative means disappointment, >=0 means met/exceeded
+  verdictKey: 'trust_collapse' | 'friction_watch' | 'sweet_spot';
+}
+
+
+

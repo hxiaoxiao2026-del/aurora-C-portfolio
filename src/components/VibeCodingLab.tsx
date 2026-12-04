@@ -39,14 +39,14 @@ export function VibeCodingLab({ lang }: VibeCodingLabProps) {
     {
       id: 'agent',
       num: '01',
-      label: lang === 'zh' ? 'Personal Agent 卖点边界' : 'Agent Promise Auditor',
-      sub: lang === 'zh' ? '能演示 vs 能承诺校验' : 'Demo vs. reliable promise',
+      label: lang === 'zh' ? 'Personal Agent 卖点边界' : 'Agent Promise Simulator',
+      sub: lang === 'zh' ? '可输入任务 · 实时模拟满意度' : 'Type any task · live trust sim',
     },
     {
       id: 'flora',
       num: '02',
       label: lang === 'zh' ? 'FLORA · 手势隔空控花' : 'FLORA · Gesture Bloom',
-      sub: lang === 'zh' ? '实拍演示 · 视觉交互原型' : 'Live demo · Vision web app',
+      sub: lang === 'zh' ? 'AI 重度日作 · 手势视觉实拍' : 'Daily AI build · vision demo',
     },
     {
       id: 'pricing',

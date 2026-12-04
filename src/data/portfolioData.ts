@@ -3,6 +3,9 @@ import type {
   ArchiveDirectoryGroup,
   CapabilityPillar,
   CaseStudy,
+  ChannelIterationNote,
+  ConversionExperiment,
+  ConversionSourceSlide,
   ExperienceItem,
   MetricProof,
   OperatingPhase,
@@ -95,10 +98,10 @@ export const UI_COPY = {
       zh: '消费级智能硬件与 Personal Agent 本质相通——都要把复杂底层能力，变成普通人敢于首次托付、用完愿意留存并付费的日常确定性。',
       en: 'Consumer hardware and Personal Agents solve the same core problem: turning complex underlying tech into everyday reliability users dare delegate to—and gladly pay for.',
     },
-    casesHeading: { zh: '3 个最能说明判断力的上市案例', en: '3 Core Launch Cases' },
+    casesHeading: { zh: '3 个核心上市案例 + 真实转化数据验证', en: '3 Core Launch Cases + Verified Conversion Lift' },
     casesSub: {
-      zh: '不罗列流水账，只拆解 3 场硬仗：如何克制定义承诺边界、如何用清晰分层拉动升级、如何在红海里算清商业账本。',
-      en: 'Three high-stakes launches proving the core product marketing muscles: restrained trust boundaries, clear tier differentiation, and commercial unit economics.',
+      zh: '不止呈现策略与定位，更直面真实上线后的电商详情页转化率、跳出率与分渠道归因结果——验证哪种说法真正有效。',
+      en: 'Not just strategy decks—backed by post-launch landing page conversion lift, bounce-rate drops, and honest channel-split diagnostics.',
     },
     vibeHeading: {
       zh: 'Vibe Coding 实作：不等排期，把营销判断做成活原型',
@@ -133,14 +136,14 @@ export const HERO_METRICS: MetricProof[] = [
     context: { zh: '小米 · 米家 · 70迈，多款登顶品类热卖榜第一', en: 'Xiaomi · Mijia · 70mai · multiple #1 category best-sellers' },
   },
   {
-    value: { zh: '6,000 万+', en: '60M+ PV' },
-    label: { zh: '单品影像联合战役累计曝光', en: 'Co-Branded Campaign Reach' },
-    context: { zh: 'A810 摄影联宣 6,000 万+ PV · M800 云南专题 400 万+ PV', en: 'A810 photo collab 60M+ PV · M800 Yunnan Journey 4M+ PV' },
+    value: { zh: '+270% / +115%', en: '+270% / +115%' },
+    label: { zh: '详情页改版首月转化率实测跃升', en: 'Verified Landing-Page CVR Lift' },
+    context: { zh: 'A810 Pro 对比 M800 首月：京东 +270%、天猫 +115%、跳失 -18%', en: 'A810 Pro vs. M800 Month-1: JD +270%, Tmall +115%, Bounce -18%' },
   },
   {
-    value: { zh: '52 份', en: '52 Plans' },
-    label: { zh: '全链路上市策划与内容资产', en: 'Core Launch Playbooks Delivered' },
-    context: { zh: '沉淀 1,000+ 视觉与 16+ 条产品长片，覆盖海内外', en: '1,000+ visual assets & 16+ long-form videos across CN & Global' },
+    value: { zh: '6,000 万+', en: '60M+ PV' },
+    label: { zh: '联合战役曝光与 52 份全链路资产', en: 'Campaign Reach & 52 Launch Plans' },
+    context: { zh: 'A810 联宣 6,000 万+ PV · 沉淀 1,000+ 视觉与 16+ 条产品长片', en: 'A810 photo collab 60M+ PV · 1,000+ visuals & 16+ product films' },
   },
   {
     value: { zh: '5 个', en: '5 Live Apps' },
@@ -318,14 +321,14 @@ export const CASE_STUDIES: CaseStudy[] = [
       ],
       outcomes: [
         { zh: '《南疆行》联合影像专题沉淀 1,000 万+ PV，稳固 70mai 在 4K 旗舰价位段的专业影像认知。', en: 'Generated 10M+ PV via the Nanjiang 4K showcase, anchoring 70mai as the night-imaging flagship.' },
-        { zh: '沉淀了一套可直接复用于 AI 产品的「卖点承诺边界复盘清单」，帮助团队在上线前剔除高风险表述。', en: 'Established a repeatable "Promise Boundary Checklist" directly transferable to AI agent releases.' },
+        { zh: '该方法论直接落地至迭代旗舰 A810 Pro 详情页改版（用户语言 + 卖点可视化）：上新首月对比 M800，天猫转化率提升 115.63%（2.76% vs 1.28%）、跳出率降 18.20%，京东转化率提升 269.85%（5.03% vs 1.36%）。', en: 'Carried this framework into the A810 Pro PDP overhaul (user language + visual proof): Month-1 vs. M800 lifted Tmall CVR +115.63% (2.76% vs 1.28%), cut bounce -18.20%, and lifted JD CVR +269.85% (5.03% vs 1.36%).' },
       ],
       reflection: {
-        zh: '这与 AI Personal Agent 极其相似：Demo 里最惊艳的能力，往往不是用户第一次上手最稳的体验。好的产品营销不是把话说满，而是把「能稳定兑现的价值」讲透，把验证成本降到最低。',
-        en: 'Just like an AI Personal Agent, the flashiest demo rarely equals the most reliable first-time experience. Strong product marketing clarifies what reliably works and removes verification friction.',
+        zh: '这与 AI Personal Agent 极其相似：Demo 里最惊艳的能力，往往不是用户第一次上手最稳的体验。好的产品营销不是把话说满，而是把「能稳定兑现的价值」讲透，并用真实转化率与跳失率验证哪种说法有效。',
+        en: 'Just like an AI Personal Agent, the flashiest demo rarely equals the most reliable first-time experience. Strong product marketing clarifies what reliably works and verifies every claim through conversion and bounce data.',
       },
       measurementFocus: [
-        { zh: '先行指标：实拍样片有效播放率、商品详情页抵达率、单机与双录套装选择比。', en: 'Leading KPIs: Raw footage watch-through, PDP visit rate, and standalone vs. dual-cam selection split.' },
+        { zh: '实测已验证结果（A810 Pro 落地页改版首月）：天猫转化率 2.76%（+115.63%）、跳出率 49.16%（-18.20%）、停留缩短 27.97%；京东转化率 5.03%（+269.85%）、停留缩短 12.57%。', en: 'Verified outcome (A810 Pro Month-1): Tmall CVR 2.76% (+115.63%), bounce 49.16% (-18.20%), dwell -27.97%; JD CVR 5.03% (+269.85%), dwell -12.57%.' },
         { zh: '首用闭环指标：首次安装完成率、首次成功回看/导出录像完成率与找片耗时。', en: 'First-value KPIs: First-time install completion, first successful clip retrieval rate, and time-to-clip.' },
       ],
     },
@@ -769,12 +772,12 @@ export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
     role: { zh: '市场策划主管 · 核心新品 GTM 负责人', en: 'Marketing Planning Lead · Flagship GTM Owner' },
     location: { zh: '上海', en: 'Shanghai' },
     keyMetrics: {
-      zh: '11 款 S 级首发 · 52 份上市案 · 6,000 万+ 联宣 PV · 1,000+ 视觉资产',
-      en: '11 S-Tier Launches · 52 GTM Decks · 60M+ Campaign PV · 1,000+ Assets',
+      zh: '11 款 S 级首发 · 详情页转化率京东 +270% / 天猫 +115% · 6,000 万+ 联宣 PV',
+      en: '11 S-Tier Launches · Verified PDP CVR +270% JD / +115% Tmall · 60M+ PV',
     },
     roleFocus: {
-      zh: '产品定位与卖点边界 · 商业定价与多 SKU 分层 · 海内外首发对齐 · 官网建设与 AI 编程提效',
-      en: 'Positioning & Trust Boundaries · Pricing & Tiering · Global Sync GTM · Web & AI Prototyping',
+      zh: '产品定位与承诺边界 · 详情页转化归因与分渠道迭代 · 商业定价分层 · 海内外首发与 AI 原型交付',
+      en: 'Positioning & Trust Boundaries · PDP Conversion Attribution · Pricing & Tiering · Global GTM & AI Prototyping',
     },
     summary: {
       zh: '统筹小米、米家及 70mai 自研智能硬件（智能安防、智能宠物、车载 4K 影像）从 0 到 1 上市全链路，直接面向产品、研发、视觉、渠道与小米平台方统一对外叙事与转化闭环。',
@@ -782,12 +785,12 @@ export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
     },
     highlights: [
       {
-        zh: '【定位定义与承诺边界】主导 70mai A810、小米门铃 4/4 Pro、室外摄像机 BW500 等 11 款 S 级新品上市，多款常居品类热卖榜第一；围绕 A810 开展跨模块复盘，系统拆解“演示口径 vs 真实首用”的 4 项验证断点。',
-        en: '[Positioning & Promise Boundaries] Led 11 S-tier launches (70mai A810, Xiaomi Doorbell 4/4 Pro, BW500) with multiple #1 best-sellers; conducted post-launch audits on A810 to close 4 demo-vs-reality friction gaps.',
+        zh: '【落地页转化验证与分渠道迭代】推动旗舰详情页从参数堆砌转向「用户语言 + 卖点可视化」：A810 Pro 首月对比 M800，天猫转化率提升 115.63%（跳失率降 18.20%、停留缩 27.97%），京东转化率提升 269.85%；A400 Pro 4K 京东转化率提升 106.69%（6.49% vs 3.14%），并复盘天猫负向波动（-31.25%）驱动分渠道内容迭代（含抖音 M310X-3K 兴趣电商卖点重排、20+ 车型专用适配与品牌信任背书）。',
+        en: '[Verified Conversion Lift & Channel Iteration] Shifted flagship PDPs from spec lists to user-language visual proof: A810 Pro vs. M800 lifted Tmall CVR +115.63% (bounce -18.20%) and JD CVR +269.85%; A400 Pro 4K lifted JD CVR +106.69% (6.49% vs 3.14%) while diagnosing a -31.25% Tmall dip to drive channel-specific iterations (Douyin M310X-3K, 20+ car-model pages).',
       },
       {
-        zh: '【多版本分层与高压交付】小米门铃 4 & 4 Pro 以 1.3 倍单品预算同步推出双 SKU 并提前 1 个月交付；BW500 并发 4 项目临危接手，直连小米负责人切换战略一级供应商，守住国内众筹与 Global 同步窗口。',
-        en: '[Tiering & High-Pressure Execution] Shipped Doorbell 4 & 4 Pro 1 month early on 1.3× single-SKU budget; rescued BW500 across 4 concurrent projects via direct Xiaomi alignment and tier-1 vendor recovery.',
+        zh: '【多版本分层与高压交付】主导 11 款 S 级新品上市，多款常居品类热卖榜第一；小米门铃 4 & 4 Pro 以 1.3 倍单品预算同步推出双 SKU 并提前 1 个月交付；BW500 并发 4 项目临危接手，直连小米负责人切换战略一级供应商，守住国内众筹与 Global 同步窗口。',
+        en: '[Tiering & High-Pressure Execution] Led 11 S-tier launches with multiple #1 best-sellers; shipped Doorbell 4 & 4 Pro 1 month early on 1.3× single-SKU budget; rescued BW500 across 4 concurrent projects via direct Xiaomi alignment and tier-1 vendor recovery.',
       },
       {
         zh: '【商业账本与场景转化】针对米家宠物饮水机 2 与喂食器 2 可视版建立 4 维定价毛利模型（BOM / 扣点 / 竞品锚点 / 净利），提炼“碗上俯拍 0 盲区”核心记忆点并推动水粮套餐联购；主导 70mai 国内官网重构与首个 4K 影像平台，联合宣发累计沉淀 6,000 万+ PV。',
@@ -799,8 +802,8 @@ export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
       },
     ],
     agentFit: {
-      zh: '硬件多 SKU 错位分层 → Personal Agent Free/Pro 订阅价值阶梯；“能演示 vs 能承诺”复盘与首用路径拆解 → 保护新用户首次委派成功率与 7 日留存；Vibe Coding 独立上线 → 天级产出互动落地页与任务结果卡片原型。',
-      en: 'Dual-SKU tiering → Free/Pro upgrade clarity; demo-vs-promise audits → first-task activation & Day-7 retention; Vibe Coding → day-level interactive landing pages.',
+      zh: '详情页转化率/跳出率归因与分渠道迭代 → Personal Agent 落地页主张 A/B 测试与新用户首用转化优化；多 SKU 错位分层 → Free/Pro 订阅价值阶梯；Vibe Coding 独立上线 → 天级交付可交互验证页。',
+      en: 'PDP conversion/bounce attribution → Personal Agent landing-page A/B testing & first-task activation; dual-SKU tiering → Free/Pro clarity; Vibe Coding → day-level interactive pages.',
     },
   },
   {
@@ -952,31 +955,313 @@ export const OPERATING_PHASES: OperatingPhase[] = [
   {
     id: 'measurement',
     num: '04',
-    title: { zh: '首用闭环与全球竞品追踪', en: 'First-Run Data & Global AI Research' },
-    subtitle: { zh: '落地页转化 · 首用成功率 · 海外打法拆解', en: 'LP CVR · First-Task Success · Global Teardowns' },
+    title: { zh: '数据归因与分渠道迭代', en: 'Conversion Attribution & Iteration' },
+    subtitle: { zh: '落地页转化 · 跳出率归因 · 全球打法追踪', en: 'LP CVR · Bounce Attribution · Global Radar' },
     principle: {
-      zh: '拒绝只看曝光自嗨：和增长、投放、产品团队一起盯紧落地页转化率、素材点击率与「新用户首次成功委派率」，同时用英语持续重度体验海内外 Agent 产品，提前告诉团队下一步该怎么说。',
-      en: 'Move past vanity views: partner with growth and product on landing-page CVR, creative CTR, and first-task success rate while continuously benchmarking global AI agents.',
+      zh: '拒绝只看曝光自嗨：用真实的落地页转化率、跳出率、停留时长与首用成功率判断「哪种说法真正有效」；既敢用数据放大胜出方案，也直面负向波动按渠道心智持续调整。',
+      en: 'Move past vanity views: judge which message actually works by post-launch conversion rate, bounce rate, decision speed, and first-task success—scaling winners while diagnosing channel-specific drops.',
     },
     hardwareProof: {
-      zh: 'A810 上市后主动交叉核对 PCWorld 海外评测与天猫用户反馈，定位 4 项转化断点并重构「安装→确认录制→回看取证」首用价值路径；米家项目以单台净毛利与竞品价差反推定价。',
-      en: 'Cross-audited A810 against PCWorld reviews and buyer feedback to fix 4 conversion drop-offs across the first-value path; modeled Mijia launch pricing directly against margin & rival benchmarks.',
+      zh: 'A810 Pro 改版（用户语言 + 卖点可视化）首月对比 M800：京东转化率 +269.85%（5.03% vs 1.36%）、天猫 +115.63%（2.76% vs 1.28%）、跳出率 -18.20%；A400 Pro 4K 京东 +106.69%（6.49% vs 3.14%），同步定位天猫 -31.25% 跳失痛点并推进抖音/专车分渠道迭代。',
+      en: 'A810 Pro overhaul (user language + visual proof) vs. M800 Month-1: JD CVR +269.85% (5.03% vs 1.36%), Tmall +115.63% (2.76% vs 1.28%), bounce -18.20%; A400 Pro lifted JD +106.69% while isolating a -31.25% Tmall bounce gap to drive channel-specific iterations.',
     },
     agentPlaybook: {
-      zh: '面向阶跃 Personal Agent：建立「说法 → 点击 → 首次成功完成任务 → 7 日复派与付费」全漏斗观察，持续拆解海外头部 Agent 上市打法并做本土化语境转译。',
-      en: 'For StepFun Personal Agent: Track claim → click → first-task success → Day-7 repeat delegation & conversion, translating global AI launch playbooks into local Chinese user habits.',
+      zh: '面向阶跃 Personal Agent：按流量来源（官网直访 / 社媒种草 / 科技社区）拆分「主张 → 点击 → 落地页转化 → 首次成功完成任务」漏斗，避免一套文案通吃所有触点，并用英语持续追踪海外头部 Agent 打法。',
+      en: 'For StepFun Personal Agent: Split claim → click → landing-page CVR → first-task success by acquisition channel (direct, social, tech communities) instead of forcing one message everywhere, while tracking global AI agent launches.',
     },
     deliverables: [
-      { zh: 'A/B 落地页主张与素材点击/首用成功率归因复盘', en: 'Messaging A/B tests tied to CTR & first-task success' },
+      { zh: '落地页主张改版前后对照与分渠道转化/跳出归因复盘', en: 'Before/after landing-page CVR & bounce attribution audits' },
+      { zh: '分平台/分人群首屏素材重排与首用漏斗迭代清单', en: 'Channel-split hero messaging & first-run funnel backlog' },
       { zh: '海内外 Personal Agent 上市打法与用户认知双周观察', en: 'Biweekly global vs. domestic Personal Agent GTM teardowns' },
-      { zh: '驱动产品首用体验与对外口径联动的迭代建议清单', en: 'Joint onboarding & messaging iteration backlog' },
     ],
     jdAlignment: {
-      zh: '考察点：结果导向的数据复盘闭环，以及用英语持续追踪全球 AI 产品演进的视野。',
-      en: 'Evaluates: Outcome-driven funnel iteration & bilingual global AI product radar.',
+      zh: '对应岗位要求 4：用落地页转化率、素材点击率与首用成功率验证说法有效性，并持续迭代。',
+      en: 'Matches JD #4: Validating which claims work via LP CVR, CTR & first-run success, then iterating.',
     },
   },
 ];
+
+export const CONVERSION_EXPERIMENTS: ConversionExperiment[] = [
+  {
+    id: 'a810-pro',
+    index: '01',
+    tabLabel: {
+      zh: '实验 01 · A810 Pro',
+      en: 'Test 01 · A810 Pro',
+    },
+    title: {
+      zh: 'A810 Pro 详情页重构：放弃参数堆砌，转向「用户语言 + 卖点可视化」',
+      en: 'A810 Pro PDP Overhaul: Replacing Spec Lists with User Language & Visual Proof',
+    },
+    periodLabel: {
+      zh: '上新首月同周期对照 · A810 Pro（2025.8.18–9.17）vs M800（2024.2.27–3.28）',
+      en: 'Month-1 Launch Benchmark · A810 Pro (Aug 18–Sep 17, 2025) vs. M800 (Feb 27–Mar 28, 2024)',
+    },
+    baselineLabel: { zh: 'M800 首月基线', en: 'M800 Mo. 1' },
+    revisedLabel: { zh: 'A810 Pro 首月', en: 'A810 Pro Mo. 1' },
+    headlineResult: {
+      zh: '京东转化率 +269.85% · 天猫转化率 +115.63% · 天猫跳出率 -18.20%',
+      en: 'JD CVR +269.85% · Tmall CVR +115.63% · Tmall Bounce -18.20%',
+    },
+    whatChanged: {
+      zh: '将原本偏工程参数罗列的详情页结构，重构为普通车主 3 秒读懂的用户痛点语言，强化核心卖点可视化呈现与高端影像质感，让购买理由前置到首屏。',
+      en: 'Replaced dense hardware spec tables with plain user-pain language, visual proof of core features, and elevated flagship art direction above the fold.',
+    },
+    rows: [
+      {
+        channel: { zh: '京东', en: 'JD.com' },
+        metric: { zh: '商品转化率', en: 'Conversion Rate' },
+        metricKind: 'cvr',
+        unit: '%',
+        baselineValue: 1.36,
+        revisedValue: 5.03,
+        statusNote: { zh: '转化率近 3.7 倍', en: '~3.7× baseline CVR' },
+      },
+      {
+        channel: { zh: '京东', en: 'JD.com' },
+        metric: { zh: '页面停留时长', en: 'Avg. Dwell Time' },
+        metricKind: 'dwell_positive',
+        unit: 's',
+        baselineValue: 83.07,
+        revisedValue: 72.63,
+        statusNote: { zh: '决策耗时缩短', en: 'Faster decision path' },
+      },
+      {
+        channel: { zh: '天猫', en: 'Tmall' },
+        metric: { zh: '商品转化率', en: 'Conversion Rate' },
+        metricKind: 'cvr',
+        unit: '%',
+        baselineValue: 1.28,
+        revisedValue: 2.76,
+        statusNote: { zh: '转化率翻倍+', en: 'More than doubled' },
+      },
+      {
+        channel: { zh: '天猫', en: 'Tmall' },
+        metric: { zh: '页面跳出率', en: 'Bounce Rate' },
+        metricKind: 'bounce',
+        unit: '%',
+        baselineValue: 60.1,
+        revisedValue: 49.16,
+        statusNote: { zh: '首屏承接显著改善', en: 'Stronger above-fold hook' },
+      },
+      {
+        channel: { zh: '天猫', en: 'Tmall' },
+        metric: { zh: '页面停留时长', en: 'Avg. Dwell Time' },
+        metricKind: 'dwell_positive',
+        unit: 's',
+        baselineValue: 27.1,
+        revisedValue: 19.52,
+        statusNote: { zh: '更快看懂并下单', en: 'Shorter time-to-buy' },
+      },
+    ],
+    diagnosis: {
+      zh: '双平台转化率倍增的同时，天猫跳出率降低 18.20%、双端停留时长缩短 12.57%–27.97%——说明用户不是“看不懂划走”，而是“更快看懂核心差异并果断下单”。',
+      en: 'Conversion more than doubled on both platforms while bounce dropped 18.20% and dwell time shrank 12.57%–27.97%—proving shoppers understood the value faster and converted with less hesitation.',
+    },
+    nextIteration: {
+      zh: '将「用户语言 + 实拍可视化」固化为 70mai 详情页标准模板，同步反哺至 M800 线材/防尘网更新说明与双十一大促页。',
+      en: 'Standardized the user-language + visual-proof architecture as the default PDP template and rolled updates back into M800 and Double-11 launch pages.',
+    },
+    agentTransfer: {
+      zh: '迁移至阶跃 Personal Agent：官网与投放落地页不堆砌模型参数，而是用真实任务完成前后的可视化对照，缩短用户从「理解能干什么」到「点下首次试用」的犹豫时间。',
+      en: 'For StepFun Personal Agent: Skip model benchmark walls on landing pages—lead with visual before/after task outcomes to shorten time-to-first-try.',
+    },
+  },
+  {
+    id: 'a400-pro',
+    index: '02',
+    tabLabel: {
+      zh: '实验 02 · A400 Pro',
+      en: 'Test 02 · A400 Pro',
+    },
+    title: {
+      zh: 'A400 Pro 4K 年轻化改版：京东翻倍 vs 天猫负向波动的诚实归因',
+      en: 'A400 Pro 4K Refresh: Honest Diagnosis of JD +107% Lift vs. Tmall -31% Dip',
+    },
+    periodLabel: {
+      zh: '上新首月同周期对照 · A400 Pro 4K（2025.9.25–10.25）vs A510（2024.5.9–6.8）',
+      en: 'Month-1 Launch Benchmark · A400 Pro 4K (Sep 25–Oct 25, 2025) vs. A510 (May 9–Jun 8, 2024)',
+    },
+    baselineLabel: { zh: 'A510 首月基线', en: 'A510 Mo. 1' },
+    revisedLabel: { zh: 'A400 Pro 首月', en: 'A400 Pro Mo. 1' },
+    headlineResult: {
+      zh: '京东转化率 +106.69%（6.49%）· 天猫转化率 -31.25%（跳出率 +13.02%）',
+      en: 'JD CVR +106.69% (6.49%) · Tmall CVR -31.25% (Bounce +13.02%)',
+    },
+    whatChanged: {
+      zh: '告别 A510 的传统参数罗列，采用黑橙年轻化配色与「4K 魔方 昼夜出彩」视觉心智，补充车牌实拍清晰素材、系列安装视频及 30 位“寻找方块”新品体验官内容。',
+      en: 'Shifted from A510’s traditional spec layout to a bold black-orange youth identity ("4K Cube"), clear license-plate road tests, install videos, and 30 early-tester stories.',
+    },
+    rows: [
+      {
+        channel: { zh: '京东', en: 'JD.com' },
+        metric: { zh: '商品转化率', en: 'Conversion Rate' },
+        metricKind: 'cvr',
+        unit: '%',
+        baselineValue: 3.14,
+        revisedValue: 6.49,
+        statusNote: { zh: '高意向场转化翻倍', en: 'Doubled in high-intent search' },
+      },
+      {
+        channel: { zh: '京东', en: 'JD.com' },
+        metric: { zh: '页面停留时长', en: 'Avg. Dwell Time' },
+        metricKind: 'dwell_positive',
+        unit: 's',
+        baselineValue: 72.38,
+        revisedValue: 58.46,
+        statusNote: { zh: '卖点直给提速决策', en: 'Faster decision conversion' },
+      },
+      {
+        channel: { zh: '天猫', en: 'Tmall' },
+        metric: { zh: '商品转化率', en: 'Conversion Rate' },
+        metricKind: 'cvr',
+        unit: '%',
+        baselineValue: 1.6,
+        revisedValue: 1.1,
+        statusNote: { zh: '负向信号 · 需分流调整', en: 'Negative · requires split test' },
+      },
+      {
+        channel: { zh: '天猫', en: 'Tmall' },
+        metric: { zh: '页面跳出率', en: 'Bounce Rate' },
+        metricKind: 'bounce',
+        unit: '%',
+        baselineValue: 67.42,
+        revisedValue: 76.2,
+        statusNote: { zh: '泛流量首屏流失偏高', en: 'Elevated cold-traffic bounce' },
+      },
+      {
+        channel: { zh: '天猫', en: 'Tmall' },
+        metric: { zh: '页面停留时长', en: 'Avg. Dwell Time' },
+        metricKind: 'dwell_negative',
+        unit: 's',
+        baselineValue: 21.1,
+        revisedValue: 13.18,
+        statusNote: { zh: '首屏未承接即离开', en: 'Early exit before proof' },
+      },
+    ],
+    diagnosis: {
+      zh: '同一套高风格化页面在京东（高意向搜索、看重 4K 实拍与装机效率）实现 6.49% 高转化，但在天猫（泛浏览比价场）首屏跳出率升至 76.20%——证明没有“一套素材打天下”，不同流量心智需要独立的首屏信息顺序。',
+      en: 'The exact same stylized page hit 6.49% CVR on JD (high-intent spec shoppers) yet saw 76.20% bounce on Tmall (cold comparison browsers)—proving one narrative cannot fit every acquisition mindset.',
+    },
+    nextIteration: {
+      zh: '保留京东版实拍与参数强节奏；针对天猫与抖音分别重构首屏卖点顺序（如抖音定制款 M310X-3K 改用「画质 → 小巧一机两用 → 无锂电池安全」三步速决结构），并强化专车页品牌信任背书降低跳失。',
+      en: 'Kept the high-density visual proof for JD while rebuilding first-screen order for Tmall and Douyin (e.g., M310X-3K 3-step impulse structure + trust-proof modules for cold traffic).',
+    },
+    agentTransfer: {
+      zh: '迁移至阶跃 Personal Agent：科技社区冷启动流量看重「能力边界与真实录屏」，大众社媒信息流流量更需要「3 秒看懂替我省掉什么麻烦」——必须分渠道做落地页 A/B 对照而非一稿通发。',
+      en: 'For StepFun Personal Agent: Tech-community visitors want real screen recordings and reliability limits, while broad social traffic needs a 3-second pain hook—demanding channel-split landing pages.',
+    },
+  },
+];
+
+export const CHANNEL_ITERATIONS: ChannelIterationNote[] = [
+  {
+    id: 'douyin-m310x',
+    sku: { zh: '抖音定制款 M310X-3K', en: 'Douyin SKU · M310X-3K' },
+    channel: { zh: '兴趣电商 · 短路径冲动决策', en: 'Interest E-Commerce · Fast Impulse' },
+    action: {
+      zh: '采用黑橙高对比视觉与简短用户语言，重排卖点优先级为「画质升级 → 一机两用小巧 → 无锂电池安全」，压缩理解链路。',
+      en: 'Reordered copy for short-video impulse buyers: Image Upgrade → Dual-Use Compact Form → Battery-Free Safety.',
+    },
+    proof: { zh: '按短视频兴趣流量重构卖点顺序', en: 'Channel-native hook sequencing' },
+  },
+  {
+    id: 'n400-n500',
+    sku: { zh: '专车专用 N400 / N500', en: 'Custom-Fit · N400 / N500' },
+    channel: { zh: '20+ 车型专用适配 · 信任背书', en: '20+ Car Models · Trust Modules' },
+    action: {
+      zh: '面向 20+ 款不同车型定制专车页面，并前置量化品牌信任背书（全球激活用户 11,724,408 位、175+ 国家/地区、148 项专利、STARVIS 授权与红点/iF 奖）。',
+      en: 'Tailored pages across 20+ vehicle models and added hard trust proof (11,724,408 global active users, 175+ countries, 148 patents, STARVIS & Red Dot/iF awards).',
+    },
+    proof: { zh: '用硬背书打消高客单下单疑虑', en: 'Eliminates high-ticket trust friction' },
+  },
+  {
+    id: 'm800-d11',
+    sku: { zh: 'M800 持续迭代 & 双十一前置', en: 'M800 Iteration & Double-11 Prep' },
+    channel: { zh: '上市后反馈闭环 · 大促承接', en: 'Post-Launch Feedback & Promo' },
+    action: {
+      zh: '依据 M800 上市后用户反馈及时更新 KV、弯头线材与防尘网变更说明；9 月提前定稿双十一红底立减 15% 预售视觉体系。',
+      en: 'Updated M800 pages post-launch for cable & dust-mesh revisions to prevent expectation gaps; pre-built high-contrast Double-11 presale assets in September.',
+    },
+    proof: { zh: '上市不是终点，持续随反馈校准页面', en: 'Continuous post-launch page calibration' },
+  },
+];
+
+export const CONVERSION_SOURCE_SLIDES: ConversionSourceSlide[] = [
+  {
+    id: 'slide-a810-data',
+    num: '01',
+    experimentId: 'a810-pro',
+    title: {
+      zh: 'A810 Pro 上新首月数据复盘 & 双十一筹备',
+      en: 'A810 Pro Month-1 Conversion Audit & Double-11 Prep',
+    },
+    caption: {
+      zh: '原始复盘页：天猫转化率 +115.63%、跳出率 -18.20%、停留 -27.97%；京东转化率 +269.85%、停留 -12.57%，及双十一前置红底预售方案。',
+      en: 'Original deck slide: Tmall CVR +115.63%, bounce -18.20%, dwell -27.97%; JD CVR +269.85%, dwell -12.57%, plus Double-11 presale visuals.',
+    },
+    image: assetUrl('/assets/opt/conversion-source-p2.webp'),
+    imageAlt: {
+      zh: 'A810 Pro 上新首月天猫京东转化率对照表与双十一视觉原始素材页',
+      en: 'Original slide showing A810 Pro Month-1 Tmall & JD conversion table and Double-11 visuals',
+    },
+  },
+  {
+    id: 'slide-a400-visual',
+    num: '02',
+    experimentId: 'a400-pro',
+    title: {
+      zh: 'A400 Pro 视觉改版前后对照（以前 A510 vs 现在 A400 Pro）',
+      en: 'A400 Pro Visual Overhaul Before vs. After (A510 vs. A400 Pro)',
+    },
+    caption: {
+      zh: '原始复盘页：黑橙年轻化视觉、车牌清晰路测素材、30 位“寻找方块”新品体验官宣发，以及「以前 vs 现在」详情页长图结构对比。',
+      en: 'Original deck slide: Black-orange youth identity, license-plate road tests, 30 early-tester campaign, and side-by-side PDP before/after layout.',
+    },
+    image: assetUrl('/assets/opt/conversion-source-p1.webp'),
+    imageAlt: {
+      zh: 'A400 Pro 与 A510 详情页改版前后视觉对比及早期转化数据原始素材页',
+      en: 'Original slide comparing A510 before and A400 Pro after PDP visuals and early conversion data',
+    },
+  },
+  {
+    id: 'slide-a400-n500',
+    num: '03',
+    experimentId: 'a400-pro',
+    title: {
+      zh: 'A400 Pro 首月双端数据复盘 & 专车专用 N400/N500',
+      en: 'A400 Pro Month-1 Dual-Platform Data & Custom-Fit N400/N500',
+    },
+    caption: {
+      zh: '原始复盘页：京东转化率 6.49%（+106.69%）vs 天猫 1.10%（-31.25% / 跳出 76.20%）完整对照表，以及 20+ 车型专用适配与 1,172 万全球激活用户背书页。',
+      en: 'Original deck slide: Full JD 6.49% (+106.69%) vs. Tmall 1.10% (-31.25%) comparison table plus 20+ custom vehicle pages and 11.72M global users trust proof.',
+    },
+    image: assetUrl('/assets/opt/conversion-source-p4.webp'),
+    imageAlt: {
+      zh: 'A400 Pro 对比 A510 完整转化率数据表及 N400 N500 专车专用页面原始素材页',
+      en: 'Original slide showing full A400 Pro vs A510 conversion table and N400/N500 custom-fit pages',
+    },
+  },
+  {
+    id: 'slide-douyin-m310x',
+    num: '04',
+    experimentId: 'a400-pro',
+    title: {
+      zh: '抖音定制款 M310X-3K 兴趣电商视觉与卖点重排',
+      en: 'Douyin Custom SKU M310X-3K Interest-Commerce Page',
+    },
+    caption: {
+      zh: '原始复盘页：面向抖音兴趣电商模式重排核心卖点顺序（画质升级 → 一机两用小巧 → 无锂电池安全），配合黑橙动感视觉加速下单决策。',
+      en: 'Original deck slide: Reordered hook hierarchy and black-orange visuals tailored for Douyin impulse shoppers.',
+    },
+    image: assetUrl('/assets/opt/conversion-source-p3.webp'),
+    imageAlt: {
+      zh: '抖音定制款 M310X-3K 视觉改版与卖点排序原始素材页',
+      en: 'Original slide showing Douyin custom SKU M310X-3K visual layout and benefit order',
+    },
+  },
+];
+
 
 export const ORIGINAL_ARCHIVE_DIRS: ArchiveDirectoryGroup[] = [
   {

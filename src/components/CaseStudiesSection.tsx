@@ -7,6 +7,7 @@ import {
 } from '../data/portfolioData';
 import type { CaseStudy, Lang } from '../types/portfolio';
 import { t } from '../utils/pmmCalculators';
+import { ConversionProofCard } from './ConversionProofCard';
 import { ProgressiveImage } from './ProgressiveImage';
 
 interface CaseStudiesSectionProps {
@@ -66,8 +67,8 @@ export function CaseStudiesSection({
           <div className="max-w-3xl">
             <p className="font-mono text-xs font-medium text-[#1D4ED8]">
               {lang === 'zh'
-                ? '代表项目实绩 · 定位边界 × 多版本分层 × 商业算账'
-                : 'Shipped Proof · Positioning × Tiering × Unit Economics'}
+                ? '代表项目实绩 · 定位边界 × 多版本分层 × 真实转化验证'
+                : 'Shipped Proof · Positioning × Tiering × Verified Conversion'}
             </p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight text-zinc-950 [text-wrap:balance] sm:text-3xl">
               {t(UI_COPY.sections.casesHeading, lang)}
@@ -349,6 +350,9 @@ export function CaseStudiesSection({
               </article>
             ))}
           </div>
+
+          {/* Verified Post-Launch Conversion & Channel-Split Attribution Board */}
+          <ConversionProofCard lang={lang} />
 
           {/* Expandable Original Portfolio Archive Directory (inspired by both reference sites) */}
           <div className="mt-10 overflow-hidden rounded-2xl border border-zinc-200 bg-white">
