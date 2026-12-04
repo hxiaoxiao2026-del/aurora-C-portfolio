@@ -1,0 +1,2059 @@
+===== projects/product-details/index.html =====
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0a">
+<title>产品详情页 · 3D 案例展示</title>
+<style>
+  * { box-sizing: border-box; }
+  .device {
+    position: relative;
+    width: 100%;
+    border: var(--bezel) solid #151517;
+    background: #101011;
+    box-shadow: 0 32px 72px #00000080, 0 9px 25px #00000045, 0 0 0 1px #ffffff3a;
+  }
+  .phone-mockup { --bezel: 8px; aspect-ratio: 9 / 19.5; border-radius: 36px; }
+  .desktop-mockup { --bezel: clamp(6px, 1vw, 12px); aspect-ratio: 16 / 10; border-radius: 13px; }
+
+  /* 独立的 1px 折射高光沿设备外沿绘制，保留屏内图片和滑动条的可操作区域。 */
+  .device::before {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    inset: calc(-1 * var(--bezel));
+    border: 1px solid #ffffff38;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  @supports (mask-composite: exclude) {
+    .device::before {
+      border: 0;
+      padding: 1px;
+      background: linear-gradient(145deg, #ffffff98, #e4e4e44d 29%, #21212370 58%, #cccccc68 88%, #ffffff27);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+    }
+  }
+  .desktop-mockup::after {
+    content: "";
+    position: absolute;
+    top: calc(100% + clamp(6px, 1vw, 12px));
+    left: 50%;
+    translate: -50% 0;
+    width: 28%;
+    max-width: 120px;
+    height: 15px;
+    background: linear-gradient(180deg, #6a6a6e 0, #38383a 24%, #1c1c1e 90%);
+    clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%);
+  }
+  .phone-mockup::after {
+    content: "";
+    position: absolute;
+    width: 82px;
+    height: 22px;
+    top: 6px;
+    left: 50%;
+    translate: -50% 0;
+    border-radius: 99px;
+    background: linear-gradient(#151517, #080808 63%);
+    box-shadow: inset 0 1px 0 #ffffff20, 0 1px 3px #0005;
+    pointer-events: none;
+  }
+
+  .phone-buttons {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .phone-buttons::before, .phone-buttons::after, .phone-buttons i {
+    content: "";
+    position: absolute;
+    width: 3px;
+    border-radius: 3px 0 0 3px;
+    background: linear-gradient(90deg, #36363a, #9c9ca2 65%, #45454b);
+    box-shadow: 0 1px 2px #000b;
+  }
+  .phone-buttons::before { left: -13px; top: 13%; height: 4%; }
+  .phone-buttons::after { left: -13px; top: 21%; height: 7%; }
+  .phone-buttons i:first-child { left: -13px; top: 30%; height: 7%; }
+  .phone-buttons i:last-child {
+    right: -13px;
+    top: 24%;
+    height: 11%;
+    border-radius: 0 3px 3px 0;
+    transform: scaleX(-1);
+  }
+  body {
+    min-height: 100vh;
+    margin: 0;
+    color: #ffffff;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath d='M0 0h160v160H0z' filter='url(%23n)'/%3E%3C/svg%3E");
+    --glass-sheen: linear-gradient(165deg, #ffffff18, #ffffff05 53%, #ffffff0a);
+    --glass-lift: inset 0 1px 0 #ffffff25, inset 0 -1px 0 #0000004a, 0 8px 22px #0000004a;
+    isolation: isolate;
+    background-color: #0a0a0a;
+    background-image:
+      radial-gradient(ellipse 64% 48% at 50% 24%, #c5c5c50b, transparent 75%),
+      radial-gradient(ellipse 62% 42% at 50% 88%, #afbb9e08, transparent 76%);
+    font: 1rem/1.5 Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    color-scheme: dark;
+  }
+  body::before, .gallery::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: var(--grain);
+    opacity: .065;
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+  }
+  body::before { position: fixed; }
+  header { text-align: center; padding: clamp(1.65rem, 4vw, 3.6rem) 1rem 1.25rem; }
+  h1 { margin: 0; font-size: clamp(1.9rem, 4.4vw, 3.55rem); font-weight: 650; letter-spacing: -.055em; line-height: 1.13; }
+  header p { margin: .7rem 0 1.2rem; color: #a1a1a6; font-size: .87rem; }
+  button { color: inherit; font: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid #C4F82A; outline-offset: 4px; }
+  [role="tablist"] {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 99px;
+    border: 1px solid #ffffff24;
+    background: var(--glass-sheen), #10101066;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--glass-lift);
+  }
+  [role="tab"] {
+    padding: .48rem 1.1rem;
+    border: 0;
+    border-radius: 99px;
+    background: transparent;
+    color: #d2d2d5;
+    font-size: .84rem;
+    transition: color .2s ease, background-color .2s ease, box-shadow .2s ease;
+  }
+  [role="tab"]:hover { color: #ffffff; background-color: #ffffff12; }
+  [role="tab"][aria-selected="true"] {
+    color: #151515;
+    background: linear-gradient(155deg, #f5f5f5 3%, #e6e6e6 47%, #cacacd 100%);
+    box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 #74747455, 0 3px 16px #ffffff19;
+  }
+  /* 展台裁切轨道两端，设备在轨道上一层，预览经过中心时自然被遮住。 */
+  .gallery {
+    position: relative;
+    isolation: isolate;
+    width: min(calc(100% - clamp(18px, 6vw, 88px)), 1200px);
+    margin-inline: auto;
+    overflow: clip;
+    border: 1px solid #ffffff20;
+    border-radius: clamp(21px, 3vw, 38px);
+    background: #151515;
+    box-shadow: inset 0 1px 0 #ffffff1d, inset 0 -1px 0 #ffffff0a,
+                0 0 0 5px #ffffff05, 0 30px 85px #00000070;
+  }
+  .gallery::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background-color: #141414;
+    background-color: color-mix(in srgb, var(--scene-tint, #141414) 12%, #141414);
+    background-image:
+      radial-gradient(ellipse 54% 73% at 50% 40%, #ffffff13, transparent 73%),
+      radial-gradient(ellipse 72% 71% at 3% 2%, #ffffff0d, transparent 64%),
+      radial-gradient(ellipse 66% 48% at 91% 85%, #e8eed70a, transparent 72%),
+      linear-gradient(155deg, #ffffff04, #0b0b0b52 61%, #0707078c);
+    transition: background-color .72s ease;
+    pointer-events: none;
+  }
+  .track {
+    --tile: clamp(67px, 12.4vw, 153px);
+    --dock-top: clamp(28px, 5vw, 59px);
+    --device-width: min(49vw, 238px);
+    --device-height: calc(var(--device-width) * 19.5 / 9);
+    --arc-top: calc(var(--dock-top) + var(--device-height) * .18);
+    position: relative;
+    height: calc(var(--dock-top) + var(--device-height) + 47px);
+    touch-action: pan-y pinch-zoom;
+  }
+  #desktop-view {
+    --device-width: min(64vw, 564px);
+    --device-height: calc(var(--device-width) * 10 / 16);
+    --arc-top: calc(var(--dock-top) + var(--device-height) * .19);
+  }
+  .track[hidden] { display: none; }
+
+  /* 低位反光和接触阴影把外壳固定在舞台上，轨道本身由卡片勾勒。 */
+  .track::before, .track::after { content: ""; position: absolute; pointer-events: none; }
+  .track::before {
+    inset: auto -8% -13% -8%;
+    height: 44%;
+    background: radial-gradient(ellipse at 50% 63%, #e1e8d31a, #a9b19d12 29%, #ffffff05 53%, transparent 70%);
+  }
+  .track::after {
+    left: 50%;
+    top: calc(var(--dock-top) + var(--device-height) - 5px);
+    translate: -50% 0;
+    width: calc(var(--device-width) * 1.54);
+    height: 42px;
+    background: radial-gradient(ellipse, #0000006e, #00000026 37%, transparent 72%);
+  }
+  .orbit { position: absolute; z-index: 1; inset: 0; cursor: grab; user-select: none; }
+  .track.is-dragging .orbit, .track.is-dragging .tile { cursor: grabbing; }
+  .tile {
+    --tile-corner: clamp(12px, 1.7vw, 23px);
+    --tile-inner-corner: max(0px, calc(var(--tile-corner) - 1px));
+    position: absolute;
+    left: 50%;
+    top: var(--arc-top);
+    width: var(--tile);
+    aspect-ratio: 1;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid #ffffff32;
+    border-radius: var(--tile-corner);
+    background: #ffffff11;
+    box-shadow: 0 15px 34px #0000006b, inset 0 1px 0 #ffffff32;
+    overflow: hidden;
+    opacity: calc(var(--arc-opacity, 0) * (1 - var(--arc-depth, 0) * .24));
+    transform: translateX(-50%);
+    will-change: transform, opacity;
+  }
+  .tile img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    filter: blur(calc(var(--arc-depth, 0) * 2.15px));
+    /* 对模糊后的图层单独裁切，避免旋转时图片直角越过边框。 */
+    clip-path: inset(0 round var(--tile-inner-corner));
+    transition: filter .18s linear;
+  }
+  .tile::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--tile-inner-corner);
+    background: linear-gradient(155deg, #ffffff2a, transparent 32%, #10101080);
+    box-shadow: inset 0 1px 0 #ffffff5c, inset -1px -1px 0 #ffffff28;
+    opacity: calc(.28 + var(--arc-depth, 0) * .53);
+    transition: opacity .18s linear;
+    pointer-events: none;
+  }
+  .tile[aria-current="true"] { border-color: #d5ed9e88; box-shadow: 0 12px 38px #C4F82A16; }
+  .tile[aria-hidden="true"] { pointer-events: none; }
+
+  /* 手机侧卡只裁掉超出屏幕比例的尾部，首屏图从详情页最上方开始。 */
+  #mobile-view .tile {
+    --tile-corner: calc(var(--tile) * .15);
+    aspect-ratio: 9 / 19.5;
+  }
+  #mobile-view .tile img { position: absolute; inset: 0; object-position: center top; }
+
+
+  .dock {
+    position: absolute;
+    z-index: 2;
+    top: var(--dock-top);
+    left: 50%;
+    translate: -50% 0;
+    width: var(--device-width);
+    height: var(--device-height);
+  }
+  .dock .device { height: 100%; }
+  .screen {
+    --screen-corner: 28px;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    overflow-anchor: none;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y pinch-zoom;
+    scrollbar-width: none;
+    border-radius: var(--screen-corner);
+    clip-path: inset(0 round var(--screen-corner));
+    background: radial-gradient(ellipse at 50% 22%, #222222, #121212 72%);
+    box-shadow: 0 0 0 1px #ffffff29;
+  }
+  .screen::-webkit-scrollbar { display: none; }
+  .desktop-mockup .screen { --screen-corner: 5px; }
+  .screen:focus-visible { outline-offset: -3px; }
+
+  /* 轨道贴近屏幕内缘，透明操作区域延伸到边框，方便拖动。 */
+  .detail-scrollbar {
+    position: absolute;
+    z-index: 2;
+    /* 竖排滑块必须用实际的上、右边距定位，逻辑边距会随 writing-mode 转向。 */
+    top: 12px;
+    right: -6px;
+    width: 20px;
+    height: calc(100% - 24px);
+    margin: 0;
+    padding: 0;
+    appearance: none;
+    background: transparent;
+    writing-mode: vertical-lr;
+    direction: ltr;
+    touch-action: none;
+    cursor: ns-resize;
+  }
+  .phone-mockup .detail-scrollbar {
+    top: 28px;
+    height: calc(100% - 56px);
+  }
+  .detail-scrollbar::-webkit-slider-runnable-track {
+    width: 3px;
+    border-radius: 99px;
+    background: #10151766;
+    box-shadow: 0 0 0 1px #ffffff24;
+  }
+  .detail-scrollbar::-moz-range-track {
+    width: 3px;
+    border-radius: 99px;
+    background: #10151766;
+    box-shadow: 0 0 0 1px #ffffff24;
+  }
+  .detail-scrollbar::-webkit-slider-thumb {
+    appearance: none;
+    width: 5px;
+    height: 36px;
+    margin-inline: 0;
+    margin-block-start: -1px;
+    border: 1px solid #0f171752;
+    border-radius: 99px;
+    background: #f5f8f4e0;
+  }
+  .detail-scrollbar::-moz-range-thumb {
+    width: 5px;
+    height: 36px;
+    border: 1px solid #0f171752;
+    border-radius: 99px;
+    background: #f5f8f4e0;
+  }
+  .detail-scrollbar:is(:hover, :active, :focus-visible)::-webkit-slider-thumb { background: #fff; }
+  .detail-scrollbar:is(:hover, :active, :focus-visible)::-moz-range-thumb { background: #fff; }
+  .detail-scrollbar:focus-visible { outline-offset: -3px; border-radius: 99px; }
+
+  .detail-pane { position: relative; width: 100%; }
+  .detail-pane > img { display: block; width: 100%; height: auto; }
+  .detail-pane > .detail-outgoing {
+    position: absolute;
+    z-index: 1;
+    inset: 0 auto auto 0;
+    pointer-events: none;
+    animation: dissolve-detail .21s ease-out forwards;
+  }
+  @keyframes dissolve-detail { to { opacity: 0; } }
+  .screen[aria-busy="true"]::after {
+    content: "";
+    position: sticky;
+    display: block;
+    bottom: 12px;
+    margin: 0 auto;
+    width: 22px;
+    height: 2px;
+    border-radius: 99px;
+    background: #c4f82a;
+  }
+  .arc-arrow {
+    position: absolute;
+    z-index: 3;
+    top: calc(var(--dock-top) + var(--device-height) * .72);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    width: clamp(40px, 5vw, 55px);
+    aspect-ratio: 1;
+    padding: 0;
+    border: 1px solid #ffffff32;
+    background: var(--glass-sheen), #ffffff15;
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
+    box-shadow: var(--glass-lift);
+    color: #ffffff;
+    transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  .arc-arrow:hover {
+    border-color: #ffffff62;
+    background-color: #ffffff25;
+    box-shadow: var(--glass-lift), 0 0 25px #ffffff20;
+  }
+  .arc-arrow:active { box-shadow: inset 0 2px 6px #00000063, inset 0 1px 0 #ffffff35; }
+  .arc-arrow[data-step="-1"] { left: clamp(6px, 3vw, 36px); }
+  .arc-arrow[data-step="1"] { right: clamp(6px, 3vw, 36px); }
+  .arc-arrow::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+  .arc-arrow[data-step="-1"]::before { transform: rotate(-135deg); }
+  .case-controls { position: relative; text-align: center; padding: 0 1rem 2rem; margin-top: 1.05rem; }
+  .case-name { margin: 0; font-size: clamp(.98rem, 2.4vw, 1.25rem); font-weight: 650; }
+  .case-progress { display: flex; align-items: center; justify-content: center; gap: .8rem; margin-top: .65rem; }
+  .case-count { color: #a1a1a6; font-size: .75rem; font-variant-numeric: tabular-nums; min-width: 3em; }
+  /* 横向进度仍用原生 range。阶段颜色和滑块高光是独立的表面层。 */
+  #rail-slider {
+    --rail-bed: linear-gradient(180deg, #111111, #252526);
+    --rail-fill: linear-gradient(110deg, #C4F82A, #c6ec52 53%, #9ecb53);
+    --rail-pearl: radial-gradient(ellipse at 33% 22%, #fff 12%, #ffffff 35%, #c0c0c3 83%);
+    --rail-thumb-shadow: inset 0 1px 0 #ffffffeb, inset 0 -1px 0 #68686d56,
+                         0 0 9px #ffffff55, 0 2px 5px #00000077;
+    appearance: none;
+    width: min(42vw, 200px);
+    height: 24px;
+    background: transparent;
+    cursor: ew-resize;
+  }
+  #rail-slider::-webkit-slider-runnable-track {
+    height: 7px;
+    border-radius: 99px;
+    background:
+      linear-gradient(#fff5, #fff0 68%) 0 0 / var(--rail-progress, 0%) 100% no-repeat,
+      var(--rail-fill) 0 0 / var(--rail-progress, 0%) 100% no-repeat,
+      var(--rail-bed);
+    box-shadow: inset 0 1px 2px #00000091, 0 0 0 1px #ffffff25, 0 0 12px #C4F82A18;
+  }
+  #rail-slider::-moz-range-track {
+    height: 7px;
+    border-radius: 99px;
+    background: var(--rail-bed);
+    box-shadow: inset 0 1px 2px #00000091, 0 0 0 1px #ffffff25;
+  }
+  #rail-slider::-moz-range-progress {
+    height: 7px;
+    border-radius: 99px;
+    background: linear-gradient(#fff5, #fff0 68%), var(--rail-fill);
+    box-shadow: 0 0 11px #C4F82A31;
+  }
+  #rail-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 17px;
+    height: 17px;
+    margin-top: -5px;
+    border: 1px solid #ffffff9c;
+    border-radius: 50%;
+    background: var(--rail-pearl);
+    box-shadow: var(--rail-thumb-shadow);
+  }
+  #rail-slider::-moz-range-thumb {
+    width: 15px;
+    height: 15px;
+    border: 1px solid #ffffff9c;
+    border-radius: 50%;
+    background: var(--rail-pearl);
+    box-shadow: var(--rail-thumb-shadow);
+  }
+  #rail-slider:focus-visible { outline-offset: 1px; border-radius: 99px; }
+  .motion-control {
+    border: 1px solid #ffffff28;
+    background: var(--glass-sheen), #ffffff10;
+    -webkit-backdrop-filter: blur(9px);
+    backdrop-filter: blur(9px);
+    box-shadow: var(--glass-lift);
+    padding: .32rem .65rem;
+    border-radius: 99px;
+    color: #e8e8eb;
+    font-size: .72rem;
+    transition: background-color .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .motion-control:hover {
+    border-color: #ffffff50;
+    background-color: #ffffff20;
+    box-shadow: var(--glass-lift), 0 0 20px #ffffff17;
+  }
+  @media (max-width: 520px) {
+    #desktop-view { --device-width: min(64vw, 355px); }
+    .arc-arrow[data-step="-1"] { left: 7px; }
+    .arc-arrow[data-step="1"] { right: 7px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gallery::before, .tile img, .tile::after, [role="tab"], .arc-arrow, .motion-control { transition: none; }
+    .detail-pane > .detail-outgoing { display: none; }
+  }
+</style>
+<link rel="stylesheet" href="/portfoli_Aurora/visual-navigation/nav.css?v=static-tones"><script type="module" src="/portfoli_Aurora/visual-navigation/nav.js?v=brand-website"></script>
+<link rel="preload" as="image" href="images/0fdaedba162de9d81bfeaf14.cover.webp" fetchpriority="high">
+</head>
+<body>
+<div id="visual-portfolio-navigation"></div>
+<header>
+  <h1>产品详情页案例</h1>
+  <p>在手机与桌面屏幕中上下滑动浏览产品详情</p>
+  <div role="tablist" aria-label="设备类型">
+    <button type="button" role="tab" id="mobile-tab" aria-selected="true" aria-controls="mobile-view">手机端</button>
+    <button type="button" role="tab" id="desktop-tab" aria-selected="false" aria-controls="desktop-view" tabindex="-1">PC端</button>
+  </div>
+</header>
+<main>
+  <div class="gallery">
+    <section class="track" id="mobile-view" role="tabpanel" aria-labelledby="mobile-tab">
+      <div class="orbit" role="group" aria-label="产品轨道">
+        <button class="tile" type="button" aria-label="查看小米智能宠物饮水机 2"><img alt="" draggable="false" src="images/0fdaedba162de9d81bfeaf14.jpg"></button>
+        <button class="tile" type="button" aria-label="查看小米智能宠物喂食器 2"><img alt="" draggable="false" src="images/df7218e3cbd7bf3190fda5b7.jpg"></button>
+        <button class="tile" type="button" aria-label="查看小米室外摄像机 BW400 Pro Set"><img alt="" draggable="false" src="images/dc8424d92bb7948e9c04249f.jpg"></button>
+        <button class="tile" type="button" aria-label="查看米家智能宠物喂食器 2 可视版"><img alt="" draggable="false" src="images/fb763cc03c7da5e01d33d925.jpg"></button>
+        <button class="tile" type="button" aria-label="查看小米智能门铃 4"><img alt="" draggable="false" src="images/2bd3504856f2e342283545dd.jpg"></button>
+        <button class="tile" type="button" aria-label="查看小米智能门铃 4 Pro"><img alt="" draggable="false" src="images/0648b542a3f36fde1381aecc.jpg"></button>
+        <button class="tile" type="button" aria-label="查看小米智能猫眼 2"><img alt="" draggable="false" src="images/cd4e101c56fbf5b1512fb302.jpg"></button>
+        <button class="tile" type="button" aria-label="查看小米室外摄像机 BW500"><img alt="" draggable="false" src="images/f0d349809cb15b24501029b0.jpg"></button>
+        <button class="tile" type="button" aria-label="查看智能行车记录仪 A400 Pro"><img alt="" draggable="false" src="images/cf42a3c91ccc3c66fecd7b4b.jpg"></button>
+        <button class="tile" type="button" aria-label="查看智能行车记录仪 A810 Pro"><img alt="" draggable="false" src="images/fd871b885601f505fc5f65bb.jpg"></button>
+        <button class="tile" type="button" aria-label="查看智能行车记录仪 A810 SE"><img alt="" draggable="false" src="images/422585f5b60386df2f333ee9.jpg"></button>
+        <button class="tile" type="button" aria-label="查看智能行车记录仪 M310 Pro"><img alt="" draggable="false" src="images/a161f5c17c112ca30ecb4202.jpg"></button>
+      </div>
+      <div class="dock">
+        <div class="device phone-mockup">
+          <span class="phone-buttons" aria-hidden="true"><i></i><i></i></span>
+          <div class="screen" id="mobile-screen" tabindex="0" role="region" aria-label="商品详情，可纵向滚动"></div>
+          <input class="detail-scrollbar" type="range" min="0" max="100" step="1" value="0"
+                 aria-label="手机端商品详情纵向滑动条" aria-orientation="vertical" aria-controls="mobile-screen">
+        </div>
+      </div>
+      <button class="arc-arrow" type="button" data-step="-1" aria-label="上一个案例"></button>
+      <button class="arc-arrow" type="button" data-step="1" aria-label="下一个案例"></button>
+      <template data-name="小米智能宠物饮水机 2">
+        <img class="detail-cover" alt="小米智能宠物饮水机 2详情页首屏" decoding="async" src="images/0fdaedba162de9d81bfeaf14.cover.webp">
+        <img class="detail-full" width="1080" height="25130" alt="Xiaomi Smart Pet Fountain 2 商品详情" decoding="async" src="images/3d16bea948b95d86cc0976de.jpg" data-phone="images/3d16bea948b95d86cc0976de.phone-1.webp,740,1450;images/3d16bea948b95d86cc0976de.phone-2.webp,740,1450;images/3d16bea948b95d86cc0976de.phone-3.webp,740,1450;images/3d16bea948b95d86cc0976de.phone-4.webp,740,1450;images/3d16bea948b95d86cc0976de.phone-5.webp,740,1450;images/3d16bea948b95d86cc0976de.phone-6.webp,740,1450;images/3d16bea948b95d86cc0976de.phone-7.webp,740,1450;images/3d16bea948b95d86cc0976de.phone-8.webp,740,1450;images/3d16bea948b95d86cc0976de.phone-9.webp,740,1450;images/3d16bea948b95d86cc0976de.phone-10.webp,740,1450;images/3d16bea948b95d86cc0976de.phone-11.webp,740,1450;images/3d16bea948b95d86cc0976de.phone-12.webp,740,1269">
+      </template>
+      <template data-name="小米智能宠物喂食器 2">
+        <img class="detail-cover" alt="小米智能宠物喂食器 2详情页首屏" decoding="async" src="images/df7218e3cbd7bf3190fda5b7.cover.webp">
+        <img class="detail-full" width="1080" height="30000" alt="小米智能宠物喂食器 2商品详情" decoding="async" src="images/fc309f1fedfcab588e0989b4.jpg" data-phone="images/fc309f1fedfcab588e0989b4.phone-1.webp,740,1450;images/fc309f1fedfcab588e0989b4.phone-2.webp,740,1450;images/fc309f1fedfcab588e0989b4.phone-3.webp,740,1450;images/fc309f1fedfcab588e0989b4.phone-4.webp,740,1450;images/fc309f1fedfcab588e0989b4.phone-5.webp,740,1450;images/fc309f1fedfcab588e0989b4.phone-6.webp,740,1450;images/fc309f1fedfcab588e0989b4.phone-7.webp,740,1450;images/fc309f1fedfcab588e0989b4.phone-8.webp,740,1450;images/fc309f1fedfcab588e0989b4.phone-9.webp,740,1450;images/fc309f1fedfcab588e0989b4.phone-10.webp,740,1450;images/fc309f1fedfcab588e0989b4.phone-11.webp,740,1450;images/fc309f1fedfcab588e0989b4.phone-12.webp,740,1450;images/fc309f1fedfcab588e0989b4.phone-13.webp,740,1450;images/fc309f1fedfcab588e0989b4.phone-14.webp,740,1450;images/fc309f1fedfcab588e0989b4.phone-15.webp,740,256">
+      </template>
+      <template data-name="小米室外摄像机 BW400 Pro Set">
+        <img class="detail-cover" alt="小米室外摄像机 BW400 Pro Set详情页首屏" decoding="async" src="images/dc8424d92bb7948e9c04249f.cover.webp">
+        <img class="detail-full" width="1080" height="36000" alt="小米室外摄像机 BW400 Pro Set商品详情" decoding="async" src="images/b2a1b504b12a17f5c3d625a2.jpg" data-phone="images/b2a1b504b12a17f5c3d625a2.phone-1.webp,660,1450;images/b2a1b504b12a17f5c3d625a2.phone-2.webp,660,1450;images/b2a1b504b12a17f5c3d625a2.phone-3.webp,660,1450;images/b2a1b504b12a17f5c3d625a2.phone-4.webp,660,1450;images/b2a1b504b12a17f5c3d625a2.phone-5.webp,660,1450;images/b2a1b504b12a17f5c3d625a2.phone-6.webp,660,1450;images/b2a1b504b12a17f5c3d625a2.phone-7.webp,660,1450;images/b2a1b504b12a17f5c3d625a2.phone-8.webp,660,1450;images/b2a1b504b12a17f5c3d625a2.phone-9.webp,660,1450;images/b2a1b504b12a17f5c3d625a2.phone-10.webp,660,1450;images/b2a1b504b12a17f5c3d625a2.phone-11.webp,660,1450;images/b2a1b504b12a17f5c3d625a2.phone-12.webp,660,1450;images/b2a1b504b12a17f5c3d625a2.phone-13.webp,660,1450;images/b2a1b504b12a17f5c3d625a2.phone-14.webp,660,1450;images/b2a1b504b12a17f5c3d625a2.phone-15.webp,660,1450;images/b2a1b504b12a17f5c3d625a2.phone-16.webp,660,250">
+      </template>
+      <template data-name="米家智能宠物喂食器 2 可视版">
+        <img class="detail-cover" alt="米家智能宠物喂食器 2 可视版详情页首屏" decoding="async" src="images/fb763cc03c7da5e01d33d925.cover.webp">
+        <img class="detail-full" width="1080" height="27215" alt="米家智能宠物喂食器 2 可视版商品详情" decoding="async" src="images/4c5df1d9fa998a0234cc624d.jpg" data-phone="images/4c5df1d9fa998a0234cc624d.phone-1.webp,740,1450;images/4c5df1d9fa998a0234cc624d.phone-2.webp,740,1450;images/4c5df1d9fa998a0234cc624d.phone-3.webp,740,1450;images/4c5df1d9fa998a0234cc624d.phone-4.webp,740,1450;images/4c5df1d9fa998a0234cc624d.phone-5.webp,740,1450;images/4c5df1d9fa998a0234cc624d.phone-6.webp,740,1450;images/4c5df1d9fa998a0234cc624d.phone-7.webp,740,1450;images/4c5df1d9fa998a0234cc624d.phone-8.webp,740,1450;images/4c5df1d9fa998a0234cc624d.phone-9.webp,740,1450;images/4c5df1d9fa998a0234cc624d.phone-10.webp,740,1450;images/4c5df1d9fa998a0234cc624d.phone-11.webp,740,1450;images/4c5df1d9fa998a0234cc624d.phone-12.webp,740,1450;images/4c5df1d9fa998a0234cc624d.phone-13.webp,740,1248">
+      </template>
+      <template data-name="小米智能门铃 4">
+        <img class="detail-cover" alt="小米智能门铃 4详情页首屏" decoding="async" src="images/2bd3504856f2e342283545dd.cover.webp">
+        <img class="detail-full" width="1080" height="33545" alt="小米智能门铃 4商品详情" decoding="async" src="images/8759352a5e03d6d768a46ac2.jpg" data-phone="images/8759352a5e03d6d768a46ac2.phone-1.webp,708,1450;images/8759352a5e03d6d768a46ac2.phone-2.webp,708,1450;images/8759352a5e03d6d768a46ac2.phone-3.webp,708,1450;images/8759352a5e03d6d768a46ac2.phone-4.webp,708,1450;images/8759352a5e03d6d768a46ac2.phone-5.webp,708,1450;images/8759352a5e03d6d768a46ac2.phone-6.webp,708,1450;images/8759352a5e03d6d768a46ac2.phone-7.webp,708,1450;images/8759352a5e03d6d768a46ac2.phone-8.webp,708,1450;images/8759352a5e03d6d768a46ac2.phone-9.webp,708,1450;images/8759352a5e03d6d768a46ac2.phone-10.webp,708,1450;images/8759352a5e03d6d768a46ac2.phone-11.webp,708,1450;images/8759352a5e03d6d768a46ac2.phone-12.webp,708,1450;images/8759352a5e03d6d768a46ac2.phone-13.webp,708,1450;images/8759352a5e03d6d768a46ac2.phone-14.webp,708,1450;images/8759352a5e03d6d768a46ac2.phone-15.webp,708,1450;images/8759352a5e03d6d768a46ac2.phone-16.webp,708,250">
+      </template>
+      <template data-name="小米智能门铃 4 Pro">
+        <img class="detail-cover" alt="小米智能门铃 4 Pro详情页首屏" decoding="async" src="images/0648b542a3f36fde1381aecc.cover.webp">
+        <img class="detail-full" width="1080" height="38777" alt="小米智能门铃 4 Pro商品详情" decoding="async" src="images/d478c0b2fd9356c1719ba9c1.jpg" data-phone="images/d478c0b2fd9356c1719ba9c1.phone-1.webp,613,1450;images/d478c0b2fd9356c1719ba9c1.phone-2.webp,613,1450;images/d478c0b2fd9356c1719ba9c1.phone-3.webp,613,1450;images/d478c0b2fd9356c1719ba9c1.phone-4.webp,613,1450;images/d478c0b2fd9356c1719ba9c1.phone-5.webp,613,1450;images/d478c0b2fd9356c1719ba9c1.phone-6.webp,613,1450;images/d478c0b2fd9356c1719ba9c1.phone-7.webp,613,1450;images/d478c0b2fd9356c1719ba9c1.phone-8.webp,613,1450;images/d478c0b2fd9356c1719ba9c1.phone-9.webp,613,1450;images/d478c0b2fd9356c1719ba9c1.phone-10.webp,613,1450;images/d478c0b2fd9356c1719ba9c1.phone-11.webp,613,1450;images/d478c0b2fd9356c1719ba9c1.phone-12.webp,613,1450;images/d478c0b2fd9356c1719ba9c1.phone-13.webp,613,1450;images/d478c0b2fd9356c1719ba9c1.phone-14.webp,613,1450;images/d478c0b2fd9356c1719ba9c1.phone-15.webp,613,1450;images/d478c0b2fd9356c1719ba9c1.phone-16.webp,613,250">
+      </template>
+      <template data-name="小米智能猫眼 2">
+        <img class="detail-cover" alt="小米智能猫眼 2详情页首屏" decoding="async" src="images/cd4e101c56fbf5b1512fb302.cover.webp">
+        <img class="detail-full" width="1080" height="28653" alt="小米智能猫眼 2商品详情" decoding="async" src="images/aeb09ba53124391f703e3c6b.jpg" data-phone="images/aeb09ba53124391f703e3c6b.phone-1.webp,740,1450;images/aeb09ba53124391f703e3c6b.phone-2.webp,740,1450;images/aeb09ba53124391f703e3c6b.phone-3.webp,740,1450;images/aeb09ba53124391f703e3c6b.phone-4.webp,740,1450;images/aeb09ba53124391f703e3c6b.phone-5.webp,740,1450;images/aeb09ba53124391f703e3c6b.phone-6.webp,740,1450;images/aeb09ba53124391f703e3c6b.phone-7.webp,740,1450;images/aeb09ba53124391f703e3c6b.phone-8.webp,740,1450;images/aeb09ba53124391f703e3c6b.phone-9.webp,740,1450;images/aeb09ba53124391f703e3c6b.phone-10.webp,740,1450;images/aeb09ba53124391f703e3c6b.phone-11.webp,740,1450;images/aeb09ba53124391f703e3c6b.phone-12.webp,740,1450;images/aeb09ba53124391f703e3c6b.phone-13.webp,740,1450;images/aeb09ba53124391f703e3c6b.phone-14.webp,740,783">
+      </template>
+      <template data-name="小米室外摄像机 BW500">
+        <img class="detail-cover" alt="小米室外摄像机 BW500详情页首屏" decoding="async" src="images/f0d349809cb15b24501029b0.cover.webp">
+        <img class="detail-full" width="1080" height="37406" alt="小米室外摄像机 BW500商品详情" decoding="async" src="images/6df5947b2d938a1eb4348410.jpg" data-phone="images/6df5947b2d938a1eb4348410.phone-1.webp,635,1450;images/6df5947b2d938a1eb4348410.phone-2.webp,635,1450;images/6df5947b2d938a1eb4348410.phone-3.webp,635,1450;images/6df5947b2d938a1eb4348410.phone-4.webp,635,1450;images/6df5947b2d938a1eb4348410.phone-5.webp,635,1450;images/6df5947b2d938a1eb4348410.phone-6.webp,635,1450;images/6df5947b2d938a1eb4348410.phone-7.webp,635,1450;images/6df5947b2d938a1eb4348410.phone-8.webp,635,1450;images/6df5947b2d938a1eb4348410.phone-9.webp,635,1450;images/6df5947b2d938a1eb4348410.phone-10.webp,635,1450;images/6df5947b2d938a1eb4348410.phone-11.webp,635,1450;images/6df5947b2d938a1eb4348410.phone-12.webp,635,1450;images/6df5947b2d938a1eb4348410.phone-13.webp,635,1450;images/6df5947b2d938a1eb4348410.phone-14.webp,635,1450;images/6df5947b2d938a1eb4348410.phone-15.webp,635,1450;images/6df5947b2d938a1eb4348410.phone-16.webp,635,250">
+      </template>
+      <template data-name="智能行车记录仪 A400 Pro">
+        <img class="detail-cover" alt="智能行车记录仪 A400 Pro详情页首屏" width="520" height="1186" decoding="async" src="images/cf42a3c91ccc3c66fecd7b4b.cover.webp">
+        <img class="detail-full" width="1080" height="1175" alt="智能行车记录仪 A400 Pro商品详情第 1 段" decoding="async" src="images/7a96b87f23c5863e40c4d4b7.jpg" data-phone="images/7a96b87f23c5863e40c4d4b7.phone-1.webp,740,805">
+        <img class="detail-full" width="1080" height="1269" alt="智能行车记录仪 A400 Pro商品详情第 2 段" decoding="async" loading="lazy" src="images/307a6147d97bf87bc32e72f4.jpg" data-phone="images/307a6147d97bf87bc32e72f4.phone-1.webp,740,870">
+        <img class="detail-full" width="1080" height="1221" alt="智能行车记录仪 A400 Pro商品详情第 3 段" decoding="async" loading="lazy" src="images/80721bb1714df98962ae108a.jpg" data-phone="images/80721bb1714df98962ae108a.phone-1.webp,740,837">
+        <img class="detail-full" width="1080" height="1128" alt="智能行车记录仪 A400 Pro商品详情第 4 段" decoding="async" loading="lazy" src="images/e8d090082b6453d3f50b79e7.jpg" data-phone="images/e8d090082b6453d3f50b79e7.phone-1.webp,740,773">
+        <img class="detail-full" width="1080" height="1095" alt="智能行车记录仪 A400 Pro商品详情第 5 段" decoding="async" loading="lazy" src="images/b46cfd3b80e29a1a4a9b2cb5.jpg" data-phone="images/b46cfd3b80e29a1a4a9b2cb5.phone-1.webp,740,750">
+        <img class="detail-full" width="1080" height="1159" alt="智能行车记录仪 A400 Pro商品详情第 6 段" decoding="async" loading="lazy" src="images/abd35a3f2581435f48001286.jpg" data-phone="images/abd35a3f2581435f48001286.phone-1.webp,740,794">
+        <img class="detail-full" width="1080" height="884" alt="智能行车记录仪 A400 Pro商品详情第 7 段" decoding="async" loading="lazy" src="images/ffb3e3ed5ebab8ec4c0ed001.jpg" data-phone="images/ffb3e3ed5ebab8ec4c0ed001.phone-1.webp,740,606">
+        <img class="detail-full" width="1080" height="1356" alt="智能行车记录仪 A400 Pro商品详情第 8 段" decoding="async" loading="lazy" src="images/b9de143828e353ea31d13174.jpg" data-phone="images/b9de143828e353ea31d13174.phone-1.webp,740,929">
+        <img class="detail-full" width="1080" height="1284" alt="智能行车记录仪 A400 Pro商品详情第 9 段" decoding="async" loading="lazy" src="images/6e4c67cd8c01e3361f7c908f.jpg" data-phone="images/6e4c67cd8c01e3361f7c908f.phone-1.webp,740,880">
+        <img class="detail-full" width="1080" height="1175" alt="智能行车记录仪 A400 Pro商品详情第 10 段" decoding="async" loading="lazy" src="images/4cfaea3306defeaad12389c9.jpg" data-phone="images/4cfaea3306defeaad12389c9.phone-1.webp,740,805">
+        <img class="detail-full" width="1080" height="1261" alt="智能行车记录仪 A400 Pro商品详情第 11 段" decoding="async" loading="lazy" src="images/ffb6d94f44a2490602653834.jpg" data-phone="images/ffb6d94f44a2490602653834.phone-1.webp,740,864">
+        <img class="detail-full" width="1080" height="1251" alt="智能行车记录仪 A400 Pro商品详情第 12 段" decoding="async" loading="lazy" src="images/f1cf5246e501ef4758d6fc49.jpg" data-phone="images/f1cf5246e501ef4758d6fc49.phone-1.webp,740,857">
+        <img class="detail-full" width="1080" height="1173" alt="智能行车记录仪 A400 Pro商品详情第 13 段" decoding="async" loading="lazy" src="images/d4b48564970235e313f64db7.jpg" data-phone="images/d4b48564970235e313f64db7.phone-1.webp,740,804">
+        <img class="detail-full" width="1080" height="1332" alt="智能行车记录仪 A400 Pro商品详情第 14 段" decoding="async" loading="lazy" src="images/3ce2737200c25c7a554e835a.jpg" data-phone="images/3ce2737200c25c7a554e835a.phone-1.webp,740,913">
+        <img class="detail-full" width="1080" height="1297" alt="智能行车记录仪 A400 Pro商品详情第 15 段" decoding="async" loading="lazy" src="images/a20b3141f1f01644eb5d979b.jpg" data-phone="images/a20b3141f1f01644eb5d979b.phone-1.webp,740,889">
+        <img class="detail-full" width="1080" height="1248" alt="智能行车记录仪 A400 Pro商品详情第 16 段" decoding="async" loading="lazy" src="images/5b6b2be388d0d95cb3a4090e.jpg" data-phone="images/5b6b2be388d0d95cb3a4090e.phone-1.webp,740,855">
+        <img class="detail-full" width="1080" height="1122" alt="智能行车记录仪 A400 Pro商品详情第 17 段" decoding="async" loading="lazy" src="images/593dd8faa2f24fb38905e002.jpg" data-phone="images/593dd8faa2f24fb38905e002.phone-1.webp,740,769">
+        <img class="detail-full" width="1080" height="712" alt="智能行车记录仪 A400 Pro商品详情第 18 段" decoding="async" loading="lazy" src="images/afce0c7e8f084267805728a6.jpg" data-phone="images/afce0c7e8f084267805728a6.phone-1.webp,740,488">
+        <img class="detail-full" width="1080" height="730" alt="智能行车记录仪 A400 Pro商品详情第 19 段" decoding="async" loading="lazy" src="images/1fbd5dc53baa7c459b81364e.jpg" data-phone="images/1fbd5dc53baa7c459b81364e.phone-1.webp,740,500">
+        <img class="detail-full" width="1080" height="1569" alt="智能行车记录仪 A400 Pro商品详情第 20 段" decoding="async" loading="lazy" src="images/dd1b23b97dae264f183d4f69.jpg" data-phone="images/dd1b23b97dae264f183d4f69.phone-1.webp,740,1075">
+        <img class="detail-full" width="1080" height="902" alt="智能行车记录仪 A400 Pro商品详情第 21 段" decoding="async" loading="lazy" src="images/5123cdeeebea1f6fdef98daa.jpg" data-phone="images/5123cdeeebea1f6fdef98daa.phone-1.webp,740,618">
+        <img class="detail-full" width="1080" height="1428" alt="智能行车记录仪 A400 Pro商品详情第 22 段" decoding="async" loading="lazy" src="images/461221c8609a60786bb92136.jpg" data-phone="images/461221c8609a60786bb92136.phone-1.webp,740,978">
+        <img class="detail-full" width="1080" height="1331" alt="智能行车记录仪 A400 Pro商品详情第 23 段" decoding="async" loading="lazy" src="images/2feab3f40703ccb0db4937f8.jpg" data-phone="images/2feab3f40703ccb0db4937f8.phone-1.webp,740,912">
+        <img class="detail-full" width="1080" height="1088" alt="智能行车记录仪 A400 Pro商品详情第 24 段" decoding="async" loading="lazy" src="images/6f606b7a1df650afcb7fcb5f.jpg" data-phone="images/6f606b7a1df650afcb7fcb5f.phone-1.webp,740,745">
+      </template>
+      <template data-name="智能行车记录仪 A810 Pro">
+        <img class="detail-cover" alt="智能行车记录仪 A810 Pro详情页首屏" width="520" height="1186" decoding="async" src="images/fd871b885601f505fc5f65bb.cover.webp">
+        <img class="detail-full" width="1080" height="903" alt="智能行车记录仪 A810 Pro商品详情第 1 段" decoding="async" src="images/58fcee401d8513aea2afc7fc.jpg" data-phone="images/58fcee401d8513aea2afc7fc.phone-1.webp,740,619">
+        <img class="detail-full" width="1080" height="889" alt="智能行车记录仪 A810 Pro商品详情第 2 段" decoding="async" loading="lazy" src="images/1b89b47048d6ea2283ca9dfd.jpg" data-phone="images/1b89b47048d6ea2283ca9dfd.phone-1.webp,740,609">
+        <img class="detail-full" width="1080" height="1078" alt="智能行车记录仪 A810 Pro商品详情第 3 段" decoding="async" loading="lazy" src="images/503bc0a0ed47d949aeaf116d.jpg" data-phone="images/503bc0a0ed47d949aeaf116d.phone-1.webp,740,739">
+        <img class="detail-full" width="1080" height="890" alt="智能行车记录仪 A810 Pro商品详情第 4 段" decoding="async" loading="lazy" src="images/94f9734442839916c92f6ffb.jpg" data-phone="images/94f9734442839916c92f6ffb.phone-1.webp,740,610">
+        <img class="detail-full" width="1080" height="1096" alt="智能行车记录仪 A810 Pro商品详情第 5 段" decoding="async" loading="lazy" src="images/8c64703f4eace8d19f5ac316.jpg" data-phone="images/8c64703f4eace8d19f5ac316.phone-1.webp,740,751">
+        <img class="detail-full" width="1080" height="1144" alt="智能行车记录仪 A810 Pro商品详情第 6 段" decoding="async" loading="lazy" src="images/807fa9e32d5bada0015ac2fd.jpg" data-phone="images/807fa9e32d5bada0015ac2fd.phone-1.webp,740,784">
+        <img class="detail-full" width="1080" height="780" alt="智能行车记录仪 A810 Pro商品详情第 7 段" decoding="async" loading="lazy" src="images/2f8f1887771aebbdede5b03e.jpg" data-phone="images/2f8f1887771aebbdede5b03e.phone-1.webp,740,534">
+        <img class="detail-full" width="1080" height="1195" alt="智能行车记录仪 A810 Pro商品详情第 8 段" decoding="async" loading="lazy" src="images/a3da01c7fe6669bec782be2c.jpg" data-phone="images/a3da01c7fe6669bec782be2c.phone-1.webp,740,819">
+        <img class="detail-full" width="1080" height="794" alt="智能行车记录仪 A810 Pro商品详情第 9 段" decoding="async" loading="lazy" src="images/2f3dd8030fa4004bdd1d65ef.jpg" data-phone="images/2f3dd8030fa4004bdd1d65ef.phone-1.webp,740,544">
+        <img class="detail-full" width="1080" height="1231" alt="智能行车记录仪 A810 Pro商品详情第 10 段" decoding="async" loading="lazy" src="images/f5598a5b423029222e587ba5.jpg" data-phone="images/f5598a5b423029222e587ba5.phone-1.webp,740,843">
+        <img class="detail-full" width="1080" height="1000" alt="智能行车记录仪 A810 Pro商品详情第 11 段" decoding="async" loading="lazy" src="images/e185b6fba88ef376cfbd500c.jpg" data-phone="images/e185b6fba88ef376cfbd500c.phone-1.webp,740,685">
+        <img class="detail-full" width="1080" height="1000" alt="智能行车记录仪 A810 Pro商品详情第 12 段" decoding="async" loading="lazy" src="images/bfe9e9a00d88a0cba1af4a3b.jpg" data-phone="images/bfe9e9a00d88a0cba1af4a3b.phone-1.webp,740,685">
+        <img class="detail-full" width="1080" height="1000" alt="智能行车记录仪 A810 Pro商品详情第 13 段" decoding="async" loading="lazy" src="images/5fc1c1b1ad65218cbbca12da.jpg" data-phone="images/5fc1c1b1ad65218cbbca12da.phone-1.webp,740,685">
+        <img class="detail-full" width="1080" height="986" alt="智能行车记录仪 A810 Pro商品详情第 14 段" decoding="async" loading="lazy" src="images/f899e581fdbb93dca5e5536e.jpg" data-phone="images/f899e581fdbb93dca5e5536e.phone-1.webp,740,676">
+        <img class="detail-full" width="1080" height="1014" alt="智能行车记录仪 A810 Pro商品详情第 15 段" decoding="async" loading="lazy" src="images/38038be041dc82c72805455b.jpg" data-phone="images/38038be041dc82c72805455b.phone-1.webp,740,695">
+        <img class="detail-full" width="1080" height="787" alt="智能行车记录仪 A810 Pro商品详情第 16 段" decoding="async" loading="lazy" src="images/595bb76b73f649448940f204.jpg" data-phone="images/595bb76b73f649448940f204.phone-1.webp,740,539">
+        <img class="detail-full" width="1080" height="610" alt="智能行车记录仪 A810 Pro商品详情第 17 段" decoding="async" loading="lazy" src="images/c96d2d3104402f3876c1b051.jpg" data-phone="images/c96d2d3104402f3876c1b051.phone-1.webp,740,418">
+        <img class="detail-full" width="1080" height="1218" alt="智能行车记录仪 A810 Pro商品详情第 18 段" decoding="async" loading="lazy" src="images/507d26ee248d5636095435fd.jpg" data-phone="images/507d26ee248d5636095435fd.phone-1.webp,740,835">
+        <img class="detail-full" width="1080" height="954" alt="智能行车记录仪 A810 Pro商品详情第 19 段" decoding="async" loading="lazy" src="images/54743ebb75e58c80a486421d.jpg" data-phone="images/54743ebb75e58c80a486421d.phone-1.webp,740,654">
+        <img class="detail-full" width="1080" height="1448" alt="智能行车记录仪 A810 Pro商品详情第 20 段" decoding="async" loading="lazy" src="images/a4d6ce45547d4cf0af4f5eb9.jpg" data-phone="images/a4d6ce45547d4cf0af4f5eb9.phone-1.webp,740,992">
+        <img class="detail-full" width="1080" height="851" alt="智能行车记录仪 A810 Pro商品详情第 21 段" decoding="async" loading="lazy" src="images/c6cc2c63ff8dcd23a834fd4e.jpg" data-phone="images/c6cc2c63ff8dcd23a834fd4e.phone-1.webp,740,583">
+        <img class="detail-full" width="1080" height="1181" alt="智能行车记录仪 A810 Pro商品详情第 22 段" decoding="async" loading="lazy" src="images/ec9caaea5d1fd5857774951f.jpg" data-phone="images/ec9caaea5d1fd5857774951f.phone-1.webp,740,809">
+        <img class="detail-full" width="1080" height="1011" alt="智能行车记录仪 A810 Pro商品详情第 23 段" decoding="async" loading="lazy" src="images/17b3bf39493901b53bd9b81c.jpg" data-phone="images/17b3bf39493901b53bd9b81c.phone-1.webp,740,693">
+        <img class="detail-full" width="1080" height="940" alt="智能行车记录仪 A810 Pro商品详情第 24 段" decoding="async" loading="lazy" src="images/977bebc8bf799028f3833d34.jpg" data-phone="images/977bebc8bf799028f3833d34.phone-1.webp,740,644">
+        <img class="detail-full" width="1080" height="661" alt="智能行车记录仪 A810 Pro商品详情第 25 段" decoding="async" loading="lazy" src="images/81002e7cdb55b43af5f9556e.jpg" data-phone="images/81002e7cdb55b43af5f9556e.phone-1.webp,740,453">
+        <img class="detail-full" width="1080" height="1389" alt="智能行车记录仪 A810 Pro商品详情第 26 段" decoding="async" loading="lazy" src="images/c4f201b5825a7036f84b5335.jpg" data-phone="images/c4f201b5825a7036f84b5335.phone-1.webp,740,952">
+        <img class="detail-full" width="1080" height="811" alt="智能行车记录仪 A810 Pro商品详情第 27 段" decoding="async" loading="lazy" src="images/6ebda60c1f0609b2da232682.jpg" data-phone="images/6ebda60c1f0609b2da232682.phone-1.webp,740,556">
+        <img class="detail-full" width="1080" height="1349" alt="智能行车记录仪 A810 Pro商品详情第 28 段" decoding="async" loading="lazy" src="images/b9942a212416182e7b328fd5.jpg" data-phone="images/b9942a212416182e7b328fd5.phone-1.webp,740,924">
+        <img class="detail-full" width="1080" height="651" alt="智能行车记录仪 A810 Pro商品详情第 29 段" decoding="async" loading="lazy" src="images/f594aa091542818ce9c2bbe6.jpg" data-phone="images/f594aa091542818ce9c2bbe6.phone-1.webp,740,446">
+        <img class="detail-full" width="1080" height="668" alt="智能行车记录仪 A810 Pro商品详情第 30 段" decoding="async" loading="lazy" src="images/44326150c91d901904c0f0c4.jpg">
+        <img class="detail-full" width="1080" height="1268" alt="智能行车记录仪 A810 Pro商品详情第 31 段" decoding="async" loading="lazy" src="images/c3c5b111ce5383ef5cac516b.jpg" data-phone="images/c3c5b111ce5383ef5cac516b.phone-1.webp,740,869">
+        <img class="detail-full" width="1080" height="1064" alt="智能行车记录仪 A810 Pro商品详情第 32 段" decoding="async" loading="lazy" src="images/98a09a9bdd4ce636e1214229.jpg" data-phone="images/98a09a9bdd4ce636e1214229.phone-1.webp,740,729">
+        <img class="detail-full" width="1080" height="1115" alt="智能行车记录仪 A810 Pro商品详情第 33 段" decoding="async" loading="lazy" src="images/d2c2564acc77a279895274f3.jpg" data-phone="images/d2c2564acc77a279895274f3.phone-1.webp,740,764">
+        <img class="detail-full" width="1080" height="885" alt="智能行车记录仪 A810 Pro商品详情第 34 段" decoding="async" loading="lazy" src="images/8bf7924ba95038678ae9127a.jpg">
+        <img class="detail-full" width="1080" height="1007" alt="智能行车记录仪 A810 Pro商品详情第 35 段" decoding="async" loading="lazy" src="images/87ad5165b9f50160b9d9e430.jpg" data-phone="images/87ad5165b9f50160b9d9e430.phone-1.webp,740,690">
+        <img class="detail-full" width="1080" height="851" alt="智能行车记录仪 A810 Pro商品详情第 36 段" decoding="async" loading="lazy" src="images/dc01c0166bd46ae392042754.jpg" data-phone="images/dc01c0166bd46ae392042754.phone-1.webp,740,583">
+        <img class="detail-full" width="1080" height="1142" alt="智能行车记录仪 A810 Pro商品详情第 37 段" decoding="async" loading="lazy" src="images/e1a47bff653b351adf0a4213.jpg" data-phone="images/e1a47bff653b351adf0a4213.phone-1.webp,740,782">
+        <img class="detail-full" width="1080" height="924" alt="智能行车记录仪 A810 Pro商品详情第 38 段" decoding="async" loading="lazy" src="images/5edd8c976f401362782ca022.jpg">
+        <img class="detail-full" width="1080" height="1149" alt="智能行车记录仪 A810 Pro商品详情第 39 段" decoding="async" loading="lazy" src="images/d81366df08233fe479d2f88e.jpg" data-phone="images/d81366df08233fe479d2f88e.phone-1.webp,740,787">
+        <img class="detail-full" width="1080" height="969" alt="智能行车记录仪 A810 Pro商品详情第 40 段" decoding="async" loading="lazy" src="images/5ed3f1baebb14a9753c5d79f.jpg">
+      </template>
+      <template data-name="智能行车记录仪 A810 SE">
+        <img class="detail-cover" alt="智能行车记录仪 A810 SE详情页首屏" width="520" height="1186" decoding="async" src="images/422585f5b60386df2f333ee9.cover.webp">
+        <img class="detail-full" width="900" height="27400" alt="智能行车记录仪 A810 SE商品详情" decoding="async" src="images/288dc9480436c3e9302b9964.jpg" data-phone="images/288dc9480436c3e9302b9964.phone-1.webp,723,1450;images/288dc9480436c3e9302b9964.phone-2.webp,723,1450;images/288dc9480436c3e9302b9964.phone-3.webp,723,1450;images/288dc9480436c3e9302b9964.phone-4.webp,723,1450;images/288dc9480436c3e9302b9964.phone-5.webp,723,1450;images/288dc9480436c3e9302b9964.phone-6.webp,723,1450;images/288dc9480436c3e9302b9964.phone-7.webp,723,1450;images/288dc9480436c3e9302b9964.phone-8.webp,723,1450;images/288dc9480436c3e9302b9964.phone-9.webp,723,1450;images/288dc9480436c3e9302b9964.phone-10.webp,723,1450;images/288dc9480436c3e9302b9964.phone-11.webp,723,1450;images/288dc9480436c3e9302b9964.phone-12.webp,723,1450;images/288dc9480436c3e9302b9964.phone-13.webp,723,1450;images/288dc9480436c3e9302b9964.phone-14.webp,723,1450;images/288dc9480436c3e9302b9964.phone-15.webp,723,1450;images/288dc9480436c3e9302b9964.phone-16.webp,723,250">
+      </template>
+      <template data-name="智能行车记录仪 M310 Pro">
+        <img class="detail-cover" alt="智能行车记录仪 M310 Pro详情页首屏" width="520" height="1186" decoding="async" src="images/a161f5c17c112ca30ecb4202.cover.webp">
+        <img class="detail-full" width="790" height="1236" alt="智能行车记录仪 M310 Pro商品详情第 1 段" decoding="async" src="images/d9ac5fe8e7039f64561922f9.jpg" data-phone="images/d9ac5fe8e7039f64561922f9.phone-1.webp,740,1158">
+        <img class="detail-full" width="790" height="1440" alt="智能行车记录仪 M310 Pro商品详情第 2 段" decoding="async" loading="lazy" src="images/28f6b2ecdac6d940df74537c.jpg" data-phone="images/28f6b2ecdac6d940df74537c.phone-1.webp,740,1349">
+        <img class="detail-full" width="790" height="1096" alt="智能行车记录仪 M310 Pro商品详情第 3 段" decoding="async" loading="lazy" src="images/f69f41ae9af5a4ff7403c24e.jpg" data-phone="images/f69f41ae9af5a4ff7403c24e.phone-1.webp,740,1027">
+        <img class="detail-full" width="790" height="1147" alt="智能行车记录仪 M310 Pro商品详情第 4 段" decoding="async" loading="lazy" src="images/6d1ec6c94be672642b528c23.jpg" data-phone="images/6d1ec6c94be672642b528c23.phone-1.webp,740,1074">
+        <img class="detail-full" width="790" height="1078" alt="智能行车记录仪 M310 Pro商品详情第 5 段" decoding="async" loading="lazy" src="images/a23cef973bad9c1d6ce002bc.jpg" data-phone="images/a23cef973bad9c1d6ce002bc.phone-1.webp,740,1010">
+        <img class="detail-full" width="790" height="1015" alt="智能行车记录仪 M310 Pro商品详情第 6 段" decoding="async" loading="lazy" src="images/eebdc8aa4ebae1cebe89465d.jpg" data-phone="images/eebdc8aa4ebae1cebe89465d.phone-1.webp,740,951">
+        <img class="detail-full" width="790" height="945" alt="智能行车记录仪 M310 Pro商品详情第 7 段" decoding="async" loading="lazy" src="images/09f5246d81882677e52eaf40.jpg" data-phone="images/09f5246d81882677e52eaf40.phone-1.webp,740,885">
+        <img class="detail-full" width="790" height="1331" alt="智能行车记录仪 M310 Pro商品详情第 8 段" decoding="async" loading="lazy" src="images/719023adffb04f08d89705d2.jpg" data-phone="images/719023adffb04f08d89705d2.phone-1.webp,740,1247">
+        <img class="detail-full" width="790" height="1612" alt="智能行车记录仪 M310 Pro商品详情第 9 段" decoding="async" loading="lazy" src="images/91f79e49353d2d531d26b2c6.jpg" data-phone="images/91f79e49353d2d531d26b2c6.phone-1.webp,740,1450;images/91f79e49353d2d531d26b2c6.phone-2.webp,740,60">
+        <img class="detail-full" width="790" height="1519" alt="智能行车记录仪 M310 Pro商品详情第 10 段" decoding="async" loading="lazy" src="images/fdc6de9fd1de2d416385f8f0.jpg" data-phone="images/fdc6de9fd1de2d416385f8f0.phone-1.webp,740,1423">
+        <img class="detail-full" width="790" height="860" alt="智能行车记录仪 M310 Pro商品详情第 11 段" decoding="async" loading="lazy" src="images/f85dfa9a5417ffe158481a66.jpg" data-phone="images/f85dfa9a5417ffe158481a66.phone-1.webp,740,806">
+        <img class="detail-full" width="790" height="1286" alt="智能行车记录仪 M310 Pro商品详情第 12 段" decoding="async" loading="lazy" src="images/44b0b942ab0d70338a565e8f.jpg" data-phone="images/44b0b942ab0d70338a565e8f.phone-1.webp,740,1205">
+        <img class="detail-full" width="790" height="1316" alt="智能行车记录仪 M310 Pro商品详情第 13 段" decoding="async" loading="lazy" src="images/81f3bb247e804979153b77d6.jpg" data-phone="images/81f3bb247e804979153b77d6.phone-1.webp,740,1233">
+        <img class="detail-full" width="790" height="1265" alt="智能行车记录仪 M310 Pro商品详情第 14 段" decoding="async" loading="lazy" src="images/aafaaf5624e189b33dc88835.jpg">
+        <img class="detail-full" width="790" height="740" alt="智能行车记录仪 M310 Pro商品详情第 15 段" decoding="async" loading="lazy" src="images/9006ac8709f60c59f4878c19.jpg">
+      </template>
+    </section>
+    <section class="track" id="desktop-view" role="tabpanel" aria-labelledby="desktop-tab" hidden>
+      <div class="orbit" role="group" aria-label="产品轨道">
+        <button class="tile" type="button" aria-label="查看小米智能宠物饮水机 2"><img alt="" draggable="false" src="images/5c8025a97cd45d6c28cb130d.jpg"></button>
+        <button class="tile" type="button" aria-label="查看小米智能宠物喂食器 2"><img alt="" draggable="false" src="images/d9fe7c0b2fca9a1c89705a3d.jpg"></button>
+        <button class="tile" type="button" aria-label="查看小米室外摄像机 BW400 Pro Set"><img alt="" draggable="false" src="images/a7a853e1f9c36c26a8464260.jpg"></button>
+        <button class="tile" type="button" aria-label="查看米家智能宠物喂食器 2 可视版"><img alt="" draggable="false" src="images/de4ca809d3e2d533f65c3173.jpg"></button>
+        <button class="tile" type="button" aria-label="查看小米智能门铃 4"><img alt="" draggable="false" src="images/d4d357119307968ad70ffe54.jpg"></button>
+        <button class="tile" type="button" aria-label="查看小米智能门铃 4 Pro"><img alt="" draggable="false" src="images/0be342043c123715fec7fdd2.jpg"></button>
+        <button class="tile" type="button" aria-label="查看小米智能猫眼 2"><img alt="" draggable="false" src="images/816fbbf848060baaf9d3a087.jpg"></button>
+        <button class="tile" type="button" aria-label="查看小米室外摄像机 BW500"><img alt="" draggable="false" src="images/444bbc2559db0dbc5d964603.jpg"></button>
+        <button class="tile" type="button" aria-label="查看智能行车记录仪 A400 Pro"><img alt="" draggable="false" style="object-position: right top" src="images/4eb9170960d87e3673da9585.jpg"></button>
+        <button class="tile" type="button" aria-label="查看智能行车记录仪 A810 SE"><img alt="" draggable="false" style="object-position: right top" src="images/04750a57b21f42ed25866225.jpg"></button>
+        <button class="tile" type="button" aria-label="查看TP07 无线充气泵"><img alt="" draggable="false" style="object-position: right top" src="images/9fdcbc2d54f67fb0ec179561.jpg"></button>
+        <button class="tile" type="button" aria-label="查看云台行车记录仪 X800"><img alt="" draggable="false" style="object-position: right top" src="images/c20af09590a03d1d184f487c.jpg"></button>
+      </div>
+      <div class="dock">
+        <div class="device desktop-mockup">
+          <div class="screen" id="desktop-screen" tabindex="0" role="region" aria-label="商品详情，可纵向滚动"></div>
+          <input class="detail-scrollbar" type="range" min="0" max="100" step="1" value="0"
+                 aria-label="PC 端商品详情纵向滑动条" aria-orientation="vertical" aria-controls="desktop-screen">
+        </div>
+      </div>
+      <button class="arc-arrow" type="button" data-step="-1" aria-label="上一个案例"></button>
+      <button class="arc-arrow" type="button" data-step="1" aria-label="下一个案例"></button>
+      <template data-name="小米智能宠物饮水机 2">
+        <img class="detail-cover" alt="小米智能宠物饮水机 2详情页首屏" decoding="async" src="images/daa9054c832ebdd941d4133f.cover.webp">
+        <img class="detail-full" width="2560" height="21763" alt="Xiaomi Smart Pet Fountain 2 商品详情" decoding="async" src="images/d13d7cdae2c8f4e1428e0a16.jpg" data-phone="images/d13d7cdae2c8f4e1428e0a16.phone-1.webp,740,1450;images/d13d7cdae2c8f4e1428e0a16.phone-2.webp,740,1450;images/d13d7cdae2c8f4e1428e0a16.phone-3.webp,740,1450;images/d13d7cdae2c8f4e1428e0a16.phone-4.webp,740,1450;images/d13d7cdae2c8f4e1428e0a16.phone-5.webp,740,491">
+      </template>
+      <template data-name="小米智能宠物喂食器 2">
+        <img class="detail-cover" alt="小米智能宠物喂食器 2详情页首屏" decoding="async" src="images/ac9509fa5fb9e3bedd8abb9f.cover.webp">
+        <img class="detail-full" width="2560" height="19700" alt="小米智能宠物喂食器 2商品详情" decoding="async" src="images/0f7f07a094e3e03edc1bb676.jpg" data-phone="images/0f7f07a094e3e03edc1bb676.phone-1.webp,740,1450;images/0f7f07a094e3e03edc1bb676.phone-2.webp,740,1450;images/0f7f07a094e3e03edc1bb676.phone-3.webp,740,1450;images/0f7f07a094e3e03edc1bb676.phone-4.webp,740,1344">
+      </template>
+      <template data-name="小米室外摄像机 BW400 Pro Set">
+        <img class="detail-cover" alt="小米室外摄像机 BW400 Pro Set详情页首屏" decoding="async" src="images/387e458f4f25129a68b129d2.cover.webp">
+        <img class="detail-full" width="2560" height="28000" alt="小米室外摄像机 BW400 Pro Set商品详情" decoding="async" src="images/be262cb783dbc613d0f9fb75.jpg" data-phone="images/be262cb783dbc613d0f9fb75.phone-1.webp,740,1450;images/be262cb783dbc613d0f9fb75.phone-2.webp,740,1450;images/be262cb783dbc613d0f9fb75.phone-3.webp,740,1450;images/be262cb783dbc613d0f9fb75.phone-4.webp,740,1450;images/be262cb783dbc613d0f9fb75.phone-5.webp,740,1450;images/be262cb783dbc613d0f9fb75.phone-6.webp,740,846">
+      </template>
+      <template data-name="米家智能宠物喂食器 2 可视版">
+        <img class="detail-cover" alt="米家智能宠物喂食器 2 可视版详情页首屏" decoding="async" src="images/bcf126bfd5aa18f7e21623e8.cover.webp">
+        <img class="detail-full" width="1226" height="13371" alt="米家智能宠物喂食器 2 可视版商品详情" decoding="async" src="images/db3b1b52e20114a114019d9f.jpg" data-phone="images/db3b1b52e20114a114019d9f.phone-1.webp,740,1450;images/db3b1b52e20114a114019d9f.phone-2.webp,740,1450;images/db3b1b52e20114a114019d9f.phone-3.webp,740,1450;images/db3b1b52e20114a114019d9f.phone-4.webp,740,1450;images/db3b1b52e20114a114019d9f.phone-5.webp,740,1450;images/db3b1b52e20114a114019d9f.phone-6.webp,740,821">
+      </template>
+      <template data-name="小米智能门铃 4">
+        <img class="detail-cover" alt="小米智能门铃 4详情页首屏" decoding="async" src="images/6a9130bd0561a960b54c9f0c.cover.webp">
+        <img class="detail-full" width="1226" height="17812" alt="小米智能门铃 4商品详情" decoding="async" src="images/5551ebdb9d47210e2ed2bdb9.jpg" data-phone="images/5551ebdb9d47210e2ed2bdb9.phone-1.webp,740,1450;images/5551ebdb9d47210e2ed2bdb9.phone-2.webp,740,1450;images/5551ebdb9d47210e2ed2bdb9.phone-3.webp,740,1450;images/5551ebdb9d47210e2ed2bdb9.phone-4.webp,740,1450;images/5551ebdb9d47210e2ed2bdb9.phone-5.webp,740,1450;images/5551ebdb9d47210e2ed2bdb9.phone-6.webp,740,1450;images/5551ebdb9d47210e2ed2bdb9.phone-7.webp,740,1450;images/5551ebdb9d47210e2ed2bdb9.phone-8.webp,740,601">
+      </template>
+      <template data-name="小米智能门铃 4 Pro">
+        <img class="detail-cover" alt="小米智能门铃 4 Pro详情页首屏" decoding="async" src="images/63fc0176b1b8f61ceda38a2e.cover.webp">
+        <img class="detail-full" width="1226" height="21621" alt="小米智能门铃 4 Pro商品详情" decoding="async" src="images/aeb808fdb23d139495987bd2.jpg" data-phone="images/aeb808fdb23d139495987bd2.phone-1.webp,740,1450;images/aeb808fdb23d139495987bd2.phone-2.webp,740,1450;images/aeb808fdb23d139495987bd2.phone-3.webp,740,1450;images/aeb808fdb23d139495987bd2.phone-4.webp,740,1450;images/aeb808fdb23d139495987bd2.phone-5.webp,740,1450;images/aeb808fdb23d139495987bd2.phone-6.webp,740,1450;images/aeb808fdb23d139495987bd2.phone-7.webp,740,1450;images/aeb808fdb23d139495987bd2.phone-8.webp,740,1450;images/aeb808fdb23d139495987bd2.phone-9.webp,740,1450">
+      </template>
+      <template data-name="小米智能猫眼 2">
+        <img class="detail-cover" alt="小米智能猫眼 2详情页首屏" decoding="async" src="images/8dbaa62b3564c83ca693f527.cover.webp">
+        <img class="detail-full" width="1226" height="16642" alt="小米智能猫眼 2商品详情" decoding="async" src="images/5d24df1e092b47c8a2c94deb.jpg" data-phone="images/5d24df1e092b47c8a2c94deb.phone-1.webp,740,1450;images/5d24df1e092b47c8a2c94deb.phone-2.webp,740,1450;images/5d24df1e092b47c8a2c94deb.phone-3.webp,740,1450;images/5d24df1e092b47c8a2c94deb.phone-4.webp,740,1450;images/5d24df1e092b47c8a2c94deb.phone-5.webp,740,1450;images/5d24df1e092b47c8a2c94deb.phone-6.webp,740,1450;images/5d24df1e092b47c8a2c94deb.phone-7.webp,740,1345">
+      </template>
+      <template data-name="小米室外摄像机 BW500">
+        <img class="detail-cover" alt="小米室外摄像机 BW500详情页首屏" decoding="async" src="images/09f2eedbb3364553848ddb86.cover.webp">
+        <img class="detail-full" width="1226" height="17089" alt="小米室外摄像机 BW500商品详情" decoding="async" src="images/95ea4ac2749b274c4ca1d1ca.jpg" data-phone="images/95ea4ac2749b274c4ca1d1ca.phone-1.webp,740,1450;images/95ea4ac2749b274c4ca1d1ca.phone-2.webp,740,1450;images/95ea4ac2749b274c4ca1d1ca.phone-3.webp,740,1450;images/95ea4ac2749b274c4ca1d1ca.phone-4.webp,740,1450;images/95ea4ac2749b274c4ca1d1ca.phone-5.webp,740,1450;images/95ea4ac2749b274c4ca1d1ca.phone-6.webp,740,1450;images/95ea4ac2749b274c4ca1d1ca.phone-7.webp,740,1450;images/95ea4ac2749b274c4ca1d1ca.phone-8.webp,740,165">
+      </template>
+      <template data-name="智能行车记录仪 A400 Pro">
+        <img class="detail-cover" alt="智能行车记录仪 A400 Pro详情页首屏" width="860" height="594" decoding="async" src="images/4eb9170960d87e3673da9585.cover.webp">
+        <img class="detail-full" width="2880" height="23375" alt="智能行车记录仪 A400 Pro商品详情" decoding="async" src="images/4ca15adfc63f1423a193008d.jpg" data-phone="images/4ca15adfc63f1423a193008d.phone-1.webp,740,1450;images/4ca15adfc63f1423a193008d.phone-2.webp,740,1450;images/4ca15adfc63f1423a193008d.phone-3.webp,740,1450;images/4ca15adfc63f1423a193008d.phone-4.webp,740,1450;images/4ca15adfc63f1423a193008d.phone-5.webp,740,206">
+      </template>
+      <template data-name="智能行车记录仪 A810 SE">
+        <img class="detail-cover" alt="智能行车记录仪 A810 SE详情页首屏" width="860" height="594" decoding="async" src="images/04750a57b21f42ed25866225.cover.webp">
+        <img class="detail-full" width="2880" height="27995" alt="智能行车记录仪 A810 SE商品详情" decoding="async" src="images/dfc2f227736919237fd1ddbc.jpg" data-phone="images/dfc2f227736919237fd1ddbc.phone-1.webp,740,1450;images/dfc2f227736919237fd1ddbc.phone-2.webp,740,1450;images/dfc2f227736919237fd1ddbc.phone-3.webp,740,1450;images/dfc2f227736919237fd1ddbc.phone-4.webp,740,1450;images/dfc2f227736919237fd1ddbc.phone-5.webp,740,1394">
+      </template>
+      <template data-name="TP07 无线充气泵">
+        <img class="detail-cover" alt="TP07 无线充气泵详情页首屏" width="860" height="594" decoding="async" src="images/9fdcbc2d54f67fb0ec179561.cover.webp">
+        <img class="detail-full" width="2880" height="22015" alt="TP07 无线充气泵商品详情" decoding="async" src="images/19b83b02f7a1edaeab66103e.jpg" data-phone="images/19b83b02f7a1edaeab66103e.phone-1.webp,740,1450;images/19b83b02f7a1edaeab66103e.phone-2.webp,740,1450;images/19b83b02f7a1edaeab66103e.phone-3.webp,740,1450;images/19b83b02f7a1edaeab66103e.phone-4.webp,740,1306">
+      </template>
+      <template data-name="云台行车记录仪 X800">
+        <img class="detail-cover" alt="云台行车记录仪 X800详情页首屏" width="860" height="594" decoding="async" src="images/c20af09590a03d1d184f487c.cover.webp">
+        <img class="detail-full" width="2880" height="23637" alt="云台行车记录仪 X800商品详情" decoding="async" src="images/2ca6c98bbe27c3206d452773.jpg" data-phone="images/2ca6c98bbe27c3206d452773.phone-1.webp,740,1450;images/2ca6c98bbe27c3206d452773.phone-2.webp,740,1450;images/2ca6c98bbe27c3206d452773.phone-3.webp,740,1450;images/2ca6c98bbe27c3206d452773.phone-4.webp,740,1450;images/2ca6c98bbe27c3206d452773.phone-5.webp,740,274">
+      </template>
+    </section>
+  </div>
+  <div class="case-controls">
+    <p class="case-name" id="case-name"></p>
+    <div class="case-progress">
+      <span class="case-count" id="case-count"></span>
+      <input id="rail-slider" type="range" min="0" max="7" value="0"
+             aria-label="选择案例" aria-controls="mobile-view">
+      <button class="motion-control" id="motion-control" type="button">暂停轮播</button>
+    </div>
+  </div>
+</main>
+<script>
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const gallery = document.querySelector('.gallery');
+  const slider = document.getElementById('rail-slider');
+  const caseName = document.getElementById('case-name');
+  const caseCount = document.getElementById('case-count');
+  const motionButton = document.getElementById('motion-control');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const canHover = matchMedia('(hover: hover)');
+  const panels = tabs.map(tab => {
+    const track = document.getElementById(tab.getAttribute('aria-controls'));
+    return {
+      track,
+      screen: track.querySelector('.screen'),
+      scrollbar: track.querySelector('.detail-scrollbar'),
+      scrollbarPointer: null,
+      pendingScroll: null,
+      dock: track.querySelector('.dock'),
+      hovered: false,
+      tiles: [...track.querySelectorAll('.tile')],
+      sources: [...track.querySelectorAll('template')],
+      scrollPositions: [],
+      covers: [],
+      requestedDetail: -1,
+      outgoingCover: null,
+      fadeTimer: 0,
+      phase: 0, shown: -1, pane: null, travel: null, width: 0, verticalOrigin: 0
+    };
+  });
+  let active = panels[0];
+  let requestedMode = 0;
+  const phoneViewport = matchMedia('(max-width: 768px)');
+  let autoplay = !reducedMotion.matches && !phoneViewport.matches;
+  let reading = false;
+  let gesture = null;
+  let suppressClick = false;
+  let resumeAfter = 0;
+  let lastFrame = null;
+  let frame = 0;
+
+  // 只调整舞台光色，让设备中的素材与背景统一。
+  const sceneTints = ['#3c4428', '#48402b', '#273c3a', '#493d2b',
+                      '#333d2d', '#242d3d', '#3c352a', '#273b40'];
+  const wrap = (value, total) => ((value % total) + total) % total;
+  const relative = (value, total) => wrap(value + total / 2, total) - total / 2;
+  const settleTime = 200;
+
+  function measureArc(panel) {
+    panel.width = panel.track.clientWidth;
+    const tile = panel.tiles[0];
+    panel.verticalOrigin = tile.offsetTop + tile.offsetHeight / 2 - panel.track.clientHeight * .40;
+  }
+
+  function drawArc(panel) {
+    const { width, phase, tiles } = panel;
+    const radiusX = Math.min(width * .69, 848);
+    const radiusY = Math.min(width * .36, 352);
+    tiles.forEach((tile, index) => {
+      // 每个产品只有一个节点。使用循环距离计算角度，向左滚动时角度持续递减。
+      // 左右回绕发生在背面，卡片已完全淡出，所以首尾之间仍是同一个角间距。
+      const offset = relative(index - phase, tiles.length);
+      const distance = Math.abs(offset);
+      const angle = offset * Math.PI / 7.9;
+      const x = radiusX * Math.sin(angle);
+      const y = radiusY * (1 - Math.cos(angle));
+      const z = -distance * 40;
+      const yaw = -offset * 4;
+      const scale = 1 - distance * .052;
+      const edgeFade = Math.max(0, Math.min(1, (3.77 - distance) / .62));
+      // 先投影到轨道平面，再对按钮本身做立体倾斜。可见卡片和点击区域使用同一变换。
+      const depth = 1000 / (1000 - z);
+      const projectedX = x * depth;
+      const projectedY = (y + panel.verticalOrigin) * depth - panel.verticalOrigin;
+      tile.style.transform = `translate3d(calc(-50% + ${projectedX.toFixed(2)}px), ${projectedY.toFixed(2)}px, 0) perspective(1000px) rotateY(${yaw}deg) rotateZ(${offset * 10}deg) scale(${scale * depth})`;
+      tile.style.setProperty('--arc-opacity', edgeFade * (1 - distance * .042));
+      // 景深按小步更新，再由 CSS 补间，减少持续轮播时的滤镜开销。
+      const glassDepth = String(Math.min(8, Math.round(distance * 2.6)) / 8);
+      if (tile.style.getPropertyValue('--arc-depth') !== glassDepth) {
+        tile.style.setProperty('--arc-depth', glassDepth);
+      }
+      tile.style.zIndex = String(8 - Math.round(distance * 2));
+      const outside = distance >= 3.65;
+      const tabIndex = outside ? -1 : 0;
+      if (tile.tabIndex !== tabIndex || !tile.hasAttribute('aria-hidden')) {
+        tile.tabIndex = tabIndex;
+        tile.setAttribute('aria-hidden', String(outside));
+      }
+    });
+  }
+
+  function prepareCover(panel, index) {
+    let cover = panel.covers[index];
+    if (!cover) {
+      const source = panel.sources[index].content.querySelector('.detail-cover');
+      cover = { image: document.importNode(source, false), decodedAt: -Infinity };
+      panel.covers[index] = cover;
+    }
+    // 临近案例提前解码。缓存不再新鲜时，请浏览器确认图像可绘制再接管屏幕。
+    if (performance.now() - cover.decodedAt < 6000) return cover;
+    if (cover.pending) return cover;
+    cover.pending = cover.image.decode().then(() => {
+      cover.decodedAt = performance.now();
+      cover.pending = null;
+      return true;
+    }, () => {
+      cover.pending = null;
+      return false;
+    });
+    return cover;
+  }
+
+  function warmAdjacentCovers(panel, index) {
+    const offsets = phoneViewport.matches ? [1, -1] : [1, -1, 2, -2];
+    function next() {
+      if (panel !== active || panel.shown !== index || !offsets.length) return;
+      const neighbor = wrap(index + offsets.shift(), panel.sources.length);
+      const cover = prepareCover(panel, neighbor);
+      if (cover.pending) cover.pending.then(queue);
+      else queue();
+    }
+    function queue() {
+      if (window.requestIdleCallback) window.requestIdleCallback(next, { timeout: 700 });
+      else setTimeout(next, 80);
+    }
+    queue();
+  }
+
+  function clearOutgoingCover(panel) {
+    clearTimeout(panel.fadeTimer);
+    panel.outgoingCover?.remove();
+    panel.outgoingCover = null;
+  }
+
+  function updateCaseControls(panel, index) {
+    const name = panel.sources[index].dataset.name;
+    gallery.style.setProperty('--scene-tint', sceneTints[index] ?? '#141414');
+    caseName.textContent = name;
+    caseCount.textContent = `${String(index + 1).padStart(2, '0')} / ${String(panel.tiles.length).padStart(2, '0')}`;
+    slider.max = panel.tiles.length - 1;
+    slider.value = index;
+    slider.style.setProperty('--rail-progress', `${Number(slider.value) / Number(slider.max) * 100}%`);
+    slider.setAttribute('aria-valuetext', name);
+  }
+
+  function commitDetail(panel, index, cover) {
+    if (panel !== active || panel.requestedDetail !== index || panel.shown === index) return;
+    clearOutgoingCover(panel);
+    const previous = panel.pane;
+    const position = panel.screen.scrollTop;
+    if (hasFullDetail(panel)) panel.scrollPositions[panel.shown] = position;
+
+    cover.classList.remove('detail-outgoing');
+    cover.removeAttribute('aria-hidden');
+    const pane = document.createElement('div');
+    pane.className = 'detail-pane';
+    pane.append(cover);
+    // 仍在首屏时用上一张已解码的封面叠化。快速重选时始终只保留一层旧画面。
+    if (previous && position < 3 && !reducedMotion.matches && !phoneViewport.matches) {
+      const outgoing = panel.covers[panel.shown].image;
+      outgoing.classList.add('detail-outgoing');
+      outgoing.setAttribute('aria-hidden', 'true');
+      pane.append(outgoing);
+      panel.outgoingCover = outgoing;
+      panel.fadeTimer = setTimeout(() => clearOutgoingCover(panel), 240);
+    }
+    // 先接入已解码的图像，再移走上一页，两步在同一帧完成。
+    panel.screen.append(pane);
+    previous?.remove();
+    panel.pane = pane;
+    panel.shown = index;
+    panel.screen.scrollTop = 0;
+    panel.pendingScroll = null;
+    panel.scrollbar.value = 0;
+    panel.screen.removeAttribute('aria-busy');
+    panel.screen.setAttribute('aria-label', `${panel.sources[index].dataset.name}详情，可纵向滚动`);
+    panel.tiles.forEach((tile, i) => tile.setAttribute('aria-current', String(i === index)));
+    updateCaseControls(panel, index);
+    warmAdjacentCovers(panel, index);
+    if (!panel.travel && wantsDetail(panel)) loadFullDetail(panel);
+    schedule();
+  }
+
+  function showDetail(panel, index) {
+    if (panel.requestedDetail === index) return;
+    panel.requestedDetail = index;
+    if (panel.shown === index) return;
+    const cover = prepareCover(panel, index);
+    if (!cover.pending || phoneViewport.matches || !panel.pane) commitDetail(panel, index, cover.image);
+    else cover.pending.then(ready => {
+      if (ready) commitDetail(panel, index, cover.image);
+    });
+  }
+
+  function hasFullDetail(panel) {
+    return !!panel.pane?.querySelector('.detail-full') && !panel.pane.classList.contains('is-loading');
+  }
+
+  function detailScrollDistance(panel) {
+    return Math.max(0, panel.screen.scrollHeight - panel.screen.clientHeight);
+  }
+
+  function syncDetailScrollbar(panel) {
+    if (!hasFullDetail(panel) || panel.track.hidden) return;
+    const distance = detailScrollDistance(panel);
+    panel.scrollbar.value = distance > 0 ? Math.round(panel.screen.scrollTop / distance * 100) : 0;
+  }
+
+  function applyPendingDetailScroll(panel) {
+    if (panel.pendingScroll !== null) {
+      panel.screen.scrollTop = panel.pendingScroll * detailScrollDistance(panel);
+      panel.pendingScroll = null;
+    }
+    syncDetailScrollbar(panel);
+  }
+
+  function loadFullDetail(panel) {
+    const { pane, shown, screen } = panel;
+    if (panel !== active || panel.travel || !pane || shown !== panel.requestedDetail ||
+        pane.classList.contains('is-loading') || hasFullDetail(panel)) return;
+
+    pane.classList.add('is-loading');
+    screen.setAttribute('aria-busy', 'true');
+    const stillSelected = () => panel === active && panel.pane === pane && shown === panel.requestedDetail && !panel.travel;
+    function endLoad() {
+      pane.classList.remove('is-loading');
+      if (panel.pane === pane) screen.removeAttribute('aria-busy');
+    }
+
+    // 给滑入和首屏叠化一帧绘制机会，再解码大尺寸长图。
+    requestAnimationFrame(() => {
+      if (!stillSelected()) { endLoad(); return; }
+      const phone = matchMedia('(max-width: 768px)').matches;
+      const sources = [...panel.sources[shown].content.querySelectorAll('.detail-full')].flatMap(source => {
+        if (!phone || !source.dataset.phone) return [source];
+        return source.dataset.phone.split(';').map((spec, index) => {
+          const [url, width, height] = spec.split(',');
+          const part = document.createElement('img');
+          part.className = 'detail-full';
+          part.alt = source.alt + ' · ' + (index + 1);
+          part.width = Number(width);
+          part.height = Number(height);
+          part.loading = 'lazy';
+          part.decoding = 'async';
+          part.src = url;
+          return part;
+        });
+      });
+      const readyImages = [];
+      let heightInWidths = 0;
+      // 首屏内可见的切图一起解码，避免从首屏预览接入详情时露出空白。
+      for (const source of sources) {
+        const image = document.importNode(source, false);
+        image.loading = 'eager';
+        readyImages.push(image);
+        heightInWidths += source.height / source.width;
+        if (heightInWidths >= 2.28) break;
+      }
+      Promise.all(readyImages.map(image => image.decode())).then(() => {
+        if (!stillSelected()) { endLoad(); return; }
+        const position = screen.scrollTop || panel.scrollPositions[shown] || 0;
+        // 首段可绘制后接上完整详情；后面的切图按页面位置逐段懒加载。
+        pane.append(...readyImages, ...sources.slice(readyImages.length).map(source => document.importNode(source, false)));
+        panel.covers[shown].image.remove();
+        endLoad();
+        screen.scrollTop = position;
+        applyPendingDetailScroll(panel);
+      }, () => {
+        endLoad();
+        if (panel.pane !== pane) return;
+        panel.pendingScroll = null;
+        panel.scrollbar.value = 0;
+      });
+    });
+  }
+
+  function selectMode(index) {
+    requestedMode = index;
+    const panel = panels[index];
+    const target = wrap(Math.round(panel.phase), panel.tiles.length);
+    const cover = prepareCover(panel, target);
+    if (panel === active || panel.pane || !cover.pending || phoneViewport.matches) activateMode(index);
+    else cover.pending.then(ready => {
+      if (ready && requestedMode === index) activateMode(index);
+    });
+  }
+
+  function activateMode(index) {
+    active.travel = null;
+    active.requestedDetail = active.shown;
+    setReading(false);
+    active = panels[index];
+    tabs.forEach((tab, i) => {
+      tab.setAttribute('aria-selected', String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+      panels[i].track.hidden = i !== index;
+    });
+    measureArc(active);
+    active.hovered = canHover.matches && active.dock.matches(':hover');
+    resumeAfter = 0;
+    slider.setAttribute('aria-controls', active.track.id);
+    const target = wrap(Math.round(active.phase), active.tiles.length);
+    if (active.shown >= 0) updateCaseControls(active, active.shown);
+    showDetail(active, target);
+    drawArc(active);
+    if (hasFullDetail(active)) applyPendingDetailScroll(active);
+    if (wantsDetail(active)) loadFullDetail(active);
+    schedule();
+  }
+
+  function moveTo(target, { immediate = false, focusDetail = false } = {}) {
+    const panel = active;
+    const total = panel.tiles.length;
+    const from = panel.phase;
+    const offset = relative(target - from, total);
+    const index = wrap(Math.round(target), total);
+    panel.requestedDetail = panel.shown;
+    prepareCover(panel, index);
+    if (immediate || reducedMotion.matches || phoneViewport.matches || Math.abs(offset) < .01) {
+      panel.travel = null;
+      panel.phase = wrap(target, total);
+      drawArc(panel);
+      showDetail(panel, index);
+      finishSelection(panel, focusDetail, performance.now());
+    } else {
+      // 近邻迅速归位，较远的卡片稍多留一点时间。连续点击从画面当前位置重新计算。
+      const duration = Math.min(425, 280 + Math.abs(offset) * 40);
+      panel.travel = { from, to: from + offset, index, duration, focusDetail, start: performance.now() };
+    }
+    schedule();
+  }
+
+  function wantsDetail(panel) {
+    return panel.hovered || reading || panel.scrollbarPointer !== null || panel.pendingScroll !== null ||
+      panel.screen.matches(':focus-visible') || !autoplay;
+  }
+
+  function finishSelection(panel, focusDetail, time) {
+    panel.travel = null;
+    resumeAfter = time + settleTime;
+    // 完整长图的解码留到归位之后。滑动中仅切换轻量首屏，保持动画连贯。
+    const selected = panel.shown;
+    requestAnimationFrame(() => {
+      if (active !== panel || panel.travel || panel.shown !== selected) return;
+      if (focusDetail) panel.screen.focus({ preventScroll: true });
+      if (wantsDetail(panel)) loadFullDetail(panel);
+    });
+  }
+
+  function isReading() {
+    return reading || active.hovered || active.scrollbarPointer !== null || active.screen.matches(':focus-visible');
+  }
+
+  function animate(time) {
+    frame = 0;
+    const elapsed = lastFrame === null ? 0 : Math.min(time - lastFrame, 40);
+    lastFrame = time;
+    const panel = active;
+    const { tiles, travel } = panel;
+    const canRoll = autoplay && !document.hidden && !isReading() && !gesture && time >= resumeAfter;
+
+    if (travel) {
+      const progress = Math.min(1, (time - travel.start) / travel.duration);
+      const eased = 1 - (1 - progress) ** 3;
+      const position = travel.from + (travel.to - travel.from) * eased;
+      panel.phase = wrap(position, tiles.length);
+      drawArc(panel);
+      // 卡片靠近中心、已被固定设备遮挡时接上详情；归位与画面叠化并行。
+      if (panel.shown !== travel.index && Math.abs(travel.to - position) <= .20) {
+        showDetail(panel, travel.index);
+      }
+      if (progress === 1) {
+        finishSelection(panel, travel.focusDetail, time);
+      }
+    } else if (canRoll) {
+      panel.phase = wrap(panel.phase + elapsed / 4900, tiles.length);
+      drawArc(panel);
+      showDetail(panel, wrap(Math.round(panel.phase), tiles.length));
+    }
+    // 暂停期间不启动动画帧或重绘卡片。延迟恢复使用一次定时回调。
+    schedule();
+  }
+
+  let resumeTimer = 0;
+  function schedule() {
+    clearTimeout(resumeTimer);
+    if (frame) return;
+    if (!active.pane && !active.travel) { lastFrame = null; return; }
+    if (document.hidden) { lastFrame = null; return; }
+    if (!active.travel && (!autoplay || isReading() || gesture)) {
+      lastFrame = null;
+      return;
+    }
+    if (!active.travel && performance.now() < resumeAfter) {
+      lastFrame = null;
+      resumeTimer = setTimeout(schedule, resumeAfter - performance.now() + 5);
+      return;
+    }
+    frame = requestAnimationFrame(animate);
+  }
+
+  function updateMotionButton() {
+    motionButton.textContent = autoplay && !reading ? '暂停轮播' : '继续轮播';
+  }
+
+  function setReading(value) {
+    reading = value;
+    updateMotionButton();
+  }
+
+  motionButton.addEventListener('click', () => {
+    autoplay = reading || !autoplay;
+    setReading(false);
+    resumeAfter = 0;
+    if (!autoplay) loadFullDetail(active);
+    updateMotionButton();
+    schedule();
+  });
+  reducedMotion.addEventListener('change', event => {
+    if (event.matches) autoplay = false;
+    updateMotionButton();
+    schedule();
+  });
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectMode(index));
+    tab.addEventListener('keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1
+        : wrap(index + (event.key === 'ArrowRight' ? 1 : -1), tabs.length);
+      selectMode(next);
+      tabs[next].focus();
+    });
+  });
+
+  function selectTile(tile, focusDetail = false) {
+    const index = active.tiles.indexOf(tile);
+    if (index < 0) return;
+    setReading(false);
+    if (active.travel?.index === index) {
+      if (focusDetail) active.travel.focusDetail = true;
+      return;
+    }
+    moveTo(index, { focusDetail });
+  }
+
+  gallery.addEventListener('click', event => {
+    if (suppressClick) return;
+    const arrow = event.target.closest('[data-step]');
+    const tile = event.target.closest('.tile');
+    if (arrow) moveTo(Math.round(active.travel?.to ?? active.phase) + Number(arrow.dataset.step));
+    if (tile) selectTile(tile, event.detail === 0);
+  });
+  gallery.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(event.key) || event.target.closest('.screen, .detail-scrollbar')) return;
+    event.preventDefault();
+    moveTo(Math.round(active.travel?.to ?? active.phase) + (event.key === 'ArrowRight' ? 1 : -1));
+  });
+  slider.addEventListener('input', () => moveTo(Number(slider.value), { immediate: true }));
+
+  for (const panel of panels) {
+    const { screen, dock, scrollbar } = panel;
+    function requestDetail() {
+      if (!panel.travel) loadFullDetail(panel);
+    }
+    dock.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'mouse') return;
+      panel.hovered = true;
+      requestDetail();
+      schedule();
+    });
+    dock.addEventListener('pointerleave', event => {
+      if (event.pointerType !== 'mouse') return;
+      panel.hovered = false;
+      schedule();
+    });
+    screen.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'mouse') setReading(true);
+      requestDetail();
+      schedule();
+    });
+    screen.addEventListener('focus', () => { requestDetail(); schedule(); });
+    screen.addEventListener('blur', schedule);
+    screen.addEventListener('wheel', requestDetail, { passive: true });
+    screen.addEventListener('scroll', () => syncDetailScrollbar(panel), { passive: true });
+
+    scrollbar.addEventListener('pointerdown', event => {
+      panel.scrollbarPointer = event.pointerId;
+      if (event.pointerType !== 'mouse') setReading(true);
+      requestDetail();
+      schedule();
+    });
+    scrollbar.addEventListener('keydown', event => {
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
+           'PageUp', 'PageDown', 'Home', 'End'].includes(event.key)) {
+        setReading(true);
+        schedule();
+      }
+    });
+    scrollbar.addEventListener('input', () => {
+      // 长图加载时暂存拖动位置，加载完成后直接落到对应位置。
+      panel.pendingScroll = Number(scrollbar.value) / 100;
+      if (hasFullDetail(panel)) applyPendingDetailScroll(panel);
+      else requestDetail();
+    });
+    scrollbar.addEventListener('blur', () => { setReading(false); schedule(); });
+  }
+
+  // 中心屏不拦截手势。轨道只在横向移动超出阈值后接管拖动。
+  gallery.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0 || event.target.closest('.screen, .detail-scrollbar, .arc-arrow')) return;
+    active.travel = null;
+    active.requestedDetail = active.shown;
+    const tile = event.target.closest('.tile');
+    gesture = { id: event.pointerId, panel: active, tile, phase: active.phase, x: event.clientX, y: event.clientY, dragging: false };
+    if (tile) tile.setPointerCapture(event.pointerId);
+  });
+  window.addEventListener('pointermove', event => {
+    if (!gesture || event.pointerId !== gesture.id) return;
+    const dx = event.clientX - gesture.x;
+    const dy = event.clientY - gesture.y;
+    if (!gesture.dragging) {
+      if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { gesture = null; schedule(); return; }
+      if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy)) return;
+      gesture.dragging = true;
+      gesture.panel.track.classList.add('is-dragging');
+    }
+    const { panel, phase } = gesture;
+    const spacing = Math.max(56, Math.min(180, panel.width * .17));
+    panel.phase = wrap(phase - dx / spacing, panel.tiles.length);
+    drawArc(panel);
+  });
+  function endGesture(event) {
+    if (!gesture || event.pointerId !== gesture.id) return;
+    const { panel, tile, dragging, phase, x, y } = gesture;
+    gesture = null;
+    panel.track.classList.remove('is-dragging');
+    if (!dragging) {
+      // 在松手时确认轻点。卡片在动画中移动，也不会丢掉这次选中。
+      const isTap = event.type === 'pointerup' && Math.hypot(event.clientX - x, event.clientY - y) <= 12;
+      if (panel === active && tile && isTap) selectTile(tile);
+      else schedule();
+      return;
+    }
+    suppressClick = true;
+    setTimeout(() => { suppressClick = false; }, 0);
+    const target = event.type === 'pointerup' ? Math.round(panel.phase) : Math.round(phase);
+    if (panel === active) moveTo(target);
+  }
+  window.addEventListener('pointerup', endGesture);
+  window.addEventListener('pointercancel', endGesture);
+  function endScrollbarGesture(event) {
+    const panel = panels.find(panel => panel.scrollbarPointer === event.pointerId);
+    if (!panel) return;
+    panel.scrollbarPointer = null;
+    schedule();
+  }
+  window.addEventListener('pointerup', endScrollbarGesture);
+  window.addEventListener('pointercancel', endScrollbarGesture);
+
+  document.addEventListener('click', event => {
+    if (reading && !event.target.closest('.screen, .detail-scrollbar, #motion-control')) {
+      setReading(false);
+      schedule();
+    }
+  });
+  document.addEventListener('visibilitychange', schedule);
+  window.addEventListener('resize', () => {
+    measureArc(active);
+    drawArc(active);
+    syncDetailScrollbar(active);
+  });
+  updateMotionButton();
+  selectMode(0);
+  prepareCover(panels[1], 0);
+</script>
+</body>
+</html>
+
+
+===== projects/video-tvc/index.html =====
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101018">
+  <title>Afterglow — 视频精选</title>
+  <link rel="preload" as="image" href="curated/hero-poster-opt.webp" fetchpriority="high">
+  <script defer src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #101018;
+      --text: #f5f3fa;
+      --muted: #bbb7ca;
+      --gutter: clamp(1.25rem, 6vw, 7rem);
+      --ease: cubic-bezier(.22, .8, .25, 1);
+      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23noise)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--text);
+      font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    }
+
+    :focus-visible { outline: 2px solid #d7bbff; outline-offset: 5px; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(100%, 100rem); margin-inline: auto; padding-inline: var(--gutter); }
+    .icon { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .glass {
+      border: 1px solid rgb(255 255 255 / .16);
+      background: rgb(240 228 255 / .08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .nav { border-bottom: 1px solid rgb(255 255 255 / .09); }
+    .nav-inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 4.5rem; }
+    .brand { width: fit-content; }
+    .brand-mark {
+      width: 1.2rem;
+      aspect-ratio: 1;
+      border-radius: 65% 35% 58% 42%;
+      transform: rotate(-24deg);
+      background: linear-gradient(135deg, #efe1ff, #af8de0 52%, #4b6d7d);
+      box-shadow: 0 0 1rem #b18aed52;
+    }
+
+    .nav-items { display: flex; align-items: center; gap: clamp(1rem, 2.7vw, 2.25rem); font-size: .875rem; }
+    .nav-link { color: var(--muted); white-space: nowrap; transition: color .25s; }
+    a.nav-link { display: inline-flex; align-items: center; min-height: 2.75rem; }
+    a.nav-link:hover { color: white; }
+    .nav-link[aria-disabled="true"] { color: #aaa5b8; }
+    .round-button {
+      display: inline-grid;
+      place-items: center;
+      width: 2.8rem;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      transition: background .3s, border-color .3s, opacity .3s;
+    }
+    .round-button:not(:disabled):hover { background: rgb(255 255 255 / .17); border-color: #ffffff65; }
+    .round-button:disabled { opacity: .32; cursor: default; }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow: hidden;
+      padding: 7rem var(--gutter) 8rem;
+      background: radial-gradient(ellipse at 45% 25%, #32283f, #11131c 75%);
+    }
+
+    .hero-video, .hero-shade, .grain { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .hero-video { object-fit: cover; object-position: center; opacity: .63; }
+    .hero-shade {
+      background:
+        radial-gradient(ellipse at center, #100d1cb0, transparent 85%),
+        linear-gradient(180deg, #0c0b1580, #100e1808 35%, #100e1850 67%, var(--ink));
+    }
+    .grain { background: var(--grain) repeat; opacity: .09; mix-blend-mode: soft-light; }
+
+    .glow {
+      position: absolute;
+      width: clamp(20rem, 55vw, 70rem);
+      aspect-ratio: 1.2;
+      pointer-events: none;
+      filter: blur(clamp(35px, 8vw, 110px));
+      animation: drift 19s ease-in-out infinite;
+    }
+    .glow-violet {
+      top: -28%;
+      left: -11%;
+      border-radius: 58% 42% 69% 31%;
+      background: radial-gradient(ellipse, #6d3aa575, transparent 72%);
+    }
+    .glow-teal {
+      right: -15%;
+      bottom: -25%;
+      border-radius: 29% 71% 40% 60%;
+      background: radial-gradient(ellipse, #226c6877, transparent 72%);
+      animation-delay: -8s;
+      animation-duration: 24s;
+    }
+    @keyframes drift {
+      0%, 100% { transform: translate(0, 0) rotate(-9deg) scale(1); }
+      50% { transform: translate(12%, 9%) rotate(14deg) scale(1.19); }
+    }
+
+    .hero-copy { position: relative; max-width: 72rem; }
+    .hero-title {
+      margin: 0;
+      font-size: clamp(2.6rem, 8.6vw, 8.25rem);
+      line-height: .99;
+      font-weight: 500;
+      letter-spacing: -.067em;
+      text-wrap: balance;
+      text-shadow: 0 .1em .55em #160e28a0;
+    }
+    .hero-title span { display: block; color: #e6d8f4; }
+    .hero-subtitle { color: #e2dce9; letter-spacing: .08em; }
+    .cta {
+      gap: .7rem;
+      min-height: 3.25rem;
+      padding-inline: 1.25rem;
+      border-radius: 999px;
+      box-shadow: inset 0 1px 0 #fff2;
+      transition: background .35s, transform .35s var(--ease);
+    }
+    .cta:hover { background: #e3caff30; transform: translateY(-3px); }
+    .hero-note { position: absolute; bottom: 2rem; left: var(--gutter); right: var(--gutter); color: #d1c7da; }
+    .hero-note::before { content: ""; width: 2.25rem; height: 1px; background: #d8c6ee70; }
+
+    .collection {
+      position: relative;
+      isolation: isolate;
+      scroll-margin-top: 4.5rem;
+      background: radial-gradient(ellipse at 15% 48%, #251a37 0%, transparent 52%),
+                  radial-gradient(ellipse at 96% 85%, #152726 0%, transparent 54%), var(--ink);
+      padding-block: clamp(4rem, 8vw, 8rem);
+    }
+    .section-title { font-size: clamp(2.15rem, 5.5vw, 5rem); font-weight: 500; line-height: 1.05; letter-spacing: -.055em; }
+    .eyebrow { color: #c1a6df; font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; }
+
+    .rail {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: clamp(17rem, 40vw, 35rem);
+      gap: clamp(.9rem, 2.2vw, 2rem);
+      padding: 1rem var(--gutter) 1.5rem;
+      scroll-padding-inline: var(--gutter);
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .rail::-webkit-scrollbar { display: none; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      overflow: hidden;
+      scroll-snap-align: start;
+      text-align: left;
+      border: 1px solid rgb(255 255 255 / .1);
+      border-radius: 1rem;
+      background: #181621;
+      box-shadow: 0 12px 36px #0005;
+      transition: transform .42s var(--ease), border-color .42s, box-shadow .42s;
+    }
+    .card-media {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      flex: none;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 22% 15%, var(--tint, #4c305f), #16131d 78%);
+    }
+    .card-image, .card-preview {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .card-image { transition: transform .8s var(--ease); }
+    .card-preview {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .24s var(--ease), transform .8s var(--ease);
+    }
+    .card-preview.is-playing { opacity: 1; }
+    .card-copy {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      width: 100%;
+      padding: .7rem clamp(.8rem, 1.35vw, 1.15rem);
+      border-top: 1px solid rgb(255 255 255 / .08);
+    }
+    .card-labels { min-width: 0; }
+    .card-title {
+      display: block;
+      margin-top: .18rem;
+      font-size: clamp(.9375rem, 1.15vw, 1.125rem);
+      line-height: 1.35;
+      font-weight: 500;
+      overflow-wrap: anywhere;
+    }
+    .card-kicker {
+      display: block;
+      color: var(--muted);
+      font-size: .75rem;
+      line-height: 1.3;
+      letter-spacing: .035em;
+    }
+    .play-mark {
+      display: grid;
+      place-items: center;
+      flex: 0 0 1.875rem;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      color: #ded8e9;
+    }
+    .play-mark .icon { fill: currentColor; stroke: none; width: .65rem; margin-left: .08rem; }
+    @media (hover: hover) {
+      .card:hover { transform: translateY(-6px); border-color: #e0c4ff73; box-shadow: 0 18px 38px #0007; }
+      .card:hover :is(.card-image, .card-preview) { transform: scale(1.05); }
+    }
+    .card:focus-visible { outline-offset: 3px; }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      overflow: auto;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+    }
+    .lightbox::backdrop {
+      background: rgb(9 8 15 / .76);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      opacity: 0;
+      transition: opacity .36s var(--ease);
+    }
+    .lightbox.is-visible::backdrop { opacity: 1; }
+    .lightbox[open] { display: grid; place-items: center; padding: 4.75rem 1rem 2rem; }
+    .lightbox-panel {
+      width: min(100%, 70rem);
+      opacity: 0;
+      transform: translateY(8px) scale(.96);
+      transition: transform .36s var(--ease), opacity .36s var(--ease);
+    }
+    .is-visible .lightbox-panel { opacity: 1; transform: none; }
+    .lightbox-video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 72vh;
+      max-height: 72dvh;
+      object-fit: contain;
+      border-radius: .9rem;
+      background: #08070c;
+      box-shadow: 0 1.5rem 5rem #0008;
+    }
+    .close-button { position: fixed; z-index: 1; top: max(1rem, env(safe-area-inset-top)); right: max(1rem, env(safe-area-inset-right)); }
+    .player-status { margin-top: .75rem; color: #efccda; font-size: .9rem; }
+    html.modal-open { overflow: hidden; }
+
+    @media (max-width: 640px) {
+      .nav-inner {
+        min-height: 3.75rem;
+        grid-template-columns: auto 1fr;
+        column-gap: .75rem;
+        padding-inline: clamp(.75rem, 4vw, 1.5rem);
+      }
+      .nav-items { justify-self: center; gap: clamp(.55rem, 3vw, 1.2rem); font-size: .8125rem; }
+      .nav-inner .brand-name { display: none; }
+      .collection { scroll-margin-top: 3.75rem; }
+      .rail { grid-auto-columns: min(81vw, 27rem); }
+      .lightbox-video { border-radius: .65rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after, .lightbox::backdrop { animation: none !important; transition: none !important; }
+      .card:hover, .card:hover :is(.card-image, .card-preview), .cta:hover { transform: none; }
+    }
+  </style>
+<link rel="stylesheet" href="/portfoli_Aurora/visual-navigation/nav.css?v=static-tones"><script type="module" src="/portfoli_Aurora/visual-navigation/nav.js?v=brand-website"></script></head>
+
+<body><div id="visual-portfolio-navigation" data-tone="cinema"></div>
+  
+
+  <main id="projects">
+    <section id="home" class="hero" aria-labelledby="hero-title">
+      <video id="hero-video" class="hero-video" muted loop playsinline preload="none" poster="curated/hero-poster-opt.webp"
+        aria-hidden="true" tabindex="-1">
+      </video>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="glow glow-violet" aria-hidden="true"></div>
+      <div class="glow glow-teal" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+
+      <div class="hero-copy text-center">
+        <h1 id="hero-title" class="hero-title" lang="en">Explore More <span>Video</span></h1>
+        <p class="hero-subtitle mt-6 text-sm sm:text-base">在光影流动之间，发现更多案例。</p>
+        <a class="cta glass mt-9 inline-flex items-center justify-center text-sm font-medium" href="#collection">
+          探索视频
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-5-5 5 5 5-5"/></svg>
+        </a>
+      </div>
+
+      <div class="hero-note flex items-center justify-between gap-3">
+        <button id="hero-toggle" class="round-button glass ml-auto" type="button" aria-label="暂停背景视频">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path id="hero-toggle-icon" d="M9 5v14m6-14v14"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section id="collection" class="collection" aria-labelledby="collection-title">
+      <div class="grain" aria-hidden="true"></div>
+      <div class="wrap relative mb-5 flex items-end justify-between gap-4 sm:mb-8">
+        <div>
+          <p class="eyebrow mb-3" lang="en">The Collection</p>
+          <h2 id="collection-title" class="section-title">视频精选</h2>
+        </div>
+        <div class="flex shrink-0 gap-2" aria-label="滚动视频列表">
+          <button id="previous" class="round-button glass" type="button" aria-label="向左浏览" aria-controls="video-rail">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+          </button>
+          <button id="next" class="round-button glass" type="button" aria-label="向右浏览" aria-controls="video-rail">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="wrap relative mb-5 flex flex-wrap items-center gap-4">
+        <label class="text-sm">视频分类
+          <select id="category-filter" class="glass ml-2 rounded-lg px-2 py-1">
+            <option value="">全部</option>
+          </select>
+        </label>
+      </div>
+      <div id="video-rail" class="rail relative" role="group" aria-labelledby="collection-title"></div>
+      <noscript><p class="wrap">请启用 JavaScript 以浏览和播放视频。</p></noscript>
+    </section>
+  </main>
+
+  <dialog id="lightbox" class="lightbox" aria-labelledby="player-title">
+    <button id="close-player" class="round-button glass close-button" type="button" aria-label="关闭视频播放器">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+    <div id="lightbox-panel" class="lightbox-panel">
+      <h2 id="player-title" class="mb-3 text-lg font-medium sm:text-2xl"></h2>
+      <video id="player" class="lightbox-video" controls playsinline preload="none" aria-labelledby="player-title"></video>
+      <p id="player-status" class="player-status" role="status" hidden></p>
+    </div>
+  </dialog>
+
+  <template id="card-template">
+    <button class="card" type="button" aria-haspopup="dialog">
+      <span class="card-media">
+        <img class="card-image" alt="" loading="lazy" decoding="async" fetchpriority="low">
+      </span>
+      <span class="card-copy">
+        <span class="card-labels">
+          <span class="card-kicker"></span>
+          <span class="card-title"></span>
+        </span>
+        <span class="play-mark glass" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M6 3.5v17L21 12Z"/></svg>
+        </span>
+      </span>
+    </button>
+  </template>
+
+  <script>
+
+const mobileClips = new Set(["curated/10.mp4", "curated/14.mp4", "curated/15.mp4", "curated/16.mp4", "curated/3.mp4", "curated/4.mp4", "curated/9.mp4", "curated/deye-haiqing.mp4", "curated/first-opt.mp4", "curated/hero-mobile-opt.mp4", "curated/sf-sprint.mp4"].map(path => new URL(path, location.href).pathname));
+function preferredVideoSource(source) {
+  if (!matchMedia("(max-width: 768px) and (pointer: coarse)").matches &&
+      !navigator.connection?.saveData &&
+      !["slow-2g", "2g", "3g"].includes(navigator.connection?.effectiveType)) return source;
+  const url = new URL(source, location.href);
+  if (!mobileClips.has(url.pathname)) return source;
+  url.pathname = url.pathname.replace(/\.mp4$/, ".mobile.mp4");
+  return url.href;
+}
+    const videos = [
+  {
+    "title": "A810 Plus 停车安防",
+    "category": "A810 Plus"
+  },
+  {
+    "title": "顺丰同城苏炳添 15s",
+    "category": "顺丰同城",
+    "source": "curated/sf-sprint.mp4",
+    "poster": "curated/sf-sprint.png",
+    "preview": "curated/sf-sprint-preview-opt.mp4"
+  },
+  {
+    "title": "米家智能宠物饮水机2",
+    "category": "米家"
+  },
+  {
+    "title": "70mai 陈荣辉",
+    "category": "A810"
+  },
+  {
+    "title": "A810产品视频",
+    "category": "A810"
+  },
+  {
+    "title": "70迈M800云南色彩之旅",
+    "category": "M800"
+  },
+  {
+    "title": "M500父女篇",
+    "category": "M500"
+  },
+  {
+    "title": "M500夫妻篇",
+    "category": "M500"
+  },
+  {
+    "title": "X200视界大开",
+    "category": "X200"
+  },
+  {
+    "title": "X200特工篇",
+    "category": "X200"
+  },
+  {
+    "title": "X200家庭安防",
+    "category": "X200"
+  },
+  {
+    "title": "X200三维视频",
+    "category": "X200"
+  },
+  {
+    "title": "X800三维视频",
+    "category": "X800"
+  },
+  {
+    "title": "X800超级4K",
+    "category": "X800"
+  },
+  {
+    "title": "X800霍尔云台",
+    "category": "X800"
+  },
+  {
+    "title": "X800远程安防",
+    "category": "X800"
+  },
+  {
+    "title": "德业海清TVC",
+    "category": "德业",
+    "source": "curated/deye-haiqing.mp4",
+    "poster": "curated/deye-haiqing.png",
+    "preview": false
+  }
+];
+
+    const rail = document.querySelector("#video-rail");
+    const cardTemplate = document.querySelector("#card-template");
+    const previous = document.querySelector("#previous");
+    const next = document.querySelector("#next");
+    const lightbox = document.querySelector("#lightbox");
+    const panel = document.querySelector("#lightbox-panel");
+    const closeButton = document.querySelector("#close-player");
+    const player = document.querySelector("#player");
+    const playerTitle = document.querySelector("#player-title");
+    const status = document.querySelector("#player-status");
+    const hero = document.querySelector("#hero-video");
+    const heroToggle = document.querySelector("#hero-toggle");
+    const heroToggleIcon = document.querySelector("#hero-toggle-icon");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    let activeCard = null;
+    let closing = false;
+    const saveData = navigator.connection?.saveData === true;
+    const observeHero = "IntersectionObserver" in window;
+    let heroWantsPlayback = false;
+    let heroInView = !observeHero;
+    let heroPosterReady = false;
+    let pointerStartedOutside = false;
+
+    function syncHeroPlayback() {
+      if (heroPosterReady && heroWantsPlayback && heroInView && !lightbox.open && !document.hidden) {
+        if (!hero.hasAttribute("src")) {
+          const smallScreen = matchMedia("(max-width: 768px)").matches;
+          hero.src = preferredVideoSource(smallScreen ? "curated/hero-mobile-opt.mp4" : "curated/hero-desktop-opt.mp4");
+        }
+        hero.play().catch(() => {});
+      } else {
+        hero.pause();
+      }
+    }
+
+    function updateHeroButton() {
+      heroToggle.setAttribute("aria-label", hero.paused ? "播放背景视频" : "暂停背景视频");
+      heroToggleIcon.setAttribute("d", hero.paused ? "m8 5 11 7-11 7Z" : "M9 5v14m6-14v14");
+    }
+
+    hero.muted = true;
+    hero.addEventListener("play", updateHeroButton);
+    hero.addEventListener("pause", updateHeroButton);
+    heroToggle.addEventListener("click", () => {
+      heroPosterReady = true;
+      heroWantsPlayback = hero.paused;
+      syncHeroPlayback();
+    });
+    document.addEventListener("visibilitychange", syncHeroPlayback);
+    reducedMotion.addEventListener("change", (event) => {
+      if (event.matches) heroWantsPlayback = false;
+      syncHeroPlayback();
+    });
+
+    if (observeHero) {
+      new IntersectionObserver(([entry]) => {
+        heroInView = entry.isIntersecting && entry.intersectionRatio >= .15;
+        syncHeroPlayback();
+      }, { threshold: .15 }).observe(document.querySelector("#home"));
+    }
+
+    const heroPoster = new Image();
+    heroPoster.src = hero.poster;
+    // Give the poster the first paint without holding video on a slow image request.
+    Promise.race([
+      heroPoster.decode().catch(() => {}),
+      new Promise(resolve => window.setTimeout(resolve, 400))
+    ]).then(() => {
+      requestAnimationFrame(() => {
+        heroPosterReady = true;
+        syncHeroPlayback();
+      });
+    });
+    updateHeroButton();
+
+    const categoryFilter = document.querySelector("#category-filter");
+    let activePreview = null;
+    let previewTimer;
+
+    function stopPreview() {
+      window.clearTimeout(previewTimer);
+      if (!activePreview) return;
+      const preview = activePreview;
+      activePreview = null;
+      preview.pause();
+      preview.remove();
+      preview.removeAttribute("src");
+      preview.load();
+    }
+
+    function startPreview(card, video, index) {
+      if (lightbox.open || document.hidden || reducedMotion.matches || saveData) return;
+      stopPreview();
+      const preview = document.createElement("video");
+      preview.className = "card-preview";
+      preview.setAttribute("aria-hidden", "true");
+      preview.muted = true;
+      preview.defaultMuted = true;
+      preview.playsInline = true;
+      preview.loop = true;
+      preview.addEventListener("playing", () => {
+        if (activePreview === preview) preview.classList.add("is-playing");
+      });
+      preview.addEventListener("error", () => {
+        if (activePreview === preview) stopPreview();
+      });
+      activePreview = preview;
+      card.querySelector(".card-image").after(preview);
+      preview.src = video.preview ?? (index === 0 ? "curated/first-new-preview.mp4" : `curated/${index + 1}-preview${index === 4 ? "-opt" : ""}.mp4`);
+      preview.play().catch(() => {
+        if (activePreview === preview) stopPreview();
+      });
+    }
+
+    reducedMotion.addEventListener("change", stopPreview);
+    window.addEventListener("blur", stopPreview);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopPreview();
+    });
+
+    const categories = [...new Set(videos.map((video) => video.category))];
+    for (const category of categories) {
+      categoryFilter.add(new Option(category, category));
+    }
+
+    function coverUrl(video, index, width) {
+      const stem = video.poster ? video.poster.split("/").at(-1).replace(/\.[^.]+$/, "") : index + 1;
+      return `curated/${stem}-cover-${width}.webp`;
+    }
+
+    function renderCards() {
+      stopPreview();
+      const selected = categoryFilter.value;
+      const fragment = document.createDocumentFragment();
+      for (const [index, video] of videos.entries()) {
+        if (selected && selected !== video.category) continue;
+        const card = cardTemplate.content.firstElementChild.cloneNode(true);
+        const image = card.querySelector(".card-image");
+        image.addEventListener("error", () => { image.hidden = true; });
+        if (index === 2) image.style.objectPosition = "center 76%";
+        if (!fragment.childElementCount) {
+          image.loading = "eager";
+          image.fetchPriority = "high";
+        }
+        if (!matchMedia("(max-width: 768px)").matches) {
+          image.srcset = `${coverUrl(video, index, 640)} 640w, ${coverUrl(video, index, 1120)} 1120w`;
+        }
+        image.sizes = "(max-width: 530px) 81vw, (max-width: 640px) 432px, (max-width: 680px) 272px, (max-width: 1400px) 40vw, 560px";
+        image.src = coverUrl(video, index, 640);
+        card.addEventListener("pointerenter", (event) => {
+          if (video.preview === false || event.pointerType !== "mouse" || reducedMotion.matches || saveData || navigator.connection?.effectiveType && navigator.connection.effectiveType !== "4g") return;
+          previewTimer = window.setTimeout(() => startPreview(card, video, index), 500);
+        });
+        card.addEventListener("pointerleave", stopPreview);
+        card.style.setProperty("--tint", ["#565175", "#28615d", "#744355", "#40517b"][index % 4]);
+        card.querySelector(".card-title").textContent = video.title;
+        card.querySelector(".card-kicker").textContent = video.category;
+        card.setAttribute("aria-label", `播放 ${video.title}`);
+        card.addEventListener("click", () => {
+          stopPreview();
+          openPlayer(video, index, card);
+        });
+        fragment.append(card);
+      }
+      rail.replaceChildren(fragment);
+      rail.scrollLeft = 0;
+      updateRailButtons();
+    }
+
+    categoryFilter.addEventListener("change", renderCards);
+    renderCards();
+
+    function updateRailButtons() {
+      previous.disabled = rail.scrollLeft <= 2;
+      next.disabled = rail.scrollWidth - rail.clientWidth - rail.scrollLeft <= 2;
+    }
+
+    function scrollCards(direction) {
+      const first = rail.firstElementChild;
+      const second = first?.nextElementSibling;
+      if (!second) return;
+
+      const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+      rail.scrollBy({ left: step * direction, behavior: reducedMotion.matches ? "instant" : "smooth" });
+    }
+
+    previous.addEventListener("click", () => scrollCards(-1));
+    next.addEventListener("click", () => scrollCards(1));
+    rail.addEventListener("scroll", updateRailButtons, { passive: true });
+    window.addEventListener("resize", updateRailButtons);
+    updateRailButtons();
+
+    function openPlayer(video, index, card) {
+      if (lightbox.open) return;
+      activeCard = card;
+      pointerStartedOutside = false;
+      status.hidden = true;
+      playerTitle.textContent = video.title;
+      player.poster = coverUrl(video, index, matchMedia("(max-width: 768px)").matches ? 640 : 1120);
+      player.src = preferredVideoSource(video.source ?? (index === 0 ? "curated/first-opt.mp4" : `curated/${index + 1}.mp4`));
+
+      lightbox.showModal();
+      document.documentElement.classList.add("modal-open");
+      syncHeroPlayback();
+      closeButton.focus({ preventScroll: true });
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (lightbox.open && !closing) lightbox.classList.add("is-visible");
+        });
+      });
+
+      player.play().catch(() => {
+        // 浏览器拦截自动播放时，仍可通过原生控件手动播放。
+      });
+    }
+
+    function closePlayer() {
+      if (!lightbox.open || closing) return;
+      closing = true;
+      player.pause();
+
+      const animate = lightbox.classList.contains("is-visible") && !reducedMotion.matches;
+      lightbox.classList.remove("is-visible");
+      window.setTimeout(() => {
+        lightbox.close();
+        player.removeAttribute("src");
+        player.removeAttribute("poster");
+        player.load();
+        document.documentElement.classList.remove("modal-open");
+        activeCard?.focus({ preventScroll: true });
+        activeCard = null;
+        closing = false;
+        syncHeroPlayback();
+      }, animate ? 360 : 0);
+    }
+
+    closeButton.addEventListener("click", closePlayer);
+    lightbox.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      closePlayer();
+    });
+    lightbox.addEventListener("pointerdown", (event) => {
+      pointerStartedOutside = event.target === lightbox;
+    });
+    lightbox.addEventListener("click", (event) => {
+      if (pointerStartedOutside && !panel.contains(event.target) && event.target === lightbox) closePlayer();
+      pointerStartedOutside = false;
+    });
+    player.addEventListener("error", () => {
+      if (!lightbox.open || closing) return;
+      status.textContent = "视频无法播放。请检查网络连接后重试。";
+      status.hidden = false;
+    });
+  </script>
+</body>
+</html>

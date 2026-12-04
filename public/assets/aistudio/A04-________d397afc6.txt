@@ -1,0 +1,1530 @@
+===== src/app/projects/MarketingCasePage.tsx =====
+
+import { previewImage } from "@/data/image-previews";
+import Image from "next/image";
+import Link from "next/link";
+
+import layout from "./brand-website/page.module.css";
+import theme from "./ip-marketing/page.module.css";
+import styles from "./marketing-case.module.css";
+import { MarketingGallery } from "./MarketingGallery";
+
+type Exhibit = [file: string, width: number, height: number, caption: string];
+
+export type MarketingSection = {
+  id: string;
+  title: string;
+  summary: string;
+  exhibits: Exhibit[];
+};
+
+type MarketingCasePageProps = {
+  title: string;
+  summary: string;
+  assetPath: string;
+  sections: MarketingSection[];
+  paired?: boolean;
+};
+
+export function MarketingCasePage({
+  title, summary, assetPath, sections, paired,
+}: MarketingCasePageProps) {
+  return (
+    <>
+      <nav className={theme.navigation} aria-label="营销方案导航">
+        <Link href="/?folder=marketing#projects"><span aria-hidden="true">←</span> 返回营销方案</Link>
+      </nav>
+      <main className={`${layout.page} ${theme.page} ${styles.page}`}>
+        <header className={`${layout.intro} ${styles.intro}`}>
+          <h1>{title}</h1>
+          <p>{summary}</p>
+        </header>
+        <nav className={styles.contents} aria-label="章节">
+          {sections.map((section) => (
+            <a key={section.id} href={`#${section.id}`}>{section.title}</a>
+          ))}
+        </nav>
+        <MarketingGallery>
+          {sections.map((section) => (
+            <section className={styles.section} key={section.id} id={section.id} aria-labelledby={`${section.id}-title`}>
+              <header className={styles.sectionHeading}>
+                <h2 id={`${section.id}-title`}>{section.title}</h2>
+                <p>{section.summary}</p>
+              </header>
+              <div className={paired ? `${styles.gallery} ${styles.paired}` : styles.gallery}>
+                {section.exhibits.map(([file, width, height, caption]) => (
+                  <figure key={file}>
+                    <a className={styles.imageLink} href={assetPath + file} data-exhibit={caption}
+                      aria-label={`放大查看${caption}`}>
+                      <Image src={previewImage(assetPath + file)} width={width} height={height} alt={caption} loading="lazy"
+                        sizes={paired ? "(max-width: 740px) 90vw, 540px" : "(max-width: 1200px) 90vw, 1140px"} />
+                    </a>
+                    <figcaption>{caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
+          ))}
+        </MarketingGallery>
+      </main>
+    </>
+  );
+}
+
+
+===== src/app/projects/MarketingGallery.tsx =====
+
+"use client";
+
+import { type MouseEvent, type ReactNode, useRef, useState } from "react";
+
+import styles from "./marketing-case.module.css";
+
+export function MarketingGallery({ children }: { children: ReactNode }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const viewport = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLAnchorElement | null>(null);
+  const [exhibit, setExhibit] = useState<{ src: string; title: string }>();
+  const [zoomed, setZoomed] = useState(false);
+
+  function openExhibit(event: MouseEvent<HTMLDivElement>) {
+    if (!(event.target instanceof Element) || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+
+    const link = event.target.closest<HTMLAnchorElement>("a[data-exhibit]");
+    if (!link || !dialog.current?.showModal) return;
+
+    event.preventDefault();
+    trigger.current = link;
+    setExhibit({ src: link.href, title: link.dataset.exhibit ?? "" });
+    setZoomed(false);
+    dialog.current.showModal();
+  }
+
+  function closeExhibit() {
+    trigger.current?.focus({ preventScroll: true });
+    setExhibit(undefined);
+  }
+
+  return (
+    <>
+      <div className={styles.sections} onClick={openExhibit}>{children}</div>
+      <dialog className={styles.viewer} ref={dialog} aria-label="物料图片预览" onClose={closeExhibit}>
+        <header className={styles.viewerBar}>
+          <strong>{exhibit?.title}</strong>
+          <div>
+            <button type="button" aria-pressed={zoomed} onClick={() => {
+              setZoomed(!zoomed);
+              viewport.current?.scrollTo({ top: 0, left: 0 });
+            }}>{zoomed ? "适合屏幕" : "放大"}</button>
+            <button type="button" onClick={() => dialog.current?.close()}>关闭</button>
+          </div>
+        </header>
+        <div className={styles.viewerImage} ref={viewport} tabIndex={0}
+          aria-label="图片浏览区" data-zoomed={zoomed}>
+          {exhibit && (
+            // This is the full-size asset selected by the visitor.
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={exhibit.src} alt={exhibit.title} />
+          )}
+        </div>
+      </dialog>
+    </>
+  );
+}
+
+
+===== src/app/projects/automotive-ecommerce/page.module.css =====
+
+.page {
+  min-height: 100dvh;
+  padding: 120px clamp(20px, 4vw, 56px);
+  color: #111;
+  background: #fcfcfb;
+}
+
+.inner {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: rgb(0 0 0 / 58%);
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 260ms ease;
+}
+
+.backLink:hover {
+  color: #111;
+}
+
+.backLink:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.copy {
+  margin-top: 96px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: rgb(0 0 0 / 45%);
+  font-size: 12px;
+  font-weight: 560;
+  letter-spacing: 0.2em;
+  line-height: 1;
+}
+
+.title {
+  max-width: 780px;
+  margin: 22px 0 0;
+  color: #111;
+  font-size: clamp(36px, 4.4vw, 56px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+.gallery {
+  min-height: 540px;
+  margin-top: 58px;
+}
+
+@media (width < 600px) {
+  .page {
+    padding: 92px 20px 56px;
+  }
+
+  .copy {
+    margin-top: 64px;
+  }
+
+  .title {
+    font-size: clamp(34px, 11vw, 44px);
+  }
+
+  .gallery {
+    margin-top: 42px;
+  }
+}
+
+
+===== src/app/projects/automotive-ecommerce/page.tsx =====
+
+import type { Metadata } from "next";
+import Link from "next/link";
+
+import AutomotiveGallery from "@/components/AutomotiveGallery";
+
+import styles from "./page.module.css";
+
+export const metadata: Metadata = {
+  title: "汽车用品电商视觉与内容体系 | NORA",
+  description:
+    "NORA 个人作品集 — 汽车用品电商视觉与内容体系项目详情。",
+};
+
+export default function AutomotiveEcommerceProjectPage() {
+  return (
+    <main className={styles.page}>
+      <div className={styles.inner}>
+        <Link className={styles.backLink} href="/#projects">
+          <span aria-hidden="true">←</span>
+          返回作品列表
+        </Link>
+
+        <div className={styles.copy}>
+          <p className={styles.eyebrow}>AUTOMOTIVE E-COMMERCE</p>
+          <h1 className={styles.title}>汽车用品电商视觉与内容体系</h1>
+          <div className={styles.gallery}>
+            <AutomotiveGallery />
+          </div>
+        </div>
+      </div>
+    </main>
+  );
+}
+
+
+===== src/app/projects/brand-website/page.module.css =====
+
+.page {
+  min-height: 100dvh;
+  padding: clamp(54px, 7vw, 106px) clamp(18px, 5vw, 72px) clamp(62px, 9vw, 124px);
+  background: #fafafa;
+  color: #18191c;
+}
+
+.intro {
+  width: min(100%, 640px);
+  margin: 0 auto clamp(48px, 6.5vw, 90px);
+  text-align: center;
+}
+
+.intro h1 {
+  margin: 0;
+  font-size: clamp(32px, 5vw, 66px);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -.045em;
+}
+
+.intro h1 a {
+  display: inline-flex;
+  align-items: center;
+  gap: .18em;
+  color: inherit;
+  text-decoration: none;
+}
+
+.intro h1 a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .16em;
+}
+
+.intro h1 a:focus-visible {
+  outline: 2px solid #5e667d;
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+
+.intro h1 svg {
+  width: .42em;
+  height: .42em;
+  flex: none;
+  color: #565961;
+}
+
+.intro p {
+  margin: clamp(18px, 2.4vw, 30px) 0 0;
+  color: #565961;
+  font-size: clamp(14px, 1.4vw, 17px);
+  line-height: 1.9;
+  text-wrap: balance;
+}
+
+.gallery {
+  display: grid;
+  width: min(100%, 1360px);
+  margin: 0 auto;
+  gap: clamp(40px, 6vw, 88px);
+}
+
+.gallery figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.gallery figcaption {
+  margin-bottom: clamp(12px, 1.5vw, 20px);
+  color: #41434a;
+  font-size: clamp(13px, 1.2vw, 16px);
+  font-weight: 550;
+}
+
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #e6e7e9;
+  border-radius: 6px;
+  background: #fff;
+}
+
+
+===== src/app/projects/brand-website/page.tsx =====
+
+import { previewImage } from "@/data/image-previews";
+import type { Metadata } from "next";
+import Image from "next/image";
+import Script from "next/script";
+
+import styles from "./page.module.css";
+
+export const metadata: Metadata = {
+  title: "70mai 品牌官网 | Aurora",
+  description: "70mai 国内官网建设案例，涵盖官网策划、4K 影像平台搭建与品牌内容运营。",
+};
+
+const showcases = [
+  {
+    title: "M800 产品专题",
+    file: "m800.webp",
+    width: 2895,
+    height: 1207,
+    alt: "70mai M800 产品专题，包含产品首屏、车牌聚焦实拍、传感器与硬件细节",
+  },
+  {
+    title: "X200 产品专题与 4K 影像栏目",
+    file: "x200-and-4k-gallery.webp",
+    width: 2920,
+    height: 1638,
+    alt: "左侧是 X200 云台记录仪产品页，右侧是 70 迈环游中国的行车影像列表",
+  },
+  {
+    title: "品牌首页与内容入口",
+    file: "homepage.webp",
+    width: 2920,
+    height: 1640,
+    alt: "70mai 首页的 M500 主视觉、产品系列和品牌资讯、视频中心与前沿技术入口",
+  },
+] as const;
+
+export default function BrandWebsitePage() {
+  return (
+    <>
+      <link rel="stylesheet" href="/visual-navigation/nav.css?v=poster-white" />
+      <div id="visual-portfolio-navigation" data-tone="light" />
+      <Script src="/visual-navigation/nav.js?v=brand-website" type="module" />
+      <main className={styles.page}>
+        <header className={styles.intro}>
+          <h1>
+            <a href="https://www.70mai.com.cn/?lang=cn" target="_blank" rel="noopener noreferrer" aria-label="70mai 品牌官网（在新标签页打开）">
+              70mai 品牌官网
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M6 18 18 6M8 6h10v10" />
+              </svg>
+            </a>
+          </h1>
+          <p>
+            负责 70mai 国内官网建设，深度参与内容策划、页面设计与开发对接，并搭建品牌首个 4K 影像平台，以真实行车画面展示记录仪的影像表现。
+          </p>
+        </header>
+        <div className={styles.gallery}>
+          {showcases.map((showcase, index) => (
+            <figure key={showcase.file}>
+              <figcaption>{showcase.title}</figcaption>
+              <Image
+                src={previewImage(`/projects/brand-website/images/${showcase.file}`)}
+                width={showcase.width}
+                height={showcase.height}
+                alt={showcase.alt}
+                loading={index === 0 ? "eager" : "lazy"}
+              />
+            </figure>
+          ))}
+        </div>
+      </main>
+    </>
+  );
+}
+
+
+===== src/app/projects/ecommerce-collection/page.module.css =====
+
+.page {
+  min-height: 100dvh;
+  background: #fff;
+}
+
+.inner {
+  width: min(100%, 1440px);
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 58px);
+}
+
+.collectionFooter svg,
+.previewMeta svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.55;
+}
+
+.previewCard:focus-visible,
+.chapterNav a:focus-visible,
+.groupNav a:focus-visible,
+.collectionFooter a:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 5px;
+  border-radius: 3px;
+}
+
+.previewGrid {
+  display: grid;
+  margin-top: 44px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.previewCard {
+  display: grid;
+  min-width: 0;
+  gap: 13px;
+}
+
+.previewMedia {
+  position: relative;
+  display: block;
+  aspect-ratio: 1.28;
+  overflow: hidden;
+  background: #efefed;
+  border: 1px solid rgb(0 0 0 / 6%);
+  border-radius: 10px;
+}
+
+.previewMedia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.previewCard:hover .previewMedia img {
+  transform: scale(1.018);
+}
+
+.previewMeta {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 13px;
+}
+
+.previewIndex {
+  padding-top: 2px;
+  color: rgb(0 0 0 / 38%);
+  font-size: 10px;
+}
+
+.previewMeta strong,
+.previewMeta small {
+  display: block;
+}
+
+.previewMeta strong {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.previewMeta small {
+  margin-top: 4px;
+  color: rgb(0 0 0 / 42%);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.previewMeta svg {
+  margin-top: 3px;
+  transition: transform 220ms ease;
+}
+
+.previewCard:hover .previewMeta svg {
+  transform: translateX(3px);
+}
+
+.chapterNav {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  display: flex;
+  min-height: 68px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  background: rgb(252 252 251 / 94%);
+  border-top: 1px solid rgb(0 0 0 / 10%);
+  border-bottom: 1px solid rgb(0 0 0 / 10%);
+  backdrop-filter: blur(18px);
+}
+
+.chapterNavLabel {
+  color: rgb(0 0 0 / 34%);
+  font-size: 9px;
+  font-weight: 550;
+  letter-spacing: 0.18em;
+}
+
+.chapterNav > div {
+  display: flex;
+  align-items: stretch;
+  gap: 32px;
+}
+
+.chapterNav a {
+  position: relative;
+  display: inline-flex;
+  min-height: 67px;
+  align-items: center;
+  gap: 8px;
+  color: rgb(0 0 0 / 57%);
+  font-size: 12px;
+  font-weight: 520;
+  white-space: nowrap;
+  transition: color 220ms ease;
+}
+
+.chapterNav a::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  content: "";
+  background: #111;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 260ms ease;
+}
+
+.chapterNav a:hover {
+  color: #111;
+}
+
+.chapterNav a:hover::after {
+  transform: scaleX(1);
+}
+
+.chapterNav a span {
+  color: rgb(0 0 0 / 34%);
+  font-size: 9px;
+}
+
+.collectionSection {
+  padding: 118px 0 28px;
+  scroll-margin-top: 68px;
+}
+
+.sectionHeading {
+  display: grid;
+  padding-bottom: 38px;
+  grid-template-columns: 72px minmax(270px, 0.85fr) minmax(320px, 1.15fr);
+  align-items: start;
+  gap: 30px;
+  border-bottom: 1px solid rgb(0 0 0 / 11%);
+}
+
+.sectionIndex {
+  color: rgb(0 0 0 / 20%);
+  font-size: 44px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+}
+
+.sectionHeading h2 {
+  margin: 0;
+  color: #090909;
+  font-size: clamp(40px, 4vw, 58px);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+.sectionEnglish {
+  margin: 14px 0 0;
+  color: rgb(0 0 0 / 39%);
+  font-size: 10px;
+  font-weight: 550;
+  letter-spacing: 0.18em;
+  line-height: 1.5;
+}
+
+.sectionDescription {
+  max-width: 560px;
+  margin: 2px 0 0;
+  color: rgb(0 0 0 / 55%);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.groupNav {
+  display: flex;
+  padding: 21px 0;
+  flex-wrap: wrap;
+  gap: 12px 34px;
+  border-bottom: 1px solid rgb(0 0 0 / 8%);
+}
+
+.groupNav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: rgb(0 0 0 / 64%);
+  font-size: 12px;
+  transition: color 220ms ease;
+}
+
+.groupNav a:hover {
+  color: #000;
+}
+
+.groupNav a span {
+  color: rgb(0 0 0 / 30%);
+  font-size: 9px;
+}
+
+.groups {
+  display: grid;
+}
+
+.group {
+  padding: 72px 0 46px;
+  scroll-margin-top: 96px;
+}
+
+.group + .group {
+  border-top: 1px solid rgb(0 0 0 / 8%);
+}
+
+.groupHeading {
+  display: grid;
+  margin-bottom: 30px;
+  grid-template-columns: minmax(240px, 0.9fr) minmax(260px, 1.25fr) auto;
+  align-items: end;
+  gap: 28px;
+}
+
+.groupHeading > div {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.groupHeading > div > span,
+.groupCount {
+  color: rgb(0 0 0 / 34%);
+  font-size: 9px;
+  font-weight: 550;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.groupHeading h3 {
+  margin: 0;
+  font-size: clamp(24px, 2.3vw, 33px);
+  font-weight: 620;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.groupHeading > p {
+  margin: 0;
+  color: rgb(0 0 0 / 45%);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.gallery {
+  min-height: 280px;
+}
+
+.collectionFooter {
+  display: flex;
+  margin-top: 84px;
+  padding: 62px 0 72px;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  border-top: 1px solid rgb(0 0 0 / 12%);
+}
+
+.collectionFooter p {
+  margin: 0;
+  font-size: clamp(30px, 3.5vw, 46px);
+  font-weight: 620;
+  letter-spacing: -0.035em;
+}
+
+.collectionFooter span {
+  display: block;
+  margin-top: 11px;
+  color: rgb(0 0 0 / 34%);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+}
+
+.collectionFooter a {
+  display: inline-flex;
+  min-height: 44px;
+  padding: 0 18px;
+  align-items: center;
+  gap: 16px;
+  color: #fff;
+  background: #111;
+  border-radius: 999px;
+  font-size: 11px;
+}
+
+.collectionFooter a svg {
+  transition: transform 220ms ease;
+}
+
+.collectionFooter a:hover svg {
+  transform: translateX(3px);
+}
+
+@media (width < 900px) {
+  .previewGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .previewCard:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .previewCard:last-child .previewMedia {
+    aspect-ratio: 2.1;
+  }
+
+  .sectionHeading {
+    grid-template-columns: 58px minmax(230px, 0.8fr) 1fr;
+    gap: 20px;
+  }
+
+  .groupHeading {
+    grid-template-columns: minmax(220px, 1fr) 1fr;
+  }
+
+  .groupCount {
+    display: none;
+  }
+}
+
+@media (width < 640px) {
+  .inner {
+    padding: 0 18px;
+  }
+
+  .previewGrid {
+    margin-top: 34px;
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .previewCard:last-child {
+    grid-column: auto;
+  }
+
+  .previewCard:last-child .previewMedia,
+  .previewMedia {
+    aspect-ratio: 1.25;
+  }
+
+  .chapterNav {
+    min-height: 58px;
+    margin-right: -18px;
+    padding-right: 18px;
+    overflow-x: auto;
+    justify-content: flex-start;
+    scrollbar-width: none;
+  }
+
+  .chapterNav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chapterNavLabel {
+    display: none;
+  }
+
+  .chapterNav > div {
+    gap: 25px;
+  }
+
+  .chapterNav a {
+    min-height: 57px;
+  }
+
+  .collectionSection {
+    padding-top: 82px;
+    scroll-margin-top: 58px;
+  }
+
+  .sectionHeading {
+    padding-bottom: 26px;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .sectionIndex {
+    font-size: 22px;
+  }
+
+  .sectionHeading h2 {
+    font-size: 42px;
+  }
+
+  .sectionEnglish {
+    margin-top: 9px;
+  }
+
+  .sectionDescription {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .groupNav {
+    gap: 13px 24px;
+  }
+
+  .group {
+    padding: 54px 0 36px;
+    scroll-margin-top: 82px;
+  }
+
+  .groupHeading {
+    margin-bottom: 22px;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .groupHeading > p {
+    padding-left: 35px;
+  }
+
+  .collectionFooter {
+    margin-top: 42px;
+    padding: 46px 0 54px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+
+===== src/app/projects/ecommerce-collection/page.tsx =====
+
+import type { Metadata } from "next";
+import Script from "next/script";
+
+import { PosterShowcase } from "@/components/PosterShowcase";
+
+import styles from "./page.module.css";
+
+export const metadata: Metadata = {
+  title: "平面海报视觉 | Aurora",
+  description:
+    "Aurora 的消费电子产品海报与平面视觉作品。",
+};
+
+export default function EcommerceCollectionPage() {
+  return (
+    <>
+      <link rel="stylesheet" href="/visual-navigation/nav.css?v=poster-white" />
+      <div id="visual-portfolio-navigation" data-tone="light" />
+      <Script src="/visual-navigation/nav.js?v=brand-website" type="module" />
+      <main className={styles.page}>
+        <PosterShowcase />
+      </main>
+    </>
+  );
+}
+
+
+===== src/app/projects/ip-marketing/page.module.css =====
+
+main.page {
+  color-scheme: dark;
+  color: #f4f3f2;
+  background: #0c0c0d;
+}
+
+.page header p,
+.page .category,
+.page .rollout dd { color: #b5b5bc; }
+
+.page figure img {
+  border-color: #ffffff16;
+  background: #0c0c0d;
+}
+
+.navigation {
+  padding: 10px clamp(18px, 5vw, 72px);
+  border-bottom: 1px solid #ffffff16;
+  color: #e5e4e6;
+  background: #0c0c0d;
+}
+
+.navigation a {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.navigation a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.navigation a:focus-visible { outline: 2px solid #c0b9d1; outline-offset: 3px; }
+
+.category {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: .12em;
+}
+
+.rollout {
+  display: grid;
+  width: min(100%, 1040px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.8vw, 22px);
+  margin: 0 auto clamp(42px, 6vw, 88px);
+}
+
+.rollout > div {
+  --tint: #aebeea;
+  --sheen: #b9a5df;
+  --flow-duration: 11s;
+  --flow-delay: -2s;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  padding: clamp(18px, 2.5vw, 30px);
+  border: 1px solid #ffffff14;
+  border-radius: 18px;
+  background: linear-gradient(158deg, #ffffff08, transparent 52%), #141416;
+  box-shadow: inset 0 1px 0 #ffffff0c, 0 10px 24px #0003;
+  transition: transform .32s cubic-bezier(.22, 1, .36, 1), border-color .32s ease, box-shadow .32s ease;
+}
+
+.rollout > div:nth-child(2) {
+  --tint: #e6b4a4;
+  --sheen: #e6ca9f;
+  --flow-duration: 13s;
+  --flow-delay: -7s;
+}
+
+.rollout > div:nth-child(3) {
+  --tint: #c3b3e6;
+  --sheen: #9aafdf;
+  --flow-duration: 12s;
+  --flow-delay: -4s;
+}
+
+.rollout > div::before {
+  position: absolute;
+  z-index: -1;
+  inset: -40% -28%;
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 36% 39%, color-mix(in srgb, var(--tint) 28%, transparent), transparent 51%),
+    radial-gradient(ellipse at 69% 55%, color-mix(in srgb, var(--sheen) 22%, transparent), transparent 49%);
+  opacity: .58;
+  animation: card-flow var(--flow-duration) var(--flow-delay) ease-in-out infinite alternate;
+  transition: opacity .5s ease;
+}
+
+@keyframes card-flow {
+  from { transform: translate(-19%, -16%) rotate(-12deg) scale(.86); }
+  to { transform: translate(20%, 12%) rotate(14deg) scale(1.08); }
+}
+
+.rollout dt {
+  display: inline-block;
+  padding: 4px 11px;
+  border: 1px solid color-mix(in srgb, var(--tint) 24%, transparent);
+  border-radius: 999px;
+  color: var(--tint);
+  background: linear-gradient(155deg, #ffffff0d, transparent), color-mix(in srgb, var(--tint) 10%, #151519);
+  box-shadow: inset 0 1px 0 #ffffff10;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.rollout dd { margin: 13px 0 0; font-size: 13px; line-height: 1.85; }
+
+@media (hover: hover) and (pointer: fine) {
+  .rollout > div::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+    background: linear-gradient(125deg, transparent 10%, color-mix(in srgb, var(--tint) 19%, transparent) 43%, color-mix(in srgb, var(--sheen) 11%, transparent) 55%, transparent 78%);
+    opacity: 0;
+    transition: opacity .42s ease;
+  }
+
+  .rollout > div:hover {
+    transform: translateY(-8px);
+    border-color: color-mix(in srgb, var(--tint) 48%, transparent);
+    box-shadow: inset 0 1px 0 #ffffff26, 0 18px 34px -7px #000b, 0 4px 20px color-mix(in srgb, var(--tint) 12%, transparent);
+  }
+
+  .rollout > div:hover::before,
+  .rollout > div:hover::after { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rollout > div,
+  .rollout > div::before,
+  .rollout > div::after { transition: none; }
+  .rollout > div::before { animation: none; }
+  .rollout > div:hover { transform: none; }
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  background: #101115;
+}
+
+@media (max-width: 680px) {
+  .rollout { grid-template-columns: 1fr; }
+}
+
+
+===== src/app/projects/ip-marketing/page.tsx =====
+
+import { previewImage } from "@/data/image-previews";
+import type { Metadata } from "next";
+import Image from "next/image";
+
+import layout from "../brand-website/page.module.css";
+import styles from "./page.module.css";
+
+export const metadata: Metadata = {
+  title: "IP 营销 · MaiX 迈克斯 | Aurora",
+  description: "70mai 品牌角色 MaiX 迈克斯的形象设计、产品联动与分阶段运营方案。",
+};
+
+const assetPath = "/projects/ip-marketing/";
+const rollout = [
+  { title: "角色亮相", description: "借角色故事和新品发布介绍 MaiX，并在品牌物料中统一呈现它的形象。" },
+  { title: "扩大触达", description: "通过线下快闪、周边福利和联合营销，让用户接触并分享这个角色。" },
+  { title: "深化品牌认知", description: "用 MaiX 讲述品牌故事、融入相关社群文化，并在后续新品发布中延续角色叙事。" },
+];
+
+const exhibits = [
+  { file: "character-linework.webp", width: 1820, height: 988, alt: "MaiX 正面、侧面和背面的二维线稿" },
+  { file: "standard-model.webp", width: 1820, height: 982, alt: "MaiX 标准三维模型的正面、侧面和背面" },
+  { file: "dashcam-edition.webp", width: 3024, height: 1964, alt: "佩戴红黑头盔的 MaiX 定制模型与角色线框" },
+  { file: "animation-still.webp", width: 2916, height: 1632, alt: "MaiX 在科幻舱内的动画特写" },
+  { file: "character-story.webp", width: 2908, height: 1630, alt: "MaiX 的星际冒险设定、故事插画与云台记录仪产品联动资料" },
+];
+
+export default function IpMarketingPage() {
+  return (
+    <>
+      <nav className={styles.navigation} aria-label="营销方案导航">
+        <a href="/?folder=marketing#projects"><span aria-hidden="true">←</span> 返回营销方案</a>
+      </nav>
+      <main className={`${layout.page} ${styles.page}`}>
+        <header className={layout.intro}>
+          <span className={styles.category}>70mai 品牌 IP 营销</span>
+          <h1>MaiX 迈克斯</h1>
+          <p>以一只调皮、机智的星际小熊承载 70mai 的品牌故事。这套运营方案从角色亮相出发，通过产品发布与用户互动，让 MaiX 逐步成为用户认得出的品牌角色。</p>
+        </header>
+        <dl className={styles.rollout} aria-label="IP 运营策略">
+          {rollout.map(({ title, description }) => (
+            <div key={title}>
+              <dt>{title}</dt>
+              <dd>{description}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className={layout.gallery}>
+          {exhibits.map(({ file, width, height, alt }, index) => (
+            <figure key={file}>
+              <Image src={previewImage(assetPath + file)} width={width} height={height} alt={alt} loading={index === 0 ? "eager" : "lazy"} />
+            </figure>
+          ))}
+          <figure>
+            <video className={styles.video} width={1920} height={1080} controls playsInline preload="none" poster={`${assetPath}video-poster.webp`} aria-label="MaiX 品牌 IP 短片">
+              <source src={`${assetPath}maix.mobile.mp4`} type="video/mp4" media="(max-width: 768px)" />
+              <source src={`${assetPath}maix.mp4`} type="video/mp4" />
+              <a href={`${assetPath}maix.mp4`}>打开 MaiX 品牌 IP 短片</a>
+            </video>
+          </figure>
+        </div>
+      </main>
+    </>
+  );
+}
+
+
+===== src/app/projects/joint-promotion/page.tsx =====
+
+import type { Metadata } from "next";
+
+import { MarketingCasePage, type MarketingSection } from "../MarketingCasePage";
+
+const summary = "围绕产品力开展联合宣发，与热门科技数码媒体合作，结合热点产出优质内容，扩大产品与品牌影响力，带动销售。";
+
+export const metadata: Metadata = {
+  title: "联合宣发 | Aurora",
+  description: summary,
+};
+
+const sections: MarketingSection[] = [
+  {
+    id: "media-cases",
+    title: "媒体合作案例",
+    summary: "与中关村在线合作《南疆行》，用 A810 记录长途路测。与数字尾巴合作《云南色彩之旅》，用 M800 呈现云南路途中的色彩与地貌。",
+    exhibits: [
+      ["a810-photography.jpg", 2922, 1634, "A810 摄影项目与中关村在线《南疆行》"],
+      ["yunnan-journey.jpg", 2932, 1630, "M800 × 数字尾巴《云南色彩之旅》"],
+    ],
+  },
+  {
+    id: "outreach",
+    title: "洽谈资源",
+    summary: "对接专业摄影创作者、国家地理与影像艺术博览会等资源，围绕 4K 实拍和影像展陈探索合作。",
+    exhibits: [
+      ["photo-fair-footage.jpg", 2920, 1634, "影像展陈参考 · A810 实拍样张"],
+      ["photo-fair-poster.jpg", 2260, 1274, "影像上海艺术博览会 · 活动物料"],
+    ],
+  },
+  {
+    id: "imaging",
+    title: "影像与产品素材",
+    summary: "以 M800、A810 的影像能力为内容基础，用产品对比和实拍样张支撑合作传播。",
+    exhibits: [
+      ["4k-imaging.jpg", 3018, 1692, "M800 与 A810 产品影像能力对比"],
+      ["yunnan-road-test.jpg", 3024, 1686, "M800 云南山路样张"],
+    ],
+  },
+  {
+    id: "distribution",
+    title: "渠道联动与新品上市",
+    summary: "联动小红书与抖音安排蓄水、预热和爆发期。以米家宠物饮水机 2 上市为例，将开售物料、达人内容、官方账号与销售渠道衔接起来。",
+    exhibits: [
+      ["social-roadmap.jpg", 2724, 1502, "小红书与抖音联合推广节奏"],
+      ["pet-launch.jpg", 2670, 1244, "米家智能宠物饮水机 2 · 开售与传播复盘"],
+    ],
+  },
+];
+
+export default function JointPromotionPage() {
+  return <MarketingCasePage title="联合宣发" summary={summary} assetPath="/projects/joint-promotion/" sections={sections} paired />;
+}
+
+
+===== src/app/projects/marketing-case.module.css =====
+
+.page {
+  --heading: #f6f4f1;
+  --subtle: #bdbbc1;
+  --accent: #efbd9c;
+  --rule: #ffffff24;
+}
+
+.page .intro {
+  width: min(100%, 760px);
+  margin-bottom: clamp(28px, 5vw, 58px);
+}
+
+.page .intro p {
+  text-wrap: pretty;
+}
+
+.contents {
+  display: flex;
+  width: min(100%, 1140px);
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 auto clamp(42px, 7vw, 92px);
+}
+
+.contents a {
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 6px 15px;
+  border: 1px solid var(--rule);
+  border-radius: 24px;
+  color: var(--heading);
+  background: #161619;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.contents a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.sections {
+  display: grid;
+  gap: clamp(42px, 7vw, 88px);
+  width: min(100%, 1140px);
+  margin-inline: auto;
+}
+
+.section {
+  min-width: 0;
+  padding-top: clamp(23px, 4vw, 46px);
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 26px;
+}
+
+.sectionHeading {
+  margin-bottom: clamp(20px, 3vw, 30px);
+}
+
+.sectionHeading h2 {
+  margin: 0;
+  color: var(--heading);
+  font-size: clamp(22px, 3.2vw, 38px);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -.03em;
+}
+
+.sectionHeading p {
+  max-width: 48em;
+  margin: 10px 0 0;
+  color: var(--subtle);
+  font-size: clamp(14px, 1.45vw, 17px);
+  line-height: 1.8;
+}
+
+.gallery {
+  display: grid;
+  gap: clamp(20px, 3.2vw, 38px);
+}
+
+.paired {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.gallery figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.gallery figcaption {
+  padding: 10px 2px 0;
+  color: var(--subtle);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.imageLink {
+  display: block;
+  border: 1px solid var(--rule);
+  border-radius: clamp(10px, 1.3vw, 16px);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.imageLink:hover {
+  border-color: #efbd9c80;
+}
+
+.imageLink img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.paired .imageLink {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  background: #141416;
+}
+
+.paired .imageLink img {
+  height: 100%;
+  object-fit: contain;
+}
+
+.imageLink:focus-visible,
+.contents a:focus-visible,
+.viewer button:focus-visible,
+.viewerImage:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.viewer {
+  width: min(96vw, 1300px);
+  max-width: none;
+  max-height: 94dvh;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  color: var(--heading);
+  background: #17171a;
+}
+
+.viewer::backdrop {
+  background: #000c;
+}
+
+.viewerBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 10px 14px;
+}
+
+.viewerBar strong {
+  font-size: 14px;
+}
+
+.viewerBar div {
+  display: flex;
+  gap: 8px;
+}
+
+.viewerBar button {
+  min-height: 40px;
+  padding: 0 11px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  color: var(--heading);
+  background: #26262b;
+  cursor: pointer;
+}
+
+.viewerImage {
+  max-height: calc(94dvh - 104px);
+  overflow: auto;
+  background: #0c0c0d;
+}
+
+.viewerImage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(94dvh - 104px);
+  object-fit: contain;
+}
+
+.viewerImage[data-zoomed="true"] img {
+  width: max(1200px, 145%);
+  max-width: none;
+  max-height: none;
+}
+
+@media (max-width: 740px) {
+  .paired { grid-template-columns: minmax(0, 1fr); }
+  .contents { justify-content: flex-start; }
+}
+
+@media (max-width: 450px) {
+  .viewer { width: calc(100vw - 16px); }
+}
+
+
+===== src/app/projects/marketing-strategy/page.tsx =====
+
+import type { Metadata } from "next";
+
+import { MarketingCasePage, type MarketingSection } from "../MarketingCasePage";
+
+const summary = "以品牌识别体系明确消费、行业渠道和生态三端定位，再用季度事件、自媒体矩阵与电商节点衔接全年传播。";
+
+export const metadata: Metadata = {
+  title: "市场传播策略 | Aurora",
+  description: summary,
+};
+
+const sections: MarketingSection[] = [
+  {
+    id: "brand",
+    title: "品牌定位与 CIS",
+    summary: "面向消费者建立独立品牌认知，面向行业渠道强化高端车载影像定位，在小米生态内延续产研协同。CIS 建设从洞察、定义与策略走向品牌指南，并设置月度复盘和半年度调研。",
+    exhibits: [
+      ["brand-positioning.png", 2354, 808, "品牌战略总纲与三端定位"],
+      ["cis-roadmap.png", 2358, 688, "CIS 品牌识别体系建设节奏与校验机制"],
+    ],
+  },
+  {
+    id: "campaigns",
+    title: "全年整合传播",
+    summary: "以四个季度的品牌事件集中触达，以自媒体、PR、迈克斯 IP 和电商主题持续运营。电商档期按重要、次要、日常三类分配资源。",
+    exhibits: [
+      ["brand-events.png", 2408, 1480, "四大品牌事件与线上线下触点"],
+      ["owned-media.png", 2416, 1256, "车载、储能与智能生活自媒体矩阵"],
+      ["pr-matrix.png", 2366, 508, "70 迈系列产品品牌 PR 规划"],
+      ["ip-rollout.png", 2390, 1416, "迈克斯 IP 从初曝光到深渗透"],
+      ["retail-calendar.png", 2382, 1490, "17 场电商主题营销节点"],
+    ],
+  },
+  {
+    id: "growth",
+    title: "产品力与用户运营",
+    summary: "市场和客服提前参与立项，把研发参数转成用户能理解的产品卖点，再通过公域内容、社群共创和私域权益承接拓新、留存与复购。",
+    exhibits: [
+      ["product-story.png", 2376, 1288, "产品力提炼与全年内容节奏"],
+      ["fan-growth.png", 2366, 826, "粉丝增长、运维与复购路径"],
+    ],
+  },
+  {
+    id: "operations",
+    title: "组织协同与品牌资产",
+    summary: "用统一模板、审校节点和数据复盘连接市场、设计与电商，并把品牌识别、语言、IP、产品及线下触点纳入长期管理。",
+    exhibits: [
+      ["workflow.png", 2368, 1306, "市场、电商与自媒体的协同规范"],
+      ["brand-assets.png", 2410, 990, "品牌十大印记与长期资产建设"],
+    ],
+  },
+  {
+    id: "review",
+    title: "策略复盘",
+    summary: "回顾品牌独立定位、产品传播与跨部门落地三项重点，同时评估渠道过渡和内容产能风险。",
+    exhibits: [["strategy-review.png", 2362, 1298, "方案核心战略亮点与落地风控研判"]],
+  },
+];
+
+export default function MarketingStrategyPage() {
+  return <MarketingCasePage title="市场传播策略" summary={summary} assetPath="/projects/marketing-strategy/" sections={sections} />;
+}
+
+
+===== src/app/projects/medical-ecommerce/page.tsx =====
+
+import type { Metadata } from "next";
+import Link from "next/link";
+
+import MedicalGallery from "@/components/MedicalGallery";
+
+import styles from "../automotive-ecommerce/page.module.css";
+
+export const metadata: Metadata = {
+  title: "模拟实战：医疗类目详情页视觉重构 | NORA",
+  description: "NORA 个人作品集 — 医疗类目详情页视觉重构项目详情。",
+};
+
+export default function MedicalEcommerceProjectPage() {
+  return (
+    <main className={styles.page}>
+      <div className={styles.inner}>
+        <Link className={styles.backLink} href="/#projects">
+          <span aria-hidden="true">←</span>
+          返回作品列表
+        </Link>
+
+        <div className={styles.copy}>
+          <p className={styles.eyebrow}>E-COMMERCE REDESIGN</p>
+          <h1 className={styles.title}>模拟实战：医疗类目详情页视觉重构</h1>
+          <div className={styles.gallery}>
+            <MedicalGallery />
+          </div>
+        </div>
+      </div>
+    </main>
+  );
+}
