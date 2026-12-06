@@ -125,7 +125,7 @@ export function ConversionProofCard({ lang }: ConversionProofCardProps) {
     <>
       <div
         id="conversion-proof"
-        className="mt-10 overflow-hidden rounded-2xl border border-zinc-200 bg-white"
+        className="mt-6 overflow-hidden rounded-2xl border border-zinc-200 bg-white"
       >
         {/* Top Compact Editorial Header + Experiment Tabs + Source Visual Gallery Trigger */}
         <div className="border-b border-zinc-200 px-5 py-4 sm:px-7 sm:py-5">
@@ -306,33 +306,35 @@ export function ConversionProofCard({ lang }: ConversionProofCardProps) {
                   </div>
                 </div>
 
-                {/* Right: 3 Condensed Attribution & Transfer Cards */}
-                <div className="flex flex-col justify-between gap-3 lg:col-span-5">
-                  <div className="flex-1 rounded-xl border border-zinc-200 bg-[#FAFAFA] p-3.5">
-                    <p className="text-xs font-semibold text-zinc-950">
-                      {lang === 'zh' ? '01. 数据归因结论' : '01. Attribution Readout'}
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed text-zinc-600">
-                      {t(activeExp.diagnosis, lang)}
-                    </p>
+                {/* Right: Unified Hairline Attribution & Transfer Readout (Zero Nested Cards) */}
+                <div className="flex flex-col justify-between overflow-hidden rounded-xl border border-zinc-200 bg-[#FAFAFA] lg:col-span-5">
+                  <div className="divide-y divide-zinc-200/80">
+                    <div className="p-4">
+                      <p className="font-mono text-[11px] font-semibold text-zinc-950">
+                        {lang === 'zh' ? '01 · 数据归因结论' : '01 · Attribution Readout'}
+                      </p>
+                      <p className="mt-1.5 text-xs leading-relaxed text-zinc-600">
+                        {t(activeExp.diagnosis, lang)}
+                      </p>
+                    </div>
+
+                    <div className="p-4">
+                      <p className="font-mono text-[11px] font-semibold text-zinc-950">
+                        {lang === 'zh' ? '02 · 落地迭代动作' : '02 · Shipped Iteration'}
+                      </p>
+                      <p className="mt-1.5 text-xs leading-relaxed text-zinc-600">
+                        {t(activeExp.nextIteration, lang)}
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="flex-1 rounded-xl border border-zinc-200 bg-[#FAFAFA] p-3.5">
-                    <p className="text-xs font-semibold text-zinc-950">
-                      {lang === 'zh' ? '02. 落地迭代动作' : '02. Shipped Iteration'}
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed text-zinc-600">
-                      {t(activeExp.nextIteration, lang)}
-                    </p>
-                  </div>
-
-                  <div className="flex-1 rounded-xl border border-zinc-950 bg-zinc-950 p-3.5 text-white">
-                    <p className="text-xs font-semibold text-white">
+                  <div className="border-t border-zinc-900 bg-zinc-950 p-4 text-white">
+                    <p className="font-mono text-[11px] font-semibold text-blue-400">
                       {lang === 'zh'
-                        ? '03. 迁移至阶跃 Personal Agent'
-                        : '03. Transfer to StepFun Personal Agent'}
+                        ? '03 · 迁移至阶跃 Personal Agent'
+                        : '03 · Transfer to StepFun Personal Agent'}
                     </p>
-                    <p className="mt-1 text-xs leading-relaxed text-zinc-300">
+                    <p className="mt-1.5 text-xs leading-relaxed text-zinc-200">
                       {t(activeExp.agentTransfer, lang)}
                     </p>
                   </div>

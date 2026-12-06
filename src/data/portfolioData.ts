@@ -136,12 +136,12 @@ export const HERO_METRICS: MetricProof[] = [
     context: { zh: '小米 · 米家 · 70迈，多款登顶品类热卖榜第一', en: 'Xiaomi · Mijia · 70mai · multiple #1 category best-sellers' },
   },
   {
-    value: { zh: '+270% / +115%', en: '+270% / +115%' },
+    value: { zh: '+270%', en: '+270%' },
     label: { zh: '详情页改版首月转化率实测跃升', en: 'Verified Landing-Page CVR Lift' },
     context: { zh: 'A810 Pro 对比 M800 首月：京东 +270%、天猫 +115%、跳失 -18%', en: 'A810 Pro vs. M800 Month-1: JD +270%, Tmall +115%, Bounce -18%' },
   },
   {
-    value: { zh: '6,000 万+', en: '60M+ PV' },
+    value: { zh: '3亿+', en: '300M+ PV' },
     label: { zh: '联合战役曝光与 52 份全链路资产', en: 'Campaign Reach & 52 Launch Plans' },
     context: { zh: 'A810 联宣 6,000 万+ PV · 沉淀 1,000+ 视觉与 16+ 条产品长片', en: 'A810 photo collab 60M+ PV · 1,000+ visuals & 16+ product films' },
   },
@@ -241,7 +241,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
     ],
     metrics: [
-      { value: { zh: '1,000 万+', en: '10M+ PV' }, label: { zh: '《南疆行》联宣累计 PV', en: 'Co-Branded Campaign PV' } },
+      { value: { zh: '6000万+', en: '60M+ PV' }, label: { zh: '《南疆行》联宣累计 PV', en: 'Co-Branded Campaign PV' } },
       { value: { zh: '65%', en: '65%' }, label: { zh: '老客调研中 A800 升级意向', en: 'A800 Upgrade Intent (Survey)' } },
       { value: { zh: '6,000 km', en: '6,000 km' }, label: { zh: '跨场景实测与 13 项竞品对比', en: 'Road Test & 13 Comparisons' } },
     ],
@@ -785,16 +785,16 @@ export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
     },
     highlights: [
       {
-        zh: '【落地页转化验证与分渠道迭代】推动旗舰详情页从参数堆砌转向「用户语言 + 卖点可视化」：A810 Pro 首月对比 M800，天猫转化率提升 115.63%（跳失率降 18.20%、停留缩 27.97%），京东转化率提升 269.85%；A400 Pro 4K 京东转化率提升 106.69%（6.49% vs 3.14%），并复盘天猫负向波动（-31.25%）驱动分渠道内容迭代（含抖音 M310X-3K 兴趣电商卖点重排、20+ 车型专用适配与品牌信任背书）。',
-        en: '[Verified Conversion Lift & Channel Iteration] Shifted flagship PDPs from spec lists to user-language visual proof: A810 Pro vs. M800 lifted Tmall CVR +115.63% (bounce -18.20%) and JD CVR +269.85%; A400 Pro 4K lifted JD CVR +106.69% (6.49% vs 3.14%) while diagnosing a -31.25% Tmall dip to drive channel-specific iterations (Douyin M310X-3K, 20+ car-model pages).',
-      },
-      {
         zh: '【多版本分层与高压交付】主导 11 款 S 级新品上市，多款常居品类热卖榜第一；小米门铃 4 & 4 Pro 以 1.3 倍单品预算同步推出双 SKU 并提前 1 个月交付；BW500 并发 4 项目临危接手，直连小米负责人切换战略一级供应商，守住国内众筹与 Global 同步窗口。',
         en: '[Tiering & High-Pressure Execution] Led 11 S-tier launches with multiple #1 best-sellers; shipped Doorbell 4 & 4 Pro 1 month early on 1.3× single-SKU budget; rescued BW500 across 4 concurrent projects via direct Xiaomi alignment and tier-1 vendor recovery.',
       },
       {
         zh: '【商业账本与场景转化】针对米家宠物饮水机 2 与喂食器 2 可视版建立 4 维定价毛利模型（BOM / 扣点 / 竞品锚点 / 净利），提炼“碗上俯拍 0 盲区”核心记忆点并推动水粮套餐联购；主导 70mai 国内官网重构与首个 4K 影像平台，联合宣发累计沉淀 6,000 万+ PV。',
         en: '[Unit Economics & Ecosystem Growth] Built a 4-factor margin model for Mijia Pet Fountain 2 and drove Feeder 2 Visual differentiation + bundle adoption; rebuilt 70mai China website and 4K footage hub (60M+ combined campaign PV).',
+      },
+      {
+        zh: '【落地页转化验证与分渠道迭代】推动旗舰详情页从参数堆砌转向「用户语言 + 卖点可视化」：A810 Pro 首月对比 M800，天猫转化率提升 115.63%（跳失率降 18.20%、停留缩 27.97%），京东转化率提升 269.85%；A400 Pro 4K 京东转化率提升 106.69%（6.49% vs 3.14%），并复盘天猫负向波动（-31.25%）驱动分渠道内容迭代（含抖音 M310X-3K 兴趣电商卖点重排、20+ 车型专用适配与品牌信任背书）。',
+        en: '[Verified Conversion Lift & Channel Iteration] Shifted flagship PDPs from spec lists to user-language visual proof: A810 Pro vs. M800 lifted Tmall CVR +115.63% (bounce -18.20%) and JD CVR +269.85%; A400 Pro 4K lifted JD CVR +106.69% (6.49% vs 3.14%) while diagnosing a -31.25% Tmall dip to drive channel-specific iterations (Douyin M310X-3K, 20+ car-model pages).',
       },
       {
         zh: '【Vibe Coding 实战落地】深度引入 Cursor / Claude / Codex / Gemini 工具链，将定价测算、并发风控、手势视觉交互与 Personal Agent 卖点校验独立转化为可在线体验的网页原型，把营销验证周期压缩至天级。',
