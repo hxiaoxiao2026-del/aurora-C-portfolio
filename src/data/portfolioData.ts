@@ -31,7 +31,7 @@ export const CANDIDATE = {
   nameZh: '黄友情',
   nameEn: 'Aurora Huang',
   wordmark: 'Aurora · 黄友情',
-  location: { zh: '北京 / 上海 · 可全职到岗', en: 'Beijing / Shanghai · Full-Time' },
+  location: { zh: '上海 / 北京 · 可全职到岗', en: 'Shanghai / Beijing · Full-Time' },
   targetRole: { zh: '大模型产品营销专家 · AI 与消费科技 GTM', en: 'LLM Product Marketing · AI & Consumer Tech GTM' },
   wechat: '15870621206',
   phone: '15870621206',
@@ -784,7 +784,7 @@ export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
       },
     ],
     agentFit: {
-      zh: '官方矩阵 BGC + A810 影像联合营销 6,000 万级内容模板 → 大模型社媒内容增长；详情页去参数化改版 +269.85% → 模型卖点转译与落地页转化；PCWorld 回改产品宣称 → 市场调研直接反哺大模型研发与产品边界。',
+      zh: '官方矩阵 BGC + A810 影像联合营销 6,000 万+ PV 内容模板 → 大模型社媒内容增长；详情页去参数化改版 +269.85% → 模型卖点转译与落地页转化；PCWorld 回改产品宣称 → 市场调研直接反哺大模型研发与产品边界。',
       en: 'Official matrix + A810 60M+ imaging campaign engine → LLM social growth; +269.85% spec-to-benefit rewrite → landing-page activation; PCWorld claim fix → research feeding directly back to product & R&D.',
     },
   },
@@ -1278,7 +1278,7 @@ export const ORIGINAL_ARCHIVE_DIRS: ArchiveDirectoryGroup[] = [
     id: 'campaigns-video',
     num: '03',
     title: { zh: '联合宣发、IP 与影视成片原档', en: 'Campaigns, IP & Commercial Reels' },
-    countLabel: { zh: '6,000 万+ 影像联合营销 · MaiX IP · 16+ 条成片', en: '60M+ Imaging Campaign · MaiX IP · 16+ Films' },
+    countLabel: { zh: '6,000 万+ 影像联合营销 · MaiX IP · 17 支成片', en: '60M+ Imaging Campaign · MaiX IP · 17 Films' },
     summary: {
       zh: '涵盖《南疆行》《云南色彩之旅》影像联合战役、MaiX 品牌 IP 全案，以及顺丰同城/德业/70mai 等 4A 与科技产品视频成片。',
       en: 'Nanjiang & Yunnan co-branded campaigns, MaiX brand IP ecosystem, and commercial TVCs for SF Express, Deye, and 70mai.',

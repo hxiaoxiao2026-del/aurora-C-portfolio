@@ -217,8 +217,8 @@ export function ContactSection({ lang, onLangChange }: ContactSectionProps) {
                       ? '联系方式已复制到剪贴板，欢迎直接沟通。'
                       : 'Contact detail copied to clipboard.'
                     : lang === 'zh'
-                      ? '支持北京 / 上海全职 · 英文可作工作语言，欢迎随时约聊。'
-                      : 'Open to Beijing / Shanghai · Working English fluency; onsite or remote.'}
+                      ? '支持上海 / 北京全职 · 英文可作工作语言，欢迎随时约聊。'
+                      : 'Open to Shanghai / Beijing · Working English fluency; onsite or remote.'}
                 </div>
               </div>
             </div>
@@ -347,7 +347,7 @@ export function ContactSection({ lang, onLangChange }: ContactSectionProps) {
                           label: lang === 'zh' ? '查阅完整案例与成片' : 'Request Full Decks & Reels',
                           text:
                             lang === 'zh'
-                              ? '你好 Aurora，想进一步查阅 A810 影像联合营销 6,000 万 PV 复盘、详情页转化原稿及音视频成片作品，方便安排一次沟通吗？'
+                              ? '你好 Aurora，想进一步查阅 A810 影像联合营销 6,000 万+ PV 复盘、详情页转化原稿及音视频成片作品，方便安排一次沟通吗？'
                               : 'Hi Aurora, could we review the original A810 60M+ imaging campaign deck, PDP conversion data, and commercial film reels?',
                         },
                       ] as const

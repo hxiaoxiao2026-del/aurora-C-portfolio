@@ -77,6 +77,11 @@ export function PlaybookSection({ lang }: PlaybookSectionProps) {
             <p className="mt-2 text-sm leading-[1.7] text-[#525D70] sm:text-[15px]">
               {t(UI_COPY.sections.pillarsSub, lang)}
             </p>
+            <p className="mt-2.5 text-xs leading-[1.68] text-[#7D889B]">
+              {lang === 'zh'
+                ? 'MiniMax 2026H1 开放平台及企业服务收入占比首次过半（63.4%），同期销售及分销开支同比 −17.9%——这意味着内容要同时服务创作者与开发者，且必须为「被二创」设计，而不是为曝光设计。（公开财报）'
+                : "In H1 2026, MiniMax's open-platform and enterprise revenue passed 50% for the first time (63.4%), while sales & distribution spend fell 17.9% YoY. That means content has to serve creators and developers at once — and be designed for remixing, not for impressions. (Public filings)"}
+            </p>
           </div>
 
           <div
