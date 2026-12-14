@@ -149,9 +149,9 @@ test('validateContactForm rejects empty or invalid inputs without silent fallbac
 
   const ok = validateContactForm({
     name: '陈经理',
-    company: '阶跃星辰',
-    email: 'hr@stepfun.com',
-    message: '欢迎沟通 Personal Agent PMM 岗位面试时间。',
+    company: 'AI 产品团队',
+    email: 'hr@example.com',
+    message: '欢迎沟通 Personal Agent 产品营销岗位面试时间。',
   });
 
   assert.equal(ok.valid, true);
@@ -160,14 +160,14 @@ test('validateContactForm rejects empty or invalid inputs without silent fallbac
   const mailtoZh = buildMailtoHref(
     {
       name: '陈经理',
-      company: '阶跃星辰',
-      email: 'hr@stepfun.com',
-      message: '欢迎沟通 Personal Agent PMM 岗位面试时间。',
+      company: 'AI 产品团队',
+      email: 'hr@example.com',
+      message: '欢迎沟通 Personal Agent 产品营销岗位面试时间。',
     },
     'zh',
   );
   assert.equal(mailtoZh.startsWith('mailto:2464686132@qq.com?subject='), true);
-  assert.equal(mailtoZh.includes(encodeURIComponent('阶跃星辰')), true);
+  assert.equal(mailtoZh.includes(encodeURIComponent('AI 产品团队')), true);
 });
 
 test('computeConversionDelta verifies exact A810 Pro vs M800 first-month lift and bounce drop', () => {

@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { CANDIDATE, UI_COPY } from '../data/portfolioData';
 import type { Lang } from '../types/portfolio';
 import { t } from '../utils/pmmCalculators';
@@ -8,63 +8,98 @@ interface NavbarProps {
   lang: Lang;
 }
 
-const SECTION_IDS = ['cases', 'vibe-lab', 'playbook', 'experience', 'contact'] as const;
+const SECTION_IDS = [
+  'cases',
+  'research-platform',
+  'vibe-lab',
+  'playbook',
+  'experience',
+  'contact',
+] as const;
 
 export function Navbar({ lang }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
-  const [scrollProgress, setScrollProgress] = useState<number>(0);
+  const [scrolled, setScrolled] = useState(false);
+  const progressBarRef = useRef<HTMLDivElement | null>(null);
 
   const navItems = [
-    { id: 'cases', href: '#cases', label: t(UI_COPY.nav.cases, lang) },
-    { id: 'vibe-lab', href: '#vibe-lab', label: t(UI_COPY.nav.vibeLab, lang) },
-    { id: 'playbook', href: '#playbook', label: t(UI_COPY.nav.playbook, lang) },
-    { id: 'experience', href: '#experience', label: t(UI_COPY.nav.experience, lang) },
+    { id: 'cases', href: '#cases', num: '01', label: t(UI_COPY.nav.cases, lang) },
+    { id: 'research-platform', href: '#research-platform', num: '02', label: t(UI_COPY.nav.research, lang) },
+    { id: 'vibe-lab', href: '#vibe-lab', num: '03', label: t(UI_COPY.nav.vibeLab, lang) },
+    { id: 'playbook', href: '#playbook', num: '04', label: t(UI_COPY.nav.playbook, lang) },
+    { id: 'experience', href: '#experience', num: '05', label: t(UI_COPY.nav.experience, lang) },
   ];
 
   useEffect(() => {
-    const updateScrollState = () => {
+    let rafId = 0;
+
+    const syncScrollState = () => {
+      rafId = 0;
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
-      setScrollProgress(ratio);
 
-      // Determine active section by viewport top threshold (offset for 64px header)
-      const anchorY = scrollTop + 140;
+      if (progressBarRef.current) {
+        progressBarRef.current.style.transform = `scaleX(${ratio})`;
+      }
+
+      setScrolled(scrollTop > 16);
+
+      if (scrollTop < 140) {
+        setActiveSection('');
+        return;
+      }
+
+      const viewportAnchor = scrollTop + 148;
       let current = '';
       for (const id of SECTION_IDS) {
         const el = document.getElementById(id);
-        if (el && el.offsetTop <= anchorY) {
+        if (el && el.offsetTop <= viewportAnchor) {
           current = id;
         }
       }
       setActiveSection(current);
     };
 
-    updateScrollState();
-    window.addEventListener('scroll', updateScrollState, { passive: true });
-    window.addEventListener('resize', updateScrollState, { passive: true });
+    const scheduleSync = () => {
+      if (rafId === 0) {
+        rafId = window.requestAnimationFrame(syncScrollState);
+      }
+    };
+
+    syncScrollState();
+    window.addEventListener('scroll', scheduleSync, { passive: true });
+    window.addEventListener('resize', scheduleSync, { passive: true });
+
     return () => {
-      window.removeEventListener('scroll', updateScrollState);
-      window.removeEventListener('resize', updateScrollState);
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', scheduleSync);
+      window.removeEventListener('resize', scheduleSync);
     };
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#09090B]/92 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
-        {/* Zone 1: Single-element brand wordmark */}
+    <header
+      className={`sticky top-0 z-40 border-b backdrop-blur-xl transition-colors duration-200 ${
+        scrolled
+          ? 'border-[#DCE6F5] bg-white/92 shadow-[0_8px_28px_-22px_rgba(20,56,128,0.16)]'
+          : 'border-[#E6EDF6] bg-white/85'
+      }`}
+    >
+      <div className="mx-auto flex h-[66px] max-w-7xl items-center justify-between gap-8 px-5 sm:px-8">
+        {/* Zone 1: Single-element Editorial Wordmark */}
         <a
           href="#top"
-          className="rounded-sm text-base font-semibold tracking-tight text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090B]"
+          className="rounded-sm text-base font-extrabold tracking-[-0.025em] text-[#12151C] whitespace-nowrap shrink-0 transition-colors duration-200 hover:text-[#1449B8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1449B8] focus-visible:ring-offset-2"
         >
           {CANDIDATE.wordmark}
         </a>
 
-        {/* Zone 2: 4 concise single-line navigation links with live scroll-spy state */}
+        {/* Zone 2: 5 Single-Line Anchor Links with Crisp Amber Active Underline */}
         <nav
           aria-label={lang === 'zh' ? '主导航' : 'Primary Navigation'}
-          className="hidden items-center gap-8 text-sm font-medium md:flex"
+          className="hidden items-center gap-7 text-sm font-medium md:flex lg:gap-8"
         >
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
@@ -73,10 +108,10 @@ export function Navbar({ lang }: NavbarProps) {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? 'location' : undefined}
-                className={`relative rounded-sm py-1 whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090B] after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:transition-transform after:duration-200 ${
+                className={`relative rounded-sm py-1.5 whitespace-nowrap shrink-0 transition-colors duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1449B8] focus-visible:ring-offset-2 after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-left after:rounded-full after:transition-transform after:duration-200 after:ease-[cubic-bezier(0.16,1,0.3,1)] ${
                   isActive
-                    ? 'text-white after:scale-x-100 after:bg-white'
-                    : 'text-zinc-400 hover:text-white after:scale-x-0 after:bg-white/70 hover:after:scale-x-100'
+                    ? 'font-semibold text-[#12151C] after:scale-x-100 after:bg-[#D4830A]'
+                    : 'text-[#525D70] hover:text-[#12151C] after:scale-x-0 after:bg-[#D4830A]/70 hover:after:scale-x-100'
                 }`}
               >
                 {item.label}
@@ -85,13 +120,16 @@ export function Navbar({ lang }: NavbarProps) {
           })}
         </nav>
 
-        {/* Zone 3: 1 primary CTA (desktop) + accessible menu trigger (mobile) */}
+        {/* Zone 3: 1 Signature Tactile Glass-Ceramic Capsule CTA + Mobile Toggle */}
         <div className="flex shrink-0 items-center">
           <a
             href="#contact"
-            className="hidden items-center justify-center rounded-lg bg-white px-4 py-2 text-sm font-medium text-zinc-950 whitespace-nowrap shrink-0 transition-all duration-150 hover:bg-zinc-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090B] md:inline-flex"
+            className="tactile-capsule hidden py-1.5 pr-1.5 pl-4 text-xs font-semibold whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1449B8] focus-visible:ring-offset-2 md:inline-flex"
           >
-            {t(UI_COPY.nav.cta, lang)}
+            <span>{t(UI_COPY.nav.cta, lang)}</span>
+            <span className="tactile-orb h-7 w-7 shrink-0" aria-hidden="true">
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </span>
           </a>
 
           <button
@@ -108,26 +146,31 @@ export function Navbar({ lang }: NavbarProps) {
                   ? '打开导航菜单'
                   : 'Open navigation menu'
             }
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-zinc-300 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E6EDF6] bg-white text-[#12151C] transition-colors hover:border-[#C8D8EE] hover:text-[#1449B8] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1449B8] md:hidden"
           >
-            {mobileOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+            {mobileOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
 
-      {/* Whisper-thin 1px reading progress hairline (compositor-only transform) */}
+      {/* 2px Royal Blue -> Editorial Amber Reading Progress Hairline (60fps RAF compositor transform) */}
       <div
+        ref={progressBarRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left bg-blue-500/85"
-        style={{ transform: `scaleX(${scrollProgress})` }}
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-gradient-to-r from-[#1449B8] to-[#D4830A] will-change-transform"
+        style={{ transform: 'scaleX(0)' }}
       />
 
-      {/* Mobile Navigation Panel */}
+      {/* Mobile Navigation Drawer */}
       {mobileOpen && (
         <nav
           id="mobile-nav-panel"
           aria-label={lang === 'zh' ? '移动端导航' : 'Mobile Navigation'}
-          className="border-t border-white/10 bg-[#09090B] px-4 py-4 md:hidden"
+          className="animate-panel-settle border-t border-[#E6EDF6] bg-white/98 px-5 py-4 backdrop-blur-xl md:hidden"
         >
           <div className="flex flex-col gap-1">
             {navItems.map((item) => {
@@ -138,22 +181,32 @@ export function Navbar({ lang }: NavbarProps) {
                   href={item.href}
                   aria-current={isActive ? 'location' : undefined}
                   onClick={() => setMobileOpen(false)}
-                  className={`flex min-h-11 items-center rounded-lg px-3 text-base font-medium transition-colors ${
+                  className={`flex min-h-11 items-center justify-between rounded-xl px-3.5 text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-white/10 text-white'
-                      : 'text-zinc-300 hover:bg-white/10 hover:text-white'
+                      ? 'bg-[#F3F7FD] font-semibold text-[#1449B8]'
+                      : 'text-[#525D70] hover:bg-[#F7FAFF] hover:text-[#12151C]'
                   }`}
                 >
-                  {item.label}
+                  <span>{item.label}</span>
+                  <span
+                    className={`font-mono text-[11px] tabular-nums ${
+                      isActive ? 'font-bold text-[#D4830A]' : 'text-[#7D889B]'
+                    }`}
+                  >
+                    {item.num}
+                  </span>
                 </a>
               );
             })}
             <a
               href="#contact"
               onClick={() => setMobileOpen(false)}
-              className="mt-2 flex min-h-11 items-center justify-center rounded-lg bg-white px-4 py-2.5 text-sm font-medium text-zinc-950 transition-colors hover:bg-zinc-200"
+              className="tactile-capsule mt-3 justify-between py-2 pr-2 pl-5 text-sm font-semibold"
             >
-              {t(UI_COPY.nav.cta, lang)}
+              <span>{t(UI_COPY.nav.cta, lang)}</span>
+              <span className="tactile-orb h-8 w-8 shrink-0" aria-hidden="true">
+                <ArrowUpRight className="h-4 w-4" />
+              </span>
             </a>
           </div>
         </nav>

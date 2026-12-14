@@ -149,14 +149,14 @@ export function FloraGestureProto({ lang }: FloraGestureProtoProps) {
       aria-labelledby="tab-flora"
       className="space-y-6"
     >
-      <div className="flex flex-col gap-3 border-b border-white/10 pb-5 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-3 border-b border-[#E6EDF6] pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-medium text-blue-400">
+          <p className="font-mono text-xs font-semibold text-[#1449B8]">
             {lang === 'zh'
               ? 'AI 重度用户的周末个人实作 · 多模态视觉交互原型（本人出镜实拍）'
-              : 'Heavy AI User Side Project · Multimodal Vision Prototype (Filmed Solo)'}
+              : 'HEAVY AI USER SIDE PROJECT · MULTIMODAL VISION PROTOTYPE'}
           </p>
-          <h3 className="mt-1 text-lg font-semibold text-white">
+          <h3 className="mt-1 text-lg font-extrabold tracking-[-0.02em] text-[#12151C] sm:text-xl">
             {lang === 'zh'
               ? 'FLORA · 把日常玩 AI 的灵感做成「3 秒上手」的手势控花网页'
               : 'FLORA · Turning Everyday AI Tinkering into a 3-Second Gesture Web Experience'}
@@ -165,13 +165,13 @@ export function FloraGestureProto({ lang }: FloraGestureProtoProps) {
 
         {/* Playback Speed Selector */}
         <div className="flex items-center gap-2 self-start sm:self-auto">
-          <span className="text-xs text-zinc-400">
+          <span className="text-xs font-medium text-[#7D889B]">
             {lang === 'zh' ? '演示倍速' : 'Speed'}
           </span>
           <div
             role="group"
             aria-label={lang === 'zh' ? '选择视频播放倍速' : 'Select playback speed'}
-            className="inline-flex rounded-lg border border-white/10 bg-white/[0.05] p-0.5"
+            className="inline-flex rounded-full border border-[#DCE6F5] bg-[#F3F7FD] p-0.5"
           >
             {([1, 0.75] as const).map((rate) => (
               <button
@@ -179,10 +179,10 @@ export function FloraGestureProto({ lang }: FloraGestureProtoProps) {
                 type="button"
                 aria-pressed={playbackRate === rate}
                 onClick={() => handleRateChange(rate)}
-                className={`min-h-8 rounded-md px-2.5 font-mono text-xs font-medium tabular-nums whitespace-nowrap transition-colors ${
+                className={`min-h-8 rounded-full px-3 font-mono text-xs font-semibold tabular-nums whitespace-nowrap transition-colors ${
                   playbackRate === rate
-                    ? 'bg-white text-zinc-950'
-                    : 'text-zinc-400 hover:text-white'
+                    ? 'bg-[#12151C] text-white'
+                    : 'text-[#525D70] hover:text-[#12151C]'
                 }`}
               >
                 {rate === 1 ? '1.0×' : '0.75×'}
@@ -223,11 +223,11 @@ export function FloraGestureProto({ lang }: FloraGestureProtoProps) {
         ]}
       />
 
-      {/* Video Stage + Interactive Chapter & Breakdown Panel */}
+      {/* Video Projector Stage (Dark surface strictly confined to cinema frame) + Light Chapter Panel */}
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
-        {/* Video Player Stage */}
-        <div className="overflow-hidden rounded-xl border border-white/12 bg-black lg:col-span-8">
-          <div className="relative aspect-video w-full bg-black">
+        {/* Video Cinema Frame */}
+        <div className="overflow-hidden rounded-[22px] border border-[#DCE6F5] bg-[#0B0D12] shadow-[0_22px_50px_-26px_rgba(18,21,28,0.45)] lg:col-span-8">
+          <div className="relative aspect-video w-full bg-[#0B0D12]">
             <video
               ref={videoRef}
               poster={VIDEO_POSTER}
@@ -261,10 +261,10 @@ export function FloraGestureProto({ lang }: FloraGestureProtoProps) {
                     ? '播放 FLORA 手势隔空控花 28 秒实拍演示'
                     : 'Play 28-second FLORA hand-gesture live demo'
                 }
-                className="group/play absolute inset-0 flex cursor-pointer items-center justify-center bg-black/25 transition-colors duration-200 hover:bg-black/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80"
+                className="group/play absolute inset-0 flex cursor-pointer items-center justify-center bg-black/28 transition-colors duration-200 hover:bg-black/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80"
               >
-                <span className="inline-flex items-center gap-2.5 rounded-xl border border-white/25 bg-zinc-950/85 px-5 py-3 text-sm font-medium text-white shadow-2xl backdrop-blur-md transition-transform duration-150 group-hover/play:scale-[1.03] group-active/play:scale-[0.98]">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-zinc-950">
+                <span className="tactile-capsule py-2 pr-5 pl-2.5 text-sm font-semibold">
+                  <span className="tactile-orb h-9 w-9 shrink-0">
                     <Play className="ml-0.5 h-4 w-4 fill-current" aria-hidden="true" />
                   </span>
                   <span>
@@ -278,19 +278,19 @@ export function FloraGestureProto({ lang }: FloraGestureProtoProps) {
               <div
                 role="status"
                 aria-live="polite"
-                className="pointer-events-none absolute top-3.5 right-3.5 inline-flex items-center gap-2 rounded-lg border border-white/15 bg-zinc-950/85 px-3 py-1.5 text-xs font-medium text-zinc-200 backdrop-blur-sm"
+                className="pointer-events-none absolute top-3.5 right-3.5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0E1117]/88 px-3.5 py-1.5 text-xs font-medium text-slate-200 backdrop-blur-sm"
               >
-                <Loader2 className="h-3.5 w-3.5 animate-spin text-blue-400" aria-hidden="true" />
+                <Loader2 className="h-3.5 w-3.5 animate-spin text-[#F0A52B]" aria-hidden="true" />
                 <span>{lang === 'zh' ? '视频缓冲中...' : 'Buffering...'}</span>
               </div>
             )}
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#0C0C0F] px-4 py-3 text-xs text-zinc-300">
-            <span className="font-mono text-[11px] text-zinc-400">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#0E1117] px-4 py-3 text-xs text-slate-300">
+            <span className="font-mono text-[11px] text-[#F0A52B] tabular-nums">
               FLORA · FORM IN MOTION · 00:28
             </span>
-            <span className="inline-flex items-center gap-1.5 text-[11px] text-zinc-400">
-              <Volume2 className="h-3.5 w-3.5 text-zinc-500" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 text-[11px] text-slate-400">
+              <Volume2 className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
               {lang === 'zh'
                 ? '本人出镜实录 · 点击右侧节点可直达手势开合片段'
                 : 'Filmed live solo · Click chapters on the right to jump directly'}
@@ -298,13 +298,13 @@ export function FloraGestureProto({ lang }: FloraGestureProtoProps) {
           </div>
         </div>
 
-        {/* Interactive Chapter Jumpers & UX Mechanics */}
-        <div className="flex flex-col justify-between rounded-xl border border-white/10 bg-[#141418] p-5 lg:col-span-4">
+        {/* Light Editorial Chapter Jumpers & UX Mechanics */}
+        <div className="flex flex-col justify-between rounded-[20px] border border-[#E6EDF6] bg-[#F7FAFF] p-5 lg:col-span-4">
           <div>
-            <p className="text-xs font-semibold text-white">
+            <p className="text-xs font-bold text-[#12151C]">
               {lang === 'zh' ? '关键演示节点直达' : 'Jump to Key Demo Moments'}
             </p>
-            <p className="mt-1 text-[11px] text-zinc-400">
+            <p className="mt-1 text-[11px] text-[#7D889B]">
               {lang === 'zh'
                 ? '点击任意章节，视频将跳转至对应花种与手势开合画面'
                 : 'Select a scene to jump straight to that flower & gesture state'}
@@ -319,25 +319,25 @@ export function FloraGestureProto({ lang }: FloraGestureProtoProps) {
                     type="button"
                     aria-pressed={isActive}
                     onClick={() => handleJump(chapter.id, chapter.time)}
-                    className={`flex w-full items-start gap-3 rounded-xl border p-3 text-left transition-colors ${
+                    className={`flex w-full items-start gap-3 rounded-[16px] border p-3 text-left transition-all duration-200 active:scale-[0.98] ${
                       isActive
-                        ? 'border-white/35 bg-white/[0.08]'
-                        : 'border-white/10 bg-[#111114] hover:border-white/25 hover:bg-white/[0.04]'
+                        ? 'border-[#1449B8] bg-white shadow-xs'
+                        : 'border-[#E6EDF6] bg-white/70 hover:border-[#C8D8EE] hover:bg-white'
                     }`}
                   >
                     <span
-                      className={`mt-0.5 inline-flex items-center gap-1 font-mono text-[11px] font-semibold tabular-nums shrink-0 ${
-                        isActive ? 'text-blue-400' : 'text-zinc-400'
+                      className={`mt-0.5 inline-flex items-center gap-1 font-mono text-[11px] font-bold tabular-nums shrink-0 ${
+                        isActive ? 'text-[#1449B8]' : 'text-[#D4830A]'
                       }`}
                     >
                       <Play className="h-3 w-3" aria-hidden="true" />
                       {chapter.timeLabel}
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-xs font-semibold text-white">
+                      <span className="block text-xs font-bold text-[#12151C]">
                         {t(chapter.title, lang)}
                       </span>
-                      <span className="mt-0.5 block text-[11px] leading-relaxed text-zinc-400">
+                      <span className="mt-0.5 block text-[11px] leading-[1.65] text-[#525D70]">
                         {t(chapter.desc, lang)}
                       </span>
                     </span>
@@ -347,14 +347,13 @@ export function FloraGestureProto({ lang }: FloraGestureProtoProps) {
             </div>
           </div>
 
-          {/* Concise Interaction Specs */}
-          <div className="mt-4 border-t border-white/10 pt-4">
-            <p className="text-[11px] font-semibold tracking-wide text-zinc-400">
+          <div className="mt-4 border-t border-[#E6EDF6] pt-4">
+            <p className="text-[11px] font-bold tracking-wide text-[#7D889B]">
               {lang === 'zh' ? '交互打磨细节' : 'Interaction Polish'}
             </p>
-            <ul className="mt-2 space-y-1.5 text-xs text-zinc-300">
+            <ul className="mt-2 space-y-1.5 text-xs text-[#525D70]">
               <li className="flex gap-2">
-                <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-blue-400" />
+                <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1449B8]" />
                 <span>
                   {lang === 'zh'
                     ? '手掌张合距离 → 平滑阻尼映射到 0%–100% 花朵绽放帧'
@@ -362,7 +361,7 @@ export function FloraGestureProto({ lang }: FloraGestureProtoProps) {
                 </span>
               </li>
               <li className="flex gap-2">
-                <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-blue-400" />
+                <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1449B8]" />
                 <span>
                   {lang === 'zh'
                     ? '4 类花种按植物习性自动切换昼夜画廊背景（昙花入夜）'
@@ -370,7 +369,7 @@ export function FloraGestureProto({ lang }: FloraGestureProtoProps) {
                 </span>
               </li>
               <li className="flex gap-2">
-                <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-blue-400" />
+                <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1449B8]" />
                 <span>
                   {lang === 'zh'
                     ? '摄像头画中画 + 底部手动滑块双轨并行，零权限也能玩'
@@ -383,33 +382,33 @@ export function FloraGestureProto({ lang }: FloraGestureProtoProps) {
       </div>
 
       {/* Daily AI & Agent Heavy-User Texture Strip */}
-      <div className="overflow-hidden rounded-xl border border-white/10 bg-[#141418]">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/10 bg-[#101014] px-5 py-3">
-          <p className="text-xs font-semibold text-white">
+      <div className="overflow-hidden rounded-[20px] border border-[#E6EDF6] bg-white">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E6EDF6] bg-[#F7FAFF] px-5 py-3">
+          <p className="text-xs font-bold text-[#12151C]">
             {lang === 'zh'
               ? '日常 AI & Agent 重度使用切片（来自每天真实工作流的体感）'
               : 'Everyday AI & Agent Heavy-User Notes (From Daily Real Workflows)'}
           </p>
-          <span className="font-mono text-[11px] text-zinc-400">
+          <span className="font-mono text-[11px] text-[#7D889B]">
             {lang === 'zh' ? '工具接力 · 真实踩坑 · 大众翻译' : 'Toolchain · Real Friction · Plain Language'}
           </span>
         </div>
 
-        <div className="grid grid-cols-1 gap-px bg-white/10 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-px bg-[#E6EDF6] md:grid-cols-3">
           {DAILY_AI_SLICES.map((slice) => (
-            <div key={slice.index} className="bg-[#141418] p-4 sm:p-5">
+            <div key={slice.index} className="bg-white p-5">
               <div className="flex items-baseline justify-between gap-2">
-                <span className="font-mono text-[11px] font-semibold text-blue-400 tabular-nums">
+                <span className="font-mono text-xs font-bold text-[#D4830A] tabular-nums">
                   {slice.index}
                 </span>
-                <span className="font-mono text-[11px] text-zinc-500">
+                <span className="font-mono text-[11px] text-[#7D889B]">
                   {t(slice.meta, lang)}
                 </span>
               </div>
-              <p className="mt-2 text-sm font-semibold text-white">
+              <p className="mt-2 text-sm font-bold text-[#12151C]">
                 {t(slice.title, lang)}
               </p>
-              <p className="mt-2 text-xs leading-relaxed text-zinc-300">
+              <p className="mt-2 text-xs leading-[1.72] text-[#525D70]">
                 {t(slice.body, lang)}
               </p>
             </div>
@@ -424,8 +423,8 @@ export function FloraGestureProto({ lang }: FloraGestureProtoProps) {
           en: 'Combines Daily Power-User Intuition with Solo Delivery of 3-Second Shareable AI Experiences',
         }}
         detail={{
-          zh: '面向阶跃星辰 Personal Agent 与多模态能力发布，我不是站在岸边写稿的营销人——每天都在真实用 Agent 解决杂活、亲手用 Vibe Coding 搭互动原型，因此能把极客能力快速翻译成大众愿意上手并主动转发的产品故事。',
-          en: 'For StepFun Personal Agent launches, I market from inside the daily product habit—using Agents for real tasks and shipping interactive Vibe Coding demos solo to bridge raw model power and everyday adoption.',
+          zh: '面向 AI Personal Agent 与多模态能力发布，我不是站在岸边写稿的营销人——每天都在真实用 Agent 解决杂活、亲手用 Vibe Coding 搭互动原型，因此能把极客能力快速翻译成大众愿意上手并主动转发的产品故事。',
+          en: 'For AI Personal Agent launches, I market from inside the daily product habit—using Agents for real tasks and shipping interactive Vibe Coding demos solo to bridge raw model power and everyday adoption.',
         }}
       />
     </div>

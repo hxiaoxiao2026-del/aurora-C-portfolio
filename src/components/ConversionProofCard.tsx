@@ -125,21 +125,29 @@ export function ConversionProofCard({ lang }: ConversionProofCardProps) {
     <>
       <div
         id="conversion-proof"
-        className="mt-6 overflow-hidden rounded-2xl border border-zinc-200 bg-white"
+        className="gallery-shadow mt-7 scroll-mt-24 overflow-hidden rounded-[26px] border border-[#E6EDF6] bg-white"
       >
         {/* Top Compact Editorial Header + Experiment Tabs + Source Visual Gallery Trigger */}
-        <div className="border-b border-zinc-200 px-5 py-4 sm:px-7 sm:py-5">
+        <div className="border-b border-[#E6EDF6] px-5 py-5 sm:px-8">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="min-w-0">
-              <p className="font-mono text-xs font-medium text-[#1D4ED8]">
+              <p className="font-mono text-xs font-semibold tracking-[0.04em] text-[#1449B8]">
                 {lang === 'zh'
-                  ? '增长结果验证 · 落地页改版前后真实转化复盘'
-                  : 'Verified Growth Proof · Post-Launch Landing-Page Conversion Audits'}
+                  ? 'VERIFIED GROWTH PROOF · 落地页改版前后真实转化复盘'
+                  : 'VERIFIED GROWTH PROOF · POST-LAUNCH CONVERSION AUDITS'}
               </p>
-              <h3 className="mt-1 text-lg font-semibold tracking-tight text-zinc-950 [text-wrap:balance] sm:text-xl">
-                {lang === 'zh'
-                  ? '用真实转化率与分渠道归因，判断哪种说法真正有效'
-                  : 'Proving Which Messaging Works with Real Conversion & Channel Data'}
+              <h3 className="mt-1.5 text-lg font-extrabold tracking-[-0.025em] text-[#12151C] [text-wrap:balance] sm:text-xl">
+                {lang === 'zh' ? (
+                  <>
+                    <span>用真实转化率与分渠道归因，</span>
+                    <span className="text-[#D4830A]">判断哪种说法真正有效</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Proving Which Messaging Works </span>
+                    <span className="text-[#D4830A]">with Real Channel Data</span>
+                  </>
+                )}
               </h3>
             </div>
 
@@ -148,7 +156,7 @@ export function ConversionProofCard({ lang }: ConversionProofCardProps) {
               <div
                 role="tablist"
                 aria-label={lang === 'zh' ? '真实转化对照实验切换' : 'Conversion Experiment Selector'}
-                className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-[#FAFAFA] p-1"
+                className="inline-flex items-center gap-1 rounded-full border border-[#DCE6F5] bg-[#F3F7FD] p-1"
               >
                 {CONVERSION_EXPERIMENTS.map((exp, idx) => {
                   const isSelected = exp.id === activeExp.id;
@@ -163,10 +171,10 @@ export function ConversionProofCard({ lang }: ConversionProofCardProps) {
                       aria-controls={`conversion-panel-${exp.id}`}
                       onClick={() => handleSelectExperiment(exp.id)}
                       onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                      className={`min-h-8 rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
+                      className={`min-h-8 rounded-full px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1449B8] ${
                         isSelected
-                          ? 'bg-zinc-950 text-white'
-                          : 'text-zinc-600 hover:bg-white hover:text-zinc-950'
+                          ? 'bg-[#12151C] text-white'
+                          : 'text-[#525D70] hover:bg-white hover:text-[#12151C]'
                       }`}
                     >
                       {t(exp.tabLabel, lang)}
@@ -180,27 +188,27 @@ export function ConversionProofCard({ lang }: ConversionProofCardProps) {
                 type="button"
                 id="conversion-source-trigger"
                 onClick={() => openGalleryForExperiment()}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3.5 py-1.5 text-xs font-medium text-zinc-900 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-zinc-950 hover:bg-zinc-950 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-1"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-[#DCE6F5] bg-white px-4 py-1.5 text-xs font-semibold text-[#12151C] whitespace-nowrap shrink-0 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#1449B8] hover:text-[#1449B8] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1449B8] focus-visible:ring-offset-1"
               >
-                <Images className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <Images className="h-3.5 w-3.5 shrink-0 text-[#1449B8]" aria-hidden="true" />
                 <span>{lang === 'zh' ? '查看原始素材' : 'Original Visuals'}</span>
-                <span className="font-mono text-[11px] opacity-70 tabular-nums">4P</span>
+                <span className="font-mono text-[11px] text-[#7D889B] tabular-nums">4P</span>
               </button>
             </div>
           </div>
         </div>
 
         {/* Fixed Active Experiment Summary Strip */}
-        <div className="flex flex-col gap-1.5 border-b border-zinc-200 bg-[#FAFAFA] px-5 py-3 sm:px-7 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-1.5 border-b border-[#E6EDF6] bg-[#F7FAFF] px-5 py-3.5 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-zinc-950">
+            <p className="text-sm font-bold text-[#12151C]">
               {t(activeExp.title, lang)}
             </p>
-            <p className="mt-0.5 font-mono text-[11px] text-zinc-500 tabular-nums">
+            <p className="mt-0.5 font-mono text-[11px] text-[#7D889B] tabular-nums">
               {t(activeExp.periodLabel, lang)}
             </p>
           </div>
-          <p className="font-mono text-xs font-semibold text-[#1D4ED8] tabular-nums whitespace-nowrap shrink-0">
+          <p className="font-mono text-xs font-bold text-[#1449B8] tabular-nums whitespace-nowrap shrink-0">
             {t(activeExp.headlineResult, lang)}
           </p>
         </div>
@@ -219,39 +227,39 @@ export function ConversionProofCard({ lang }: ConversionProofCardProps) {
                 ? '真实转化复盘内容区，可上下滚动查看完整内容'
                 : 'Scrollable conversion audit viewport'
             }
-            className="editorial-scroll h-[380px] overflow-y-auto px-5 py-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1D4ED8] sm:h-[400px] sm:px-7"
+            className="editorial-scroll h-[390px] overflow-y-auto px-5 py-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1449B8] sm:h-[410px] sm:px-8"
           >
             <div key={activeExp.id} className="animate-panel-settle space-y-6">
-              {/* View 1: Verified Data Table + Attribution & Transfer */}
+              {/* View 1: Verified Data Table (Desktop) / Stacked Cards (Mobile <768px) + Attribution */}
               <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12">
-                {/* Left: Concise Change Note + Compact Tabular Comparison */}
                 <div className="flex flex-col lg:col-span-7">
-                  <p className="mb-3 text-xs leading-relaxed text-zinc-600">
-                    <span className="font-semibold text-zinc-950">
+                  <p className="mb-3.5 text-xs leading-[1.7] text-[#525D70]">
+                    <span className="font-bold text-[#12151C]">
                       {lang === 'zh' ? '改版动作：' : 'Page Change: '}
                     </span>
                     {t(activeExp.whatChanged, lang)}
                   </p>
 
-                  <div className="flex-1 overflow-x-auto rounded-xl border border-zinc-200 bg-[#FAFAFA]">
-                    <table className="h-full w-full min-w-[500px] border-collapse text-left text-xs">
+                  {/* Desktop 4-Column Hairline Comparison Table (>=768px) */}
+                  <div className="hidden flex-1 overflow-hidden rounded-[18px] border border-[#E6EDF6] bg-white md:block">
+                    <table className="h-full w-full border-collapse text-left text-xs">
                       <thead>
-                        <tr className="border-b border-zinc-200 bg-white text-[11px] font-semibold text-zinc-500">
-                          <th scope="col" className="whitespace-nowrap px-3.5 py-2.5">
+                        <tr className="border-b border-[#E6EDF6] bg-[#F7FAFF] text-[11px] font-semibold text-[#525D70]">
+                          <th scope="col" className="whitespace-nowrap px-4 py-3">
                             {lang === 'zh' ? '渠道 / 指标' : 'Channel / Metric'}
                           </th>
-                          <th scope="col" className="whitespace-nowrap px-3 py-2.5 text-right">
+                          <th scope="col" className="whitespace-nowrap px-3 py-3 text-right">
                             {t(activeExp.baselineLabel, lang)}
                           </th>
-                          <th scope="col" className="whitespace-nowrap px-3 py-2.5 text-right">
+                          <th scope="col" className="whitespace-nowrap px-3 py-3 text-right">
                             {t(activeExp.revisedLabel, lang)}
                           </th>
-                          <th scope="col" className="whitespace-nowrap px-3.5 py-2.5 text-right">
+                          <th scope="col" className="whitespace-nowrap px-4 py-3 text-right">
                             {lang === 'zh' ? '同周期变化与判定' : 'Relative Delta'}
                           </th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-zinc-200/80">
+                      <tbody className="divide-y divide-[#E6EDF6]">
                         {activeExp.rows.map((row) => {
                           const delta = computeConversionDelta(
                             row.revisedValue,
@@ -262,28 +270,28 @@ export function ConversionProofCard({ lang }: ConversionProofCardProps) {
                           return (
                             <tr
                               key={`${row.channel.en}-${row.metric.en}`}
-                              className="transition-colors hover:bg-white"
+                              className="transition-colors hover:bg-[#F7FAFF]"
                             >
-                              <td className="whitespace-nowrap px-3.5 py-2.5 align-middle">
-                                <span className="font-semibold text-zinc-950">
+                              <td className="whitespace-nowrap px-4 py-3 align-middle">
+                                <span className="font-bold text-[#12151C]">
                                   {t(row.channel, lang)}
                                 </span>
-                                <span className="mx-1.5 text-zinc-300" aria-hidden="true">
+                                <span className="mx-1.5 text-[#C8D8EE]" aria-hidden="true">
                                   ·
                                 </span>
-                                <span className="text-zinc-600">{t(row.metric, lang)}</span>
+                                <span className="text-[#525D70]">{t(row.metric, lang)}</span>
                               </td>
-                              <td className="whitespace-nowrap px-3 py-2.5 text-right font-mono text-zinc-500 tabular-nums align-middle">
+                              <td className="whitespace-nowrap px-3 py-3 text-right font-mono text-[#7D889B] tabular-nums align-middle">
                                 {formatMetricValue(row.baselineValue, row.unit)}
                               </td>
-                              <td className="whitespace-nowrap px-3 py-2.5 text-right font-mono font-semibold text-zinc-950 tabular-nums align-middle">
+                              <td className="whitespace-nowrap px-3 py-3 text-right font-mono font-bold text-[#1449B8] tabular-nums align-middle">
                                 {formatMetricValue(row.revisedValue, row.unit)}
                               </td>
-                              <td className="whitespace-nowrap px-3.5 py-2.5 text-right align-middle">
+                              <td className="whitespace-nowrap px-4 py-3 text-right align-middle">
                                 <div className="inline-flex flex-col items-end">
                                   <span
-                                    className={`inline-flex items-center gap-0.5 font-mono font-semibold tabular-nums ${
-                                      isPositive ? 'text-emerald-700' : 'text-amber-700'
+                                    className={`inline-flex items-center gap-0.5 font-mono font-bold tabular-nums ${
+                                      isPositive ? 'text-[#1449B8]' : 'text-[#D4830A]'
                                     }`}
                                   >
                                     {delta.relativeChangePct >= 0 ? (
@@ -293,7 +301,7 @@ export function ConversionProofCard({ lang }: ConversionProofCardProps) {
                                     )}
                                     <span>{delta.formattedDelta}</span>
                                   </span>
-                                  <span className="text-[11px] text-zinc-500">
+                                  <span className="text-[11px] text-[#7D889B]">
                                     {t(row.statusNote, lang)}
                                   </span>
                                 </div>
@@ -304,37 +312,87 @@ export function ConversionProofCard({ lang }: ConversionProofCardProps) {
                       </tbody>
                     </table>
                   </div>
+
+                  {/* Mobile Stacked Cards (<768px — Zero Horizontal Cutoff) */}
+                  <div className="space-y-2.5 md:hidden">
+                    {activeExp.rows.map((row) => {
+                      const delta = computeConversionDelta(
+                        row.revisedValue,
+                        row.baselineValue,
+                        row.metricKind,
+                      );
+                      const isPositive = delta.outcomeTone === 'positive';
+                      return (
+                        <div
+                          key={`${row.channel.en}-${row.metric.en}`}
+                          className="rounded-[16px] border border-[#E6EDF6] bg-[#F7FAFF] p-3.5"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <p className="text-xs font-bold text-[#12151C]">
+                              {t(row.channel, lang)}
+                              <span className="mx-1.5 text-[#C8D8EE]" aria-hidden="true">·</span>
+                              <span className="font-medium text-[#525D70]">{t(row.metric, lang)}</span>
+                            </p>
+                            <span
+                              className={`inline-flex items-center gap-0.5 font-mono text-xs font-bold tabular-nums ${
+                                isPositive ? 'text-[#1449B8]' : 'text-[#D4830A]'
+                              }`}
+                            >
+                              {delta.relativeChangePct >= 0 ? (
+                                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                              ) : (
+                                <ArrowDownRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                              )}
+                              <span>{delta.formattedDelta}</span>
+                            </span>
+                          </div>
+                          <div className="mt-2 flex items-baseline justify-between gap-2 text-xs">
+                            <span className="font-mono text-[#7D889B] tabular-nums">
+                              {t(activeExp.baselineLabel, lang)} {formatMetricValue(row.baselineValue, row.unit)}
+                              <span className="mx-1.5">→</span>
+                              <strong className="font-bold text-[#1449B8]">
+                                {formatMetricValue(row.revisedValue, row.unit)}
+                              </strong>
+                            </span>
+                            <span className="text-[11px] text-[#7D889B]">
+                              {t(row.statusNote, lang)}
+                            </span>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
 
-                {/* Right: Unified Hairline Attribution & Transfer Readout (Zero Nested Cards) */}
-                <div className="flex flex-col justify-between overflow-hidden rounded-xl border border-zinc-200 bg-[#FAFAFA] lg:col-span-5">
-                  <div className="divide-y divide-zinc-200/80">
+                {/* Right: Unified Hairline Attribution & AI Product Transfer Readout */}
+                <div className="flex flex-col justify-between overflow-hidden rounded-[18px] border border-[#E6EDF6] bg-[#F7FAFF] lg:col-span-5">
+                  <div className="divide-y divide-[#E6EDF6]">
                     <div className="p-4">
-                      <p className="font-mono text-[11px] font-semibold text-zinc-950">
-                        {lang === 'zh' ? '01 · 数据归因结论' : '01 · Attribution Readout'}
+                      <p className="font-mono text-[11px] font-bold text-[#D4830A]">
+                        {lang === 'zh' ? '01 · 数据归因结论' : '01 · ATTRIBUTION READOUT'}
                       </p>
-                      <p className="mt-1.5 text-xs leading-relaxed text-zinc-600">
+                      <p className="mt-1.5 text-xs leading-[1.7] text-[#525D70]">
                         {t(activeExp.diagnosis, lang)}
                       </p>
                     </div>
 
                     <div className="p-4">
-                      <p className="font-mono text-[11px] font-semibold text-zinc-950">
-                        {lang === 'zh' ? '02 · 落地迭代动作' : '02 · Shipped Iteration'}
+                      <p className="font-mono text-[11px] font-bold text-[#D4830A]">
+                        {lang === 'zh' ? '02 · 落地迭代动作' : '02 · SHIPPED ITERATION'}
                       </p>
-                      <p className="mt-1.5 text-xs leading-relaxed text-zinc-600">
+                      <p className="mt-1.5 text-xs leading-[1.7] text-[#525D70]">
                         {t(activeExp.nextIteration, lang)}
                       </p>
                     </div>
                   </div>
 
-                  <div className="border-t border-zinc-900 bg-zinc-950 p-4 text-white">
-                    <p className="font-mono text-[11px] font-semibold text-blue-400">
+                  <div className="border-t border-[#DCE6F5] bg-[#EDF3FC] p-4">
+                    <p className="font-mono text-[11px] font-bold text-[#1449B8]">
                       {lang === 'zh'
-                        ? '03 · 迁移至阶跃 Personal Agent'
-                        : '03 · Transfer to StepFun Personal Agent'}
+                        ? '03 · 迁移至大模型产品营销'
+                        : '03 · TRANSFER TO LLM PRODUCT MARKETING'}
                     </p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-zinc-200">
+                    <p className="mt-1.5 text-xs leading-[1.7] text-[#12151C]">
                       {t(activeExp.agentTransfer, lang)}
                     </p>
                   </div>
@@ -342,14 +400,14 @@ export function ConversionProofCard({ lang }: ConversionProofCardProps) {
               </div>
 
               {/* View 2 (Scroll Down): Continuous Multi-Channel Iterations */}
-              <div className="border-t border-zinc-200 pt-5">
+              <div className="border-t border-[#E6EDF6] pt-5">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <p className="text-xs font-semibold text-zinc-950">
+                  <p className="text-xs font-bold text-[#12151C]">
                     {lang === 'zh'
                       ? '同阶段持续迭代 · 分渠道首屏重排与信任背书加固'
                       : 'Ongoing Channel Iterations · Hook Reordering & Trust Proof'}
                   </p>
-                  <p className="font-mono text-[11px] text-zinc-500">
+                  <p className="font-mono text-[11px] text-[#7D889B]">
                     {lang === 'zh'
                       ? '抖音定制 · 20+ 专车页 · 上市后反馈校准'
                       : 'Douyin · 20+ Vehicle Pages · Calibration'}
@@ -360,16 +418,16 @@ export function ConversionProofCard({ lang }: ConversionProofCardProps) {
                   {CHANNEL_ITERATIONS.map((item) => (
                     <div
                       key={item.id}
-                      className="flex flex-col justify-between rounded-xl border border-zinc-200 bg-[#FAFAFA] p-3.5"
+                      className="flex flex-col justify-between rounded-[16px] border border-[#E6EDF6] bg-[#F7FAFF] p-4"
                     >
                       <div>
-                        <p className="text-xs font-semibold text-zinc-950">{t(item.sku, lang)}</p>
-                        <p className="mt-0.5 text-[11px] text-zinc-500">{t(item.channel, lang)}</p>
-                        <p className="mt-2 text-xs leading-relaxed text-zinc-600">
+                        <p className="text-xs font-bold text-[#12151C]">{t(item.sku, lang)}</p>
+                        <p className="mt-0.5 text-[11px] text-[#7D889B]">{t(item.channel, lang)}</p>
+                        <p className="mt-2 text-xs leading-[1.68] text-[#525D70]">
                           {t(item.action, lang)}
                         </p>
                       </div>
-                      <p className="mt-2.5 border-t border-zinc-200/80 pt-2 text-[11px] font-medium text-[#1D4ED8]">
+                      <p className="mt-2.5 border-t border-[#E6EDF6] pt-2 text-[11px] font-semibold text-[#1449B8]">
                         {t(item.proof, lang)}
                       </p>
                     </div>
@@ -377,10 +435,10 @@ export function ConversionProofCard({ lang }: ConversionProofCardProps) {
                 </div>
               </div>
 
-              {/* View 3 (Scroll Down): Original Visual Source Filmstrip (Click any to inspect full slide) */}
-              <div className="border-t border-zinc-200 pt-5 pb-1">
+              {/* View 3 (Scroll Down): Original Visual Source Filmstrip */}
+              <div className="border-t border-[#E6EDF6] pt-5 pb-1">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-xs font-semibold text-zinc-950">
+                  <p className="text-xs font-bold text-[#12151C]">
                     {lang === 'zh'
                       ? '原始复盘图集预览 · 点击放大查看原稿详情'
                       : 'Original Deck Visuals · Click Any Slide to Inspect'}
@@ -388,7 +446,7 @@ export function ConversionProofCard({ lang }: ConversionProofCardProps) {
                   <button
                     type="button"
                     onClick={() => openGalleryForExperiment(0)}
-                    className="text-xs font-medium text-[#1D4ED8] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+                    className="text-xs font-semibold text-[#1449B8] underline-offset-4 hover:text-[#0E3791] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1449B8]"
                   >
                     {lang === 'zh' ? '全屏图集查看全部 4 页 →' : 'Open Full 4-Slide Viewer →'}
                   </button>
@@ -400,9 +458,9 @@ export function ConversionProofCard({ lang }: ConversionProofCardProps) {
                       key={slide.id}
                       type="button"
                       onClick={() => openGalleryForExperiment(idx)}
-                      className="group overflow-hidden rounded-xl border border-zinc-200 bg-[#FAFAFA] text-left transition-colors hover:border-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+                      className="group overflow-hidden rounded-[16px] border border-[#E6EDF6] bg-white text-left transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#1449B8] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1449B8]"
                     >
-                      <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-zinc-200 bg-white">
+                      <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[#E6EDF6] bg-[#F7FAFF]">
                         <ProgressiveImage
                           src={slide.image}
                           alt={t(slide.imageAlt, lang)}
@@ -410,10 +468,10 @@ export function ConversionProofCard({ lang }: ConversionProofCardProps) {
                         />
                       </div>
                       <div className="p-2.5">
-                        <p className="font-mono text-[10px] font-medium text-[#1D4ED8] tabular-nums">
+                        <p className="font-mono text-[10px] font-bold text-[#D4830A] tabular-nums">
                           {slide.num} / 0{CONVERSION_SOURCE_SLIDES.length}
                         </p>
-                        <p className="mt-0.5 line-clamp-1 text-[11px] font-medium text-zinc-900">
+                        <p className="mt-0.5 line-clamp-1 text-[11px] font-semibold text-[#12151C]">
                           {t(slide.title, lang)}
                         </p>
                       </div>
@@ -424,28 +482,28 @@ export function ConversionProofCard({ lang }: ConversionProofCardProps) {
             </div>
           </div>
 
-          {/* Subtle Bottom Scroll Gradient Hint when more content exists below */}
+          {/* Subtle Bottom Scroll Gradient Hint */}
           {!scrollState.atBottom && (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 right-2 bottom-0 h-8 bg-gradient-to-t from-white via-white/80 to-transparent"
+              className="pointer-events-none absolute inset-x-0 right-2 bottom-0 h-8 bg-gradient-to-t from-white via-white/85 to-transparent"
             />
           )}
         </div>
 
-        {/* Quiet Compact Footer Bar: Scroll Progress Cue + Quick Switch */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-200 bg-[#FAFAFA] px-5 py-2.5 sm:px-7">
+        {/* Quiet Compact Footer Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E6EDF6] bg-[#F7FAFF] px-5 py-3 sm:px-8">
           <div className="flex items-center gap-3">
             <div
               aria-hidden="true"
-              className="h-1 w-16 overflow-hidden rounded-full bg-zinc-200"
+              className="h-1.5 w-16 overflow-hidden rounded-full bg-[#DCE6F5]"
             >
               <div
-                className="h-full bg-[#1D4ED8] transition-[width] duration-150"
+                className="h-full bg-gradient-to-r from-[#1449B8] to-[#D4830A] transition-[width] duration-150"
                 style={{ width: `${Math.max(12, scrollState.pct)}%` }}
               />
             </div>
-            <span className="text-[11px] text-zinc-500">
+            <span className="text-[11px] text-[#7D889B]">
               {scrollState.atBottom
                 ? lang === 'zh'
                   ? '已浏览完本实验完整复盘与原始图集'
@@ -459,34 +517,34 @@ export function ConversionProofCard({ lang }: ConversionProofCardProps) {
           <button
             type="button"
             onClick={() => handleSelectExperiment(nextExp.id)}
-            className="inline-flex min-h-8 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-zinc-700 whitespace-nowrap transition-colors hover:bg-zinc-200/70 hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+            className="inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-[#12151C] whitespace-nowrap transition-colors hover:bg-[#EDF3FC] hover:text-[#1449B8] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1449B8]"
           >
             <span>
               {lang === 'zh' ? '切换：' : 'Switch: '}
               {t(nextExp.tabLabel, lang)}
             </span>
-            <ArrowRight className="h-3.5 w-3.5 text-[#1D4ED8]" aria-hidden="true" />
+            <ArrowRight className="h-3.5 w-3.5 text-[#1449B8]" aria-hidden="true" />
           </button>
         </div>
       </div>
 
-      {/* Editorial Obsidian Visual Lightbox for Original 4-Page Conversion Proof Slides */}
+      {/* Gallery Dark Theater Lightbox (Dark surface strictly confined to projection frame) */}
       {galleryOpen && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="source-gallery-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/85 p-3 backdrop-blur-sm sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#12151C]/82 p-3 backdrop-blur-md sm:p-6"
           onClick={(e) => {
             if (e.target === e.currentTarget) setGalleryOpen(false);
           }}
         >
-          <div className="animate-modal-settle flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#0B0B0D] text-white shadow-2xl">
+          <div className="animate-modal-settle flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-[28px] border border-white/15 bg-[#0E1117] text-white shadow-2xl">
             {/* Lightbox Header */}
-            <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3.5 sm:px-6">
+            <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4 sm:px-6">
               <div className="min-w-0">
-                <div className="flex items-center gap-2 text-xs text-zinc-400">
-                  <span className="font-mono font-medium text-blue-400 tabular-nums">
+                <div className="flex items-center gap-2 text-xs text-slate-400">
+                  <span className="font-mono font-semibold text-[#F0A52B] tabular-nums">
                     {currentSlide.num} / 0{CONVERSION_SOURCE_SLIDES.length}
                   </span>
                   <span aria-hidden="true">·</span>
@@ -496,7 +554,7 @@ export function ConversionProofCard({ lang }: ConversionProofCardProps) {
                 </div>
                 <h4
                   id="source-gallery-title"
-                  className="mt-0.5 truncate text-sm font-semibold text-white sm:text-base"
+                  className="mt-0.5 truncate text-sm font-bold text-white sm:text-base"
                 >
                   {t(currentSlide.title, lang)}
                 </h4>
@@ -507,14 +565,14 @@ export function ConversionProofCard({ lang }: ConversionProofCardProps) {
                 type="button"
                 onClick={() => setGalleryOpen(false)}
                 aria-label={lang === 'zh' ? '关闭原始素材图集' : 'Close original visuals viewer'}
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/[0.06] text-zinc-200 transition-colors hover:bg-white hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.08] text-slate-200 transition-colors hover:bg-white hover:text-[#12151C] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
             {/* Lightbox Visual Canvas */}
-            <div className="relative flex min-h-0 flex-1 items-center justify-center bg-[#141417] p-3 sm:p-5">
+            <div className="relative flex min-h-0 flex-1 items-center justify-center bg-[#141923] p-3 sm:p-5">
               <button
                 type="button"
                 onClick={() =>
@@ -525,18 +583,18 @@ export function ConversionProofCard({ lang }: ConversionProofCardProps) {
                   )
                 }
                 aria-label={lang === 'zh' ? '上一页原始素材' : 'Previous slide'}
-                className="absolute left-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-zinc-950/80 text-white backdrop-blur-xs transition-colors hover:bg-white hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:left-5"
+                className="absolute left-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#0E1117]/80 text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-[#12151C] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:left-5"
               >
                 <ChevronLeft className="h-5 w-5" aria-hidden="true" />
               </button>
 
-              <div className="flex max-h-[58vh] w-full items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-white p-1.5 sm:p-2">
+              <div className="flex max-h-[58vh] w-full items-center justify-center overflow-hidden rounded-[20px] border border-white/12 bg-white p-1.5 sm:p-2">
                 <img
                   key={currentSlide.id}
                   src={currentSlide.image}
                   alt={t(currentSlide.imageAlt, lang)}
                   referrerPolicy="no-referrer"
-                  className="max-h-[55vh] w-auto max-w-full rounded-lg object-contain"
+                  className="max-h-[55vh] w-auto max-w-full rounded-xl object-contain"
                 />
               </div>
 
@@ -546,15 +604,15 @@ export function ConversionProofCard({ lang }: ConversionProofCardProps) {
                   setActiveSlideIdx((prev) => (prev + 1) % CONVERSION_SOURCE_SLIDES.length)
                 }
                 aria-label={lang === 'zh' ? '下一页原始素材' : 'Next slide'}
-                className="absolute right-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-zinc-950/80 text-white backdrop-blur-xs transition-colors hover:bg-white hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:right-5"
+                className="absolute right-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#0E1117]/80 text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-[#12151C] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:right-5"
               >
                 <ChevronRight className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
             {/* Lightbox Caption + 4-Slide Visual Filmstrip */}
-            <div className="border-t border-white/10 bg-[#0B0B0D] px-5 py-4 sm:px-6">
-              <p className="text-xs leading-relaxed text-zinc-300">
+            <div className="border-t border-white/10 bg-[#0E1117] px-5 py-4 sm:px-6">
+              <p className="text-xs leading-relaxed text-slate-300">
                 {t(currentSlide.caption, lang)}
               </p>
 
@@ -568,13 +626,13 @@ export function ConversionProofCard({ lang }: ConversionProofCardProps) {
                       onClick={() => setActiveSlideIdx(idx)}
                       aria-label={`${slide.num}. ${t(slide.title, lang)}`}
                       aria-current={isCurrent ? 'true' : undefined}
-                      className={`group flex items-center gap-2.5 overflow-hidden rounded-lg border p-1.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                      className={`group flex items-center gap-2.5 overflow-hidden rounded-xl border p-1.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                         isCurrent
-                          ? 'border-blue-400 bg-white/[0.1]'
+                          ? 'border-[#F0A52B] bg-white/[0.1]'
                           : 'border-white/10 bg-white/[0.03] hover:border-white/30'
                       }`}
                     >
-                      <div className="h-10 w-16 shrink-0 overflow-hidden rounded bg-white">
+                      <div className="h-10 w-16 shrink-0 overflow-hidden rounded-lg bg-white">
                         <img
                           src={slide.image}
                           alt=""
@@ -584,10 +642,10 @@ export function ConversionProofCard({ lang }: ConversionProofCardProps) {
                         />
                       </div>
                       <div className="hidden min-w-0 sm:block">
-                        <p className="font-mono text-[10px] text-zinc-400 tabular-nums">
+                        <p className="font-mono text-[10px] text-[#F0A52B] tabular-nums">
                           {slide.num}
                         </p>
-                        <p className="truncate text-[11px] font-medium text-zinc-100">
+                        <p className="truncate text-[11px] font-medium text-slate-100">
                           {t(slide.title, lang)}
                         </p>
                       </div>

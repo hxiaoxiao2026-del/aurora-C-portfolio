@@ -1,389 +1,286 @@
 import { useState } from 'react';
-import { ArrowUpRight, ChevronDown } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, ChevronsUpDown, Globe } from 'lucide-react';
+import { ENGLISH_EXECUTIVE_SUMMARY } from '../data/llmDefenseData';
 import {
   CANDIDATE,
   EXPERIENCE_TIMELINE,
-  SECONDARY_WORKS,
+  ORIGINAL_URLS,
   UI_COPY,
 } from '../data/portfolioData';
 import type { Lang } from '../types/portfolio';
 import { t } from '../utils/pmmCalculators';
-import { ProgressiveImage } from './ProgressiveImage';
 
 interface ArchiveAndExperienceProps {
   lang: Lang;
 }
 
 export function ArchiveAndExperience({ lang }: ArchiveAndExperienceProps) {
+  // Progressive Career Accordion: default ONLY #1 flagship role ('70mai') expanded to keep scroll airy
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({
+    'ai-native': false,
     '70mai': true,
-    shundong: true,
+    shundong: false,
     frontop: false,
   });
-  const [failedThumbs, setFailedThumbs] = useState<Record<string, boolean>>({});
+  const [showEnglishBio, setShowEnglishBio] = useState<boolean>(false);
+
+  const allExpanded = EXPERIENCE_TIMELINE.every((exp) => Boolean(expandedIds[exp.id]));
 
   const toggleExp = (id: string) => {
     setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
+  const toggleAllExp = () => {
+    if (allExpanded) {
+      setExpandedIds({
+        'ai-native': false,
+        '70mai': true,
+        shundong: false,
+        frontop: false,
+      });
+    } else {
+      const next: Record<string, boolean> = {};
+      EXPERIENCE_TIMELINE.forEach((exp) => {
+        next[exp.id] = true;
+      });
+      setExpandedIds(next);
+    }
+  };
+
   return (
-    <>
-      {/* Secondary Selected Work (Restrained, never dilutes the 3 flagship cases) */}
-      <section className="border-b border-zinc-200 bg-[#FAFAFA] py-16 lg:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <h2 className="text-2xl font-semibold tracking-tight text-zinc-950 sm:text-3xl">
-              {t(UI_COPY.sections.archiveHeading, lang)}
-            </h2>
-            <p className="mt-3 text-base text-zinc-600">
-              {t(UI_COPY.sections.archiveSub, lang)}
-            </p>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {SECONDARY_WORKS.map((item) => (
-              <article
-                key={item.id}
-                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200 bg-white transition-colors duration-200 hover:border-zinc-300"
-              >
-                {item.image && !failedThumbs[item.id] ? (
-                  item.imageFit === 'poster' ? (
-                    <div
-                      className={`relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden border-b border-zinc-200 p-2.5 sm:p-3 ${
-                        item.imageBgClass ?? 'bg-zinc-950'
-                      }`}
-                    >
-                      <ProgressiveImage
-                        src={item.image}
-                        alt=""
-                        ariaHidden
-                        darkSurface
-                        className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-2xl brightness-75"
-                      />
-                      <ProgressiveImage
-                        src={item.image}
-                        alt={item.imageAlt ? t(item.imageAlt, lang) : t(item.title, lang)}
-                        darkSurface
-                        onError={() =>
-                          setFailedThumbs((prev) => ({ ...prev, [item.id]: true }))
-                        }
-                        className="relative z-10 h-full w-auto max-w-full rounded-md object-contain shadow-xl ring-1 ring-white/20"
-                      />
-                    </div>
-                  ) : (
-                    <div
-                      className={`relative aspect-[16/9] w-full overflow-hidden border-b border-zinc-200 ${
-                        item.imageBgClass ?? 'bg-zinc-950'
-                      }`}
-                    >
-                      <ProgressiveImage
-                        src={item.image}
-                        alt={item.imageAlt ? t(item.imageAlt, lang) : t(item.title, lang)}
-                        darkSurface={item.imageBgClass !== 'bg-white'}
-                        onError={() =>
-                          setFailedThumbs((prev) => ({ ...prev, [item.id]: true }))
-                        }
-                        className={`h-full w-full transition-transform duration-300 ease-out group-hover:scale-[1.02] ${
-                          item.imageFit === 'contain'
-                            ? 'object-contain'
-                            : `object-cover ${item.imagePosition ?? 'object-center'}`
-                        }`}
-                      />
-                    </div>
-                  )
-                ) : (
-                  <div className="flex aspect-[16/9] w-full flex-col justify-between border-b border-zinc-200 bg-[#09090B] p-6 text-white">
-                    <div className="flex items-center justify-between font-mono text-xs text-zinc-400 tabular-nums">
-                      <span>BW500 · S-TIER SYNC</span>
-                      <span>{item.year}</span>
-                    </div>
-                    <div>
-                      <p className="font-mono text-2xl font-semibold tracking-tight text-white tabular-nums">
-                        {lang === 'zh' ? '4 项目并发 · 提前 1 个月交付' : '4 Concurrent Launches · 1 Mo Early'}
-                      </p>
-                      <p className="mt-1.5 text-xs text-zinc-400">
-                        {lang === 'zh'
-                          ? '国内天猫众筹 + 海外同步首发 · 供应商受阻紧急切换破局'
-                          : 'Tmall Crowdfunding + Global Launch · Strategic Vendor Recovery'}
-                      </p>
-                    </div>
-                  </div>
-                )}
-
-                <div className="flex flex-1 flex-col justify-between p-6">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-zinc-500">
-                      <span className="font-mono tabular-nums">{item.year}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{t(item.role, lang)}</span>
-                    </div>
-                    <h3 className="mt-2 text-base font-semibold text-zinc-950">
-                      {t(item.title, lang)}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-zinc-600">
-                      {t(item.outcome, lang)}
-                    </p>
-                  </div>
-
-                  <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-zinc-100 pt-4">
-                    {item.originalLinks.map((link) => (
-                      <a
-                        key={link.href}
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-medium text-zinc-700 underline-offset-4 transition-colors hover:text-[#1D4ED8] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
-                      >
-                        <span>{t(link.label, lang)}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Experience & Education Timeline (Upgraded for Personal Agent Product Marketing Role Fit) */}
-      <section id="experience" className="scroll-mt-20 border-b border-zinc-200 bg-white py-16 lg:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-3xl">
-              <p className="font-mono text-xs font-medium text-[#1D4ED8]">
-                {lang === 'zh'
-                  ? '履历与岗位匹配度 · 8 年消费科技 × 4A × AI 实战'
-                  : 'Role Alignment · 8+ Yrs Consumer Tech × 4A × AI Prototyping'}
+    <section
+      id="experience"
+      className="scroll-mt-20 border-b border-[#E6EDF6] bg-[#FFFFFF] py-12 sm:py-16 lg:py-20"
+    >
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left Sticky Column: Credentials, Education & Quick Video/Hub Proof Links */}
+          <div className="space-y-5 lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
+            <div>
+              <p className="font-mono text-[11px] font-semibold tracking-[0.1em] text-[#1449B8] tabular-nums">
+                {lang === 'zh' ? '05 · 职业履历与岗位匹配' : '05 · CAREER TRACK & CREDENTIALS'}
               </p>
-              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-zinc-950 sm:text-3xl">
-                {t(UI_COPY.sections.experienceHeading, lang)}
+              <h2 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-[#12151C] [text-wrap:balance] sm:text-3xl">
+                {lang === 'zh' ? (
+                  <>
+                    职业履历
+                    <span className="text-[#D4830A]">与岗位匹配度</span>
+                  </>
+                ) : (
+                  <>
+                    Career Track{' '}
+                    <span className="text-[#D4830A]">&amp; Role Fit</span>
+                  </>
+                )}
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-zinc-600">
+              <p className="mt-2.5 text-sm leading-[1.7] text-[#525D70]">
                 {t(UI_COPY.sections.experienceSub, lang)}
               </p>
             </div>
-            <p className="font-mono text-xs text-zinc-500 tabular-nums shrink-0">
-              {lang === 'zh' ? '上海全职 · 中英双语工作' : 'Shanghai Full-Time · Bilingual CN/EN'}
-            </p>
-          </div>
 
-          {/* 4-Column Role-Fit Snapshot Strip (Hairline Grid, Zero Pills) */}
-          <div className="mt-8 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-200 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              {
-                num: '01.',
-                metric: lang === 'zh' ? '8 年复合经验' : '8+ Yrs Track',
-                label: lang === 'zh' ? '5 年小米生态链 + 3 年 4A / 影视' : '5 yrs Xiaomi Eco + 3 yrs 4A/Film',
-                fit: lang === 'zh' ? '兼顾商业落地与高审美叙事' : 'Commercial rigor + creative taste',
-              },
-              {
-                num: '02.',
-                metric: lang === 'zh' ? '11 款 S 级首发' : '11 S-Tier GTM',
-                label: lang === 'zh' ? '多 SKU 分层 · 海内外同步交付' : 'Multi-SKU tiering & global sync',
-                fit: lang === 'zh' ? '直接迁移至 Agent 发版与订阅分层' : 'Maps to Agent launch & Pro tiers',
-              },
-              {
-                num: '03.',
-                metric: lang === 'zh' ? 'Vibe Coding' : 'Vibe Coding',
-                label: lang === 'zh' ? 'Cursor / Claude / Codex 独立上线' : 'Solo web shipping in days',
-                fit: lang === 'zh' ? '天级交付交互页与任务结果原型' : 'Day-level interactive landing pages',
-              },
-              {
-                num: '04.',
-                metric: lang === 'zh' ? '211 前 10%' : 'Top 10% (211)',
-                label: lang === 'zh' ? 'GPA 3.6/4.0 · 6 项国家级荣誉' : 'GPA 3.6/4.0 · 6 National Honors',
-                fit: lang === 'zh' ? '英语工作语言 · 追踪全球 AI 演进' : 'English fluency for global AI research',
-              },
-            ].map((item) => (
-              <div key={item.num} className="bg-[#FAFAFA] p-5">
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="font-mono text-xs font-medium text-[#1D4ED8] tabular-nums">
-                    {item.num}
+            {/* 2×2 Hairline Credentials Snapshot */}
+            <div className="grid grid-cols-2 gap-px overflow-hidden rounded-[20px] border border-[#E6EDF6] bg-[#E6EDF6]">
+              {[
+                { num: '01', metric: lang === 'zh' ? '8 年 GTM' : '8+ Yrs GTM', label: lang === 'zh' ? '5.5y 小米生态 + 2.5y 4A' : '5.5y Xiaomi + 2.5y 4A' },
+                { num: '02', metric: lang === 'zh' ? '17 支成片' : '17 Films', label: lang === 'zh' ? '30+ TVC 独立脚本跟组' : '30+ TVC Script-to-Post' },
+                { num: '03', metric: lang === 'zh' ? 'AI 深度用户' : 'AI Power User', label: lang === 'zh' ? '5 个活原型 + 失败实测' : '5 Live Apps + Audits' },
+                { num: '04', metric: lang === 'zh' ? '211 前 10%' : 'Top 10%', label: lang === 'zh' ? 'GPA 3.6 · 英语工作语言' : 'GPA 3.6 · Working EN' },
+              ].map((item) => (
+                <div key={item.num} className="bg-white p-3.5">
+                  <span className="font-mono text-[11px] font-semibold text-[#D4830A] tabular-nums">
+                    {item.num}.
                   </span>
-                  <span className="font-mono text-sm font-semibold text-zinc-950 tabular-nums">
+                  <p className="mt-1 font-mono text-sm font-bold text-[#1449B8] tabular-nums">
                     {item.metric}
-                  </span>
+                  </p>
+                  <p className="mt-0.5 text-[11px] leading-snug text-[#525D70]">{item.label}</p>
                 </div>
-                <p className="mt-2 text-xs font-medium text-zinc-900">{item.label}</p>
-                <p className="mt-1 text-xs leading-relaxed text-zinc-500">{item.fit}</p>
-              </div>
-            ))}
-          </div>
-
-          {/* Career Timeline */}
-          <div className="mt-10 divide-y divide-zinc-200 border-y border-zinc-200">
-            {EXPERIENCE_TIMELINE.map((exp, idx) => {
-              const isOpen = Boolean(expandedIds[exp.id]);
-              return (
-                <article key={exp.id} className="py-7">
-                  <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-                    <div className="lg:col-span-3">
-                      <p className="font-mono text-sm font-semibold text-zinc-950 tabular-nums">
-                        {exp.period}
-                      </p>
-                      <p className="mt-1 text-xs text-zinc-500">
-                        0{idx + 1}. {t(exp.location, lang)}
-                      </p>
-                      {exp.keyMetrics && (
-                        <p className="mt-3 border-t border-zinc-200/80 pt-3 text-xs leading-relaxed text-zinc-600">
-                          {t(exp.keyMetrics, lang)}
-                        </p>
-                      )}
-                    </div>
-
-                    <div className="lg:col-span-9">
-                      <div className="flex items-start justify-between gap-4">
-                        <div>
-                          <h3 className="text-lg font-semibold tracking-tight text-zinc-950">
-                            {t(exp.company, lang)}
-                          </h3>
-                          <p className="mt-0.5 text-sm font-medium text-[#1D4ED8]">
-                            {t(exp.role, lang)}
-                          </p>
-                          {exp.roleFocus && (
-                            <p className="mt-1.5 text-xs text-zinc-500">
-                              {t(exp.roleFocus, lang)}
-                            </p>
-                          )}
-                        </div>
-
-                        <button
-                          type="button"
-                          onClick={() => toggleExp(exp.id)}
-                          aria-expanded={isOpen}
-                          aria-label={
-                            isOpen
-                              ? lang === 'zh'
-                                ? `收起 ${t(exp.company, lang)} 详情`
-                                : `Collapse ${t(exp.company, lang)} details`
-                              : lang === 'zh'
-                                ? `展开 ${t(exp.company, lang)} 详情`
-                                : `Expand ${t(exp.company, lang)} details`
-                          }
-                          className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-zinc-200 px-3 py-1.5 text-xs font-medium text-zinc-700 whitespace-nowrap shrink-0 transition-colors hover:border-zinc-900 hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
-                        >
-                          <span>
-                            {isOpen
-                              ? lang === 'zh'
-                                ? '收起'
-                                : 'Hide'
-                              : lang === 'zh'
-                                ? '展开成果'
-                                : 'Details'}
-                          </span>
-                          <ChevronDown
-                            className={`h-3.5 w-3.5 transition-transform duration-150 ${
-                              isOpen ? 'rotate-180' : ''
-                            }`}
-                            aria-hidden="true"
-                          />
-                        </button>
-                      </div>
-
-                      <p className="mt-3 text-sm leading-relaxed text-zinc-600">
-                        {t(exp.summary, lang)}
-                      </p>
-
-                      {isOpen && (
-                        <div className="mt-4 space-y-4 border-t border-zinc-100 pt-4">
-                          <ul className="space-y-2.5 text-sm leading-relaxed text-zinc-700">
-                            {exp.highlights.map((hl) => (
-                              <li key={hl.en} className="flex gap-2.5">
-                                <span
-                                  aria-hidden="true"
-                                  className="mt-2 h-1 w-1 shrink-0 rounded-full bg-zinc-400"
-                                />
-                                <span>{t(hl, lang)}</span>
-                              </li>
-                            ))}
-                          </ul>
-
-                          {exp.agentFit && (
-                            <div className="rounded-xl border border-zinc-200 bg-[#FAFAFA] px-4 py-3">
-                              <p className="text-xs leading-relaxed text-zinc-700">
-                                <span className="font-semibold text-zinc-950">
-                                  {lang === 'zh' ? '阶跃岗位能力映射 · ' : 'StepFun Role Transfer · '}
-                                </span>
-                                {t(exp.agentFit, lang)}
-                              </p>
-                            </div>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-
-          {/* Upgraded 2-Column Education & Role Readiness Architectural Block */}
-          <div className="mt-8 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-200 lg:grid-cols-12">
-            {/* Left: Education */}
-            <div className="bg-[#FAFAFA] p-6 lg:col-span-7">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <p className="font-mono text-xs font-medium text-[#1D4ED8]">
-                  {lang === 'zh' ? '教育背景 · 本科学历' : 'Education · Bachelor Degree'}
-                </p>
-                <p className="font-mono text-xs font-medium text-zinc-500 tabular-nums">
-                  {CANDIDATE.education.period}
-                </p>
-              </div>
-              <h3 className="mt-2.5 text-lg font-semibold text-zinc-950">
-                {t(CANDIDATE.education.school, lang)} · {t(CANDIDATE.education.degree, lang)}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-700">
-                {t(CANDIDATE.education.honors, lang)}
-              </p>
-              <p className="mt-2.5 text-xs leading-relaxed text-zinc-500">
-                {lang === 'zh'
-                  ? '系统受训于消费者行为洞察、整合营销传播与品牌创意策略，夯实从调研归纳到大众克制表达的专业基本功。'
-                  : 'Trained in consumer behavior research, integrated marketing communication, and brand strategy—building disciplined clarity from insight to public messaging.'}
-              </p>
+              ))}
             </div>
 
-            {/* Right: Role Readiness & AI Stack */}
-            <div className="bg-[#FAFAFA] p-6 lg:col-span-5">
-              <p className="font-mono text-xs font-medium text-zinc-500">
-                {lang === 'zh' ? '岗位就绪度与能力配置' : 'Role Readiness & Toolkit'}
+            {/* Compact Education + Original Craft Links Card */}
+            <div className="rounded-[20px] border border-[#E6EDF6] bg-[#F7FAFF] p-5 text-xs">
+              <div className="flex items-baseline justify-between gap-2">
+                <p className="font-mono text-[11px] font-semibold text-[#1449B8]">
+                  {t(CANDIDATE.education.school, lang)}
+                </p>
+                <span className="font-mono text-[11px] text-[#7D889B] tabular-nums">
+                  {CANDIDATE.education.period}
+                </span>
+              </div>
+              <p className="mt-1 font-bold text-[#12151C]">{t(CANDIDATE.education.degree, lang)}</p>
+              <p className="mt-1 leading-[1.6] text-[#525D70]">{t(CANDIDATE.education.honors, lang)}</p>
+
+              <div className="mt-4 flex flex-wrap gap-2 border-t border-[#E6EDF6] pt-3.5">
+                <a
+                  href={ORIGINAL_URLS.videoTvc}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-full border border-[#DCE6F5] bg-white px-3 py-1 font-semibold text-[#1449B8] hover:border-[#1449B8]"
+                >
+                  <span>{lang === 'zh' ? '17 支音视频成片' : '17 Film Reels'}</span>
+                  <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                </a>
+                <a
+                  href={ORIGINAL_URLS.brandWebsite}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-full border border-[#DCE6F5] bg-white px-3 py-1 font-semibold text-[#1449B8] hover:border-[#1449B8]"
+                >
+                  <span>{lang === 'zh' ? '4K 平台 & MaiX IP' : '4K Hub & IP'}</span>
+                  <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Progressive Career Accordion + Collapsible English Bio */}
+          <div className="lg:col-span-8">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#E6EDF6] pb-3.5">
+              <p className="font-mono text-xs text-[#7D889B] tabular-nums">
+                {lang === 'zh'
+                  ? `0${EXPERIENCE_TIMELINE.length} 段经历 · 默认展开 5.5 年核心履历`
+                  : `0${EXPERIENCE_TIMELINE.length} STAGES · CORE ROLE EXPANDED`}
               </p>
-              <dl className="mt-3 space-y-3 text-xs">
-                <div className="grid grid-cols-12 gap-2">
-                  <dt className="col-span-4 font-semibold text-zinc-900">
-                    {lang === 'zh' ? '工作语言' : 'Languages'}
-                  </dt>
-                  <dd className="col-span-8 leading-relaxed text-zinc-600">
+              <button
+                type="button"
+                onClick={toggleAllExp}
+                className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-[#DCE6F5] bg-[#F7FAFF] px-3.5 py-1 text-xs font-semibold text-[#12151C] transition-all active:scale-95 hover:border-[#1449B8] hover:text-[#1449B8]"
+              >
+                <ChevronsUpDown className="h-3.5 w-3.5 text-[#1449B8]" aria-hidden="true" />
+                <span>
+                  {allExpanded
+                    ? lang === 'zh'
+                      ? '收起至核心'
+                      : 'Collapse'
+                    : lang === 'zh'
+                      ? '展开全部'
+                      : 'Expand All'}
+                </span>
+              </button>
+            </div>
+
+            <div className="space-y-3.5">
+              {EXPERIENCE_TIMELINE.map((exp, idx) => {
+                const isOpen = Boolean(expandedIds[exp.id]);
+                return (
+                  <article
+                    key={exp.id}
+                    className={`rounded-[22px] border bg-white p-5 transition-all duration-[220ms] sm:p-6 ${
+                      isOpen
+                        ? 'border-[#C8D8EE] gallery-shadow'
+                        : 'border-[#E6EDF6] hover:border-[#C8D8EE]'
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-x-2 font-mono text-xs tabular-nums">
+                          <span className="font-semibold text-[#D4830A]">0{idx + 1}.</span>
+                          <span className="font-semibold text-[#1449B8]">{exp.period}</span>
+                          <span className="text-[#C8D8EE]" aria-hidden="true">·</span>
+                          <span className="text-[#7D889B]">{t(exp.location, lang)}</span>
+                        </div>
+                        <h3 className="mt-1.5 text-base font-extrabold text-[#12151C] sm:text-lg">
+                          {t(exp.company, lang)}
+                        </h3>
+                        <p className="mt-0.5 text-xs font-semibold text-[#1449B8] sm:text-sm">
+                          {t(exp.role, lang)}
+                        </p>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => toggleExp(exp.id)}
+                        aria-expanded={isOpen}
+                        className={`inline-flex min-h-8 shrink-0 items-center gap-1 rounded-full border px-3 py-1 text-xs font-semibold whitespace-nowrap transition-all active:scale-95 ${
+                          isOpen
+                            ? 'border-[#12151C] bg-[#12151C] text-white'
+                            : 'border-[#DCE6F5] bg-[#F7FAFF] text-[#12151C] hover:border-[#1449B8] hover:text-[#1449B8]'
+                        }`}
+                      >
+                        <span>
+                          {isOpen ? (lang === 'zh' ? '收起' : 'Hide') : lang === 'zh' ? '展开' : 'More'}
+                        </span>
+                        <ChevronDown
+                          className={`h-3.5 w-3.5 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </div>
+
+                    <p className="mt-2.5 text-xs leading-[1.7] text-[#525D70] sm:text-sm">
+                      {t(exp.summary, lang)}
+                    </p>
+
+                    {isOpen && (
+                      <div className="animate-panel-settle mt-4 space-y-3 border-t border-[#E6EDF6] pt-4">
+                        <ul className="space-y-2.5 text-xs leading-[1.72] text-[#12151C] sm:text-[13.5px]">
+                          {exp.highlights.map((hl, hlIdx) => (
+                            <li key={hl.en} className="flex items-start gap-2.5">
+                              <span
+                                aria-hidden="true"
+                                className="pt-0.5 font-mono text-[11px] font-bold text-[#D4830A] tabular-nums"
+                              >
+                                0{hlIdx + 1}.
+                              </span>
+                              <span>{t(hl, lang)}</span>
+                            </li>
+                          ))}
+                        </ul>
+
+                        {exp.agentFit && (
+                          <p className="rounded-[14px] border border-[#DCE6F5] bg-[#F7FAFF] px-3.5 py-2.5 text-xs leading-[1.65] text-[#525D70]">
+                            <span className="font-semibold text-[#1449B8]">
+                              {lang === 'zh' ? 'AI 迁移 · ' : 'AI Transfer · '}
+                            </span>
+                            {t(exp.agentFit, lang)}
+                          </p>
+                        )}
+                      </div>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+
+            {/* Compact Collapsible Working English Summary (<150 Words) */}
+            <div className="mt-4 overflow-hidden rounded-[20px] border border-[#DCE6F5] bg-[#F7FAFF]">
+              <button
+                type="button"
+                onClick={() => setShowEnglishBio((prev) => !prev)}
+                aria-expanded={showEnglishBio}
+                className="flex w-full items-center justify-between gap-3 px-5 py-3.5 text-left transition-colors hover:bg-white/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1449B8]"
+              >
+                <span className="flex items-center gap-2 font-mono text-xs font-semibold text-[#1449B8]">
+                  <Globe className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>
                     {lang === 'zh'
-                      ? '中英双语（英语可作工作语言，持续研读海外 AI 产品与评测）'
-                      : 'Native Mandarin · Working-fluency English for global AI benchmarking'}
-                  </dd>
+                      ? '英文工作语言实证 · Working English Summary (138 words)'
+                      : 'Working English Executive Summary (138 words)'}
+                  </span>
+                </span>
+                <ChevronDown
+                  className={`h-4 w-4 shrink-0 text-[#1449B8] transition-transform duration-200 ${
+                    showEnglishBio ? 'rotate-180' : ''
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+
+              {showEnglishBio && (
+                <div lang="en" className="animate-panel-settle border-t border-[#DCE6F5] bg-white px-5 py-4">
+                  <p className="text-sm font-extrabold text-[#12151C]">
+                    {ENGLISH_EXECUTIVE_SUMMARY.heading}
+                  </p>
+                  <p className="mt-2 text-xs leading-[1.75] text-[#525D70] sm:text-[13px]">
+                    {ENGLISH_EXECUTIVE_SUMMARY.body}
+                  </p>
                 </div>
-                <div className="grid grid-cols-12 gap-2 border-t border-zinc-200/70 pt-3">
-                  <dt className="col-span-4 font-semibold text-zinc-900">
-                    {lang === 'zh' ? 'AI 实战栈' : 'AI Toolkit'}
-                  </dt>
-                  <dd className="col-span-8 leading-relaxed text-zinc-600">
-                    {lang === 'zh'
-                      ? 'Cursor / Claude / Codex / Gemini · 独立交付交互网页、原型与多模态演示'
-                      : 'Cursor / Claude / Codex / Gemini · Solo interactive web & multimodal demos'}
-                  </dd>
-                </div>
-                <div className="grid grid-cols-12 gap-2 border-t border-zinc-200/70 pt-3">
-                  <dt className="col-span-4 font-semibold text-zinc-900">
-                    {lang === 'zh' ? '工作地点' : 'Location'}
-                  </dt>
-                  <dd className="col-span-8 leading-relaxed text-zinc-600">
-                    {lang === 'zh'
-                      ? '常驻上海 · 现场面试可实时演示交互原型与完整上市原稿'
-                      : 'Based in Shanghai · Live prototypes & original GTM decks ready for review'}
-                  </dd>
-                </div>
-              </dl>
+              )}
             </div>
           </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

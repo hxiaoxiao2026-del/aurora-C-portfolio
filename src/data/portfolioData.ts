@@ -31,8 +31,8 @@ export const CANDIDATE = {
   nameZh: '黄友情',
   nameEn: 'Aurora Huang',
   wordmark: 'Aurora · 黄友情',
-  location: { zh: '上海 · 可全职到岗', en: 'Shanghai · Open to Full-Time' },
-  targetRole: { zh: '产品营销 · AI 与消费科技', en: 'Product Marketing · AI & Consumer Tech' },
+  location: { zh: '北京 / 上海 · 可全职到岗', en: 'Beijing / Shanghai · Full-Time' },
+  targetRole: { zh: '大模型产品营销专家 · AI 与消费科技 GTM', en: 'LLM Product Marketing · AI & Consumer Tech GTM' },
   wechat: '15870621206',
   phone: '15870621206',
   email: '2464686132@qq.com',
@@ -41,39 +41,40 @@ export const CANDIDATE = {
     degree: { zh: '广告学（传播学类）· 文学学士', en: 'B.A. in Advertising & Communication' },
     period: '2014.09 — 2018.06',
     honors: {
-      zh: 'GPA 3.6/4.0（专业前 10%）· 16 项奖学金与荣誉（含国家级 6 项）· 2018 届优秀毕业生',
-      en: 'GPA 3.6/4.0 (Top 10%) · 16 Scholarships & Honors (6 National) · Outstanding Graduate 2018',
+      zh: 'GPA 3.6/4.0（专业前 10%）· 近 16 项专业奖项（含国家级 6 项）· 2018 届优秀毕业生',
+      en: 'GPA 3.6/4.0 (Top 10%) · 16 Honors & Awards (6 National) · Outstanding Graduate 2018',
     },
   },
 };
 
 export const UI_COPY = {
   nav: {
-    playbook: { zh: '操盘体系', en: 'Playbook' },
-    cases: { zh: '精选案例', en: 'Case Studies' },
-    vibeLab: { zh: 'Vibe Coding', en: 'Vibe Coding' },
+    cases: { zh: '内容与卖点', en: 'Content & Proof' },
+    research: { zh: '调研与平台', en: 'Research & Channels' },
+    vibeLab: { zh: 'AI 实作', en: 'AI Craft' },
+    playbook: { zh: '30天方案', en: '30-Day Plan' },
     experience: { zh: '职业履历', en: 'Experience' },
     cta: { zh: '预约面试', en: 'Book Interview' },
   },
   hero: {
     kicker: {
-      zh: '致阶跃星辰 · 产品营销（Personal Agent）候选人作品集 · 上海全职',
-      en: 'For StepFun · Product Marketing (Personal Agent) Portfolio · Shanghai',
+      zh: '产品营销专家 · AI 与消费科技 GTM · 上海 / 北京',
+      en: 'Product Marketing Specialist · AI & Consumer Tech GTM · Shanghai / Beijing',
     },
     headline: {
-      zh: '让好产品，一看就懂、一试就信',
-      en: 'Make great products obvious at first try.',
+      zh: '把模型的「能力边界」，翻译成用户敢验证的承诺',
+      en: 'Turn model capability boundaries into promises users dare verify.',
     },
     lead: {
-      zh: '8 年消费科技与 4A 营销实战，5 年小米生态链（70迈）市场策划主管。习惯从用户第一次上手的真实阻力倒推定位与发版节奏——既守得住「能演示 vs 能承诺」的信任边界，也能用 AI 编程天级交付可交互验证原型。',
-      en: '8+ years across 4A agencies and 5+ years as Marketing Planning Lead at 70mai (Xiaomi Ecosystem). I work backwards from first-run user friction to craft restrained positioning, align high-stakes launches, and ship live interactive prototypes in days with AI coding.',
+      zh: '8 年 GTM 操盘 11 款 S 级新品（小米生态链 5.5 年 + 4A 2.5 年），统筹官号矩阵与 17 支音视频成片；AI 深度用户，能独立用 Vibe Coding 天级交付活原型。',
+      en: '8+ yrs GTM across 11 S-tier launches (5.5y Xiaomi Ecosystem + 2.5y 4A), social matrices & 17 films. Daily AI power user shipping clickable prototypes solo in days.',
     },
-    primaryCta: { zh: '看 3 个核心上市案例', en: 'Explore 3 Core Cases' },
-    secondaryCta: { zh: '体验 Vibe Coding 原型', en: 'Try Live Prototypes' },
-    archiveCta: { zh: '原站完整视觉作品库', en: 'Full Visual Archive' },
+    primaryCta: { zh: '60 秒看核心举证', en: 'Explore 60s Proof' },
+    secondaryCta: { zh: '体验 5 个 AI 原型', en: 'Try 5 AI Prototypes' },
+    archiveCta: { zh: '原站视觉作品库', en: 'Visual Archive' },
     photoCaption: {
-      zh: '市场策划主管 · 七十迈（小米生态链）',
-      en: 'Marketing Planning Lead · 70mai (Xiaomi Ecosystem)',
+      zh: '小米生态链（70迈）市场策划主管 · 独立 AI 营销顾问',
+      en: 'Xiaomi Ecosystem (70mai) Marketing Lead · AI GTM Consultant',
     },
     bentoCaptionTitle: {
       zh: '70mai M800 · 整机爆炸结构渲染',
@@ -84,71 +85,71 @@ export const UI_COPY = {
       en: 'Translating dense technical specs into 3-second buyer clarity',
     },
     quickFacts: [
-      { zh: '8 年消费科技 + 4A 全链路', en: '8+ yrs Consumer Tech & 4A' },
-      { zh: '上海 · 中英双语工作', en: 'Shanghai · Bilingual CN/EN' },
-      { zh: 'Cursor / Claude / Codex / Gemini', en: 'Cursor / Claude / Codex / Gemini' },
+      { zh: '8 年 GTM · 11 款 S 级新品', en: '8+ yrs GTM · 11 S-Tier Launches' },
+      { zh: '17 支音视频成片 · 多平台官号', en: '17 Films · Multi-Platform Matrices' },
+      { zh: '中英双语 · AI 深度用户', en: 'Bilingual CN/EN · AI Power User' },
     ],
   },
   sections: {
     pillarsHeading: {
-      zh: '面向阶跃星辰 Personal Agent 的四步操盘体系',
-      en: '4-Phase Product Marketing Playbook for StepFun Personal Agent',
+      zh: '大模型产品 30 天内容与增长方案',
+      en: '30-Day LLM Content & Organic Growth Plan',
     },
     pillarsSub: {
-      zh: '消费级智能硬件与 Personal Agent 本质相通——都要把复杂底层能力，变成普通人敢于首次托付、用完愿意留存并付费的日常确定性。',
-      en: 'Consumer hardware and Personal Agents solve the same core problem: turning complex underlying tech into everyday reliability users dare delegate to—and gladly pay for.',
+      zh: 'AI 是周更节奏：前 30 天用 4 个冲刺跑通「边界对齐 → 10 条素材测水 → 模板卡二创 → 工业化 SOP 反哺产研」。',
+      en: 'AI ships weekly: 4 concrete sprints from boundary alignment and 10-asset tests to remixable templates and R&D feedback.',
     },
-    casesHeading: { zh: '3 个核心上市案例 + 真实转化数据验证', en: '3 Core Launch Cases + Verified Conversion Lift' },
+    casesHeading: { zh: 'Q1–Q2 · 内容增长与卖点翻译验证', en: 'Q1–Q2 · Content Growth & Value Translation' },
     casesSub: {
-      zh: '不止呈现策略与定位，更直面真实上线后的电商详情页转化率、跳出率与分渠道归因结果——验证哪种说法真正有效。',
-      en: 'Not just strategy decks—backed by post-launch landing page conversion lift, bounce-rate drops, and honest channel-split diagnostics.',
+      zh: '回答前两个核心问题：能不能做出可复制的内容增长结构，并把技术参数翻译成可验证的转化率。',
+      en: 'Answering Q1 & Q2 upfront: replicable content growth and technical translation backed by verified conversion lift.',
     },
     vibeHeading: {
-      zh: 'Vibe Coding 实作：不等排期，把营销判断做成活原型',
-      en: 'Vibe Coding Lab: Shipping Live Prototypes Without Waiting on Sprints',
+      zh: 'Q5 · AI 深度用户实作：5 个活原型 × 失败样本',
+      en: 'Q5 · AI Power-User Proof: 5 Prototypes × Failure Cases',
     },
     vibeSub: {
-      zh: '用 Cursor、Claude 与 Codex 独立构建的 5 个交互原型——既有专为阶跃 Personal Agent 写的承诺边界校验器与手势控花多模态实拍，也把 3 个真实硬件难关还原为可实时调参的决策沙盘。',
-      en: '5 interactive prototypes built solo with Cursor, Claude, and Codex—spanning a StepFun Personal Agent trust-boundary checker, webcam hand-gesture demo, and 3 real GTM decision sandboxes.',
+      zh: '核心判断：AI 产品营销最大的矛盾是「Demo 惊艳 vs 首次使用稳定」——下方可直接体验活原型，并切换查看真实模型崩坏剖析。',
+      en: 'Core thesis: "Stunning Demo vs. Reliable First Run." Switch between 5 live prototypes and 3 honest model failure audits.',
     },
-    archiveHeading: { zh: '更多代表项目与审美底子', en: 'More Selected Work & Creative Craft' },
+    archiveHeading: { zh: '音视频实作与高审美背书', en: 'Video Craft & Visual Taste Proof' },
     archiveSub: {
-      zh: '覆盖海内外并发破局、品牌官网从 0 到 1 建设、全年三端策略与 4A 影视脚本，均直连原站高清物料与成片。',
-      en: 'Global sync recoveries, 0-to-1 brand websites, annual narratives, and 4A TVC reels—each linked directly to original high-res assets.',
+      zh: '17 支成片 / 30+ TVC 脚本跟组 + 官网/IP 阵地从 0 到 1。',
+      en: '17 shipped films / 30+ TVC pitches + 0-to-1 content & IP hubs.',
     },
-    experienceHeading: { zh: '职业履历与教育背景', en: 'Experience & Education' },
+    experienceHeading: { zh: '职业履历与岗位匹配度', en: 'Career Track & Role Fit' },
     experienceSub: {
-      zh: '5 年小米生态链 S 级新品全链路操盘 + 3 年 4A 创意与三维影视底子，叠加英语工作能力与 AI 编程实作，开箱即用适配 Personal Agent 产品营销。',
-      en: '5+ years leading S-tier Xiaomi Ecosystem launches + 3 years in 4A creative & 3D narrative, backed by bilingual fluency and hands-on AI prototyping.',
+      zh: '5.5 年小米生态链 + 2.5 年 4A 音视频 + AI 独立实作，英文可作工作语言。',
+      en: '5.5y Xiaomi Ecosystem + 2.5y 4A video craft + independent AI practice. Working English.',
     },
-    contactHeading: { zh: '预约沟通与面试', en: 'Book a Conversation' },
+    contactHeading: { zh: '预约沟通与现场原型演示', en: 'Book a Conversation & Live Demo' },
     contactSub: {
-      zh: '常驻上海，英语可作工作语言，随时可沟通阶跃星辰产品营销岗位；面试现场可直接演示所有交互原型与完整项目复盘原稿。',
-      en: 'Based in Shanghai with working English fluency. Ready to discuss StepFun Personal Agent product marketing—with live prototypes and original launch decks ready for walkthrough.',
+      zh: '支持北京 / 上海全职，英文可作工作语言；现场可直接演示 5 个活原型与原始复盘。',
+      en: 'Open to Beijing / Shanghai full-time roles (CN/EN). Live prototypes and original decks ready.',
     },
   },
 };
 
 export const HERO_METRICS: MetricProof[] = [
   {
-    value: { zh: '11 款', en: '11 S-Tier' },
-    label: { zh: 'S 级智能硬件海内外首发主导', en: 'Domestic & Global Launches Led' },
-    context: { zh: '小米 · 米家 · 70迈，多款登顶品类热卖榜第一', en: 'Xiaomi · Mijia · 70mai · multiple #1 category best-sellers' },
+    value: { zh: '6,000万+', en: '60M+ PV' },
+    label: { zh: 'Q1 · A810 影像联宣累计 PV', en: 'Q1 · A810 Campaign PV' },
+    context: { zh: '6,000km 实测 · 首期 4K 销量第一', en: '6,000km test · #1 4K launch sales' },
   },
   {
-    value: { zh: '+270%', en: '+270%' },
-    label: { zh: '详情页改版首月转化率实测跃升', en: 'Verified Landing-Page CVR Lift' },
-    context: { zh: 'A810 Pro 对比 M800 首月：京东 +270%、天猫 +115%、跳失 -18%', en: 'A810 Pro vs. M800 Month-1: JD +270%, Tmall +115%, Bounce -18%' },
+    value: { zh: '+269.85%', en: '+269.85%' },
+    label: { zh: 'Q2 · 卖点翻译京东首月转化', en: 'Q2 · Month-1 JD CVR Lift' },
+    context: { zh: '天猫 +115.63% · 跳出率 -18.20%', en: 'Tmall +115.63% · Bounce -18.20%' },
   },
   {
-    value: { zh: '3亿+', en: '300M+ PV' },
-    label: { zh: '联合战役曝光与 52 份全链路资产', en: 'Campaign Reach & 52 Launch Plans' },
-    context: { zh: 'A810 联宣 6,000 万+ PV · 沉淀 1,000+ 视觉与 16+ 条产品长片', en: 'A810 photo collab 60M+ PV · 1,000+ visuals & 16+ product films' },
+    value: { zh: '65%', en: '65% Cohort' },
+    label: { zh: 'Q3 · 调研定焦并回改产品宣称', en: 'Q3 · Research-Driven Pivot' },
+    context: { zh: '否掉「全能 AI」· 4 处断点倒推改版', en: 'Killed hype · 4 fixes sent to R&D' },
   },
   {
-    value: { zh: '5 个', en: '5 Live Apps' },
-    label: { zh: 'Vibe Coding 独立上线原型', en: 'Solo Vibe-Coded Prototypes' },
-    context: { zh: '手势视觉互动页 + 4 套营销决策沙盘，天级上线', en: 'Includes hand-gesture vision demo + 4 live GTM sandboxes' },
+    value: { zh: '5个', en: '5 Apps' },
+    label: { zh: 'Q5 · AI 活原型 × 音视频成片', en: 'Q5 · AI Demos × Video Films' },
+    context: { zh: 'Vibe Coding 日作 · 30+ TVC 脚本跟组', en: 'Solo web demos · 30+ TVC pitches' },
   },
 ];
 
@@ -659,37 +660,13 @@ export const AGENT_SCENARIOS: AgentScenario[] = [
 
 export const SECONDARY_WORKS: SecondaryWorkItem[] = [
   {
-    id: 'bw500',
-    year: '2024',
-    title: { zh: '小米室外摄像机 BW500：海内外 S 级同步上市破局', en: 'Xiaomi Outdoor Camera BW500: Domestic & Global Sync Launch' },
-    role: { zh: '中途接手 · 4 项目并发统筹', en: 'Mid-Flight Takeover · 4 Concurrent Launches' },
+    id: 'content-ip-hub',
+    year: '2022–2025',
+    title: { zh: '内容阵地与 IP 复利：70mai 官网 / 4K 影像平台 & MaiX IP 0→1', en: 'Content Hub & IP Compounding: 70mai 4K Hub & MaiX IP 0→1' },
+    role: { zh: '内容与 IP 策划负责人 · 同构 AI 模板化增长', en: 'Content & IP Lead · Analogous to AI Template Loops' },
     outcome: {
-      zh: '面对上市提前 1 个月与原 3D 供应商审核受阻，直接对齐小米负责人并紧急切换战略供应商，保质保量完成天猫众筹与海外同步发布。',
-      en: 'Resolved vendor 3D quality failure via direct Xiaomi alignment and supplier switch under a 1-month pull-forward, shipping Tmall crowdfunding & Global launch on time.',
-    },
-    image: assetUrl('/assets/opt/bw500-outdoor.webp'),
-    imageAlt: {
-      zh: '小米室外摄像机 BW500 与太阳能板户外安装实景图',
-      en: 'Xiaomi Outdoor Camera BW500 with solar panel mounted outdoors under roof eave',
-    },
-    imageFit: 'cover',
-    imagePosition: 'object-[50%_58%]',
-    imageBgClass: 'bg-[#173357]',
-    originalLinks: [
-      {
-        label: { zh: '查看原站项目详情', en: 'View Original Case' },
-        href: ORIGINAL_URLS.productPlanning,
-      },
-    ],
-  },
-  {
-    id: 'official-site',
-    year: '2023–2024',
-    title: { zh: '70mai 国内品牌官网重构 & 行业首个 4K 影像平台', en: '70mai China Official Website & First 4K Footage Hub' },
-    role: { zh: '策划负责人 · 设计与开发全链路对齐', en: 'Site Lead · Cross-Functional Design & Dev Alignment' },
-    outcome: {
-      zh: '主导官网信息架构策划、视觉与开发落地，并首创 4K 影像内容平台，承接 M800《云南色彩之旅》（400 万+ PV）等专题沉淀。',
-      en: 'Led site IA, design, and engineering rollout plus a 4K footage hub hosting co-branded campaigns like M800 Yunnan Journey (4M+ PV).',
+      zh: '主导国内品牌官网重构与行业首个 4K 影像内容平台（承接《云南色彩之旅》400 万+ PV）；从 0 到 1 搭建 MaiX 企业 IP（世界观 + 2D/3D 规范 + 动画短片 + 三阶段快闪），自然声量达 19.6 万条。',
+      en: 'Rebuilt China official site & 4K footage hub (hosting M800 Yunnan Journey, 4M+ PV), and built MaiX brand IP from 0→1 generating 196K organic mentions.',
     },
     image: assetUrl('/assets/opt/official-site.webp'),
     imageAlt: {
@@ -701,51 +678,23 @@ export const SECONDARY_WORKS: SecondaryWorkItem[] = [
     imageBgClass: 'bg-white',
     originalLinks: [
       {
-        label: { zh: '查看原站官网案例', en: 'View Website Case' },
+        label: { zh: '查看官网与 4K 平台', en: 'View 4K Hub' },
         href: ORIGINAL_URLS.brandWebsite,
       },
       {
-        label: { zh: '查看《云南色彩之旅》', en: 'View Yunnan Campaign' },
-        href: ORIGINAL_URLS.jointPromotion,
-      },
-    ],
-  },
-  {
-    id: 'brand-strategy',
-    year: '2022–2025',
-    title: { zh: '70mai 年度三端品牌策略 & MaiX IP 营销落地', en: '70mai Annual 3-End Brand Strategy & MaiX IP Rollout' },
-    role: { zh: '品牌策划主管 · 全年传播节奏', en: 'Brand Planning Lead · Annual Campaign Architecture' },
-    outcome: {
-      zh: '打通消费者、渠道与小米生态三端叙事，统筹全年 17 个电商大促节点与脉冲式品牌事件，并主导 MaiX 品牌 IP 视觉与应用延展。',
-      en: 'Aligned consumer, channel, and Xiaomi ecosystem narratives across 17 annual e-commerce nodes and MaiX brand IP extensions.',
-    },
-    image: assetUrl('/assets/opt/maix-ip.webp'),
-    imageAlt: {
-      zh: '70mai MaiX 品牌 IP 3D 渲染与线框建模视觉',
-      en: '70mai MaiX brand IP 3D render and wireframe model visual',
-    },
-    imageFit: 'contain',
-    imagePosition: 'object-center',
-    imageBgClass: 'bg-black',
-    originalLinks: [
-      {
-        label: { zh: '查看年度品牌策略', en: 'View Strategy Deck' },
-        href: ORIGINAL_URLS.marketingStrategy,
-      },
-      {
-        label: { zh: '查看 MaiX IP 专题', en: 'View MaiX IP' },
+        label: { zh: '查看 MaiX IP 案例', en: 'View MaiX IP' },
         href: ORIGINAL_URLS.ipMarketing,
       },
     ],
   },
   {
     id: 'agency-tvc',
-    year: '2019–2020',
-    title: { zh: '4A 广告代表作：顺丰同城（苏炳添 15s）/ 德业（海清 TVC）', en: '4A Agency Highlights: SF Express (Su Bingtian 15s) & Deye TVC' },
-    role: { zh: '创意策划 · 30+ 品牌比稿与脚本', en: 'Creative Planner · 30+ Brand Pitches & Scripts' },
+    year: '2019–2025',
+    title: { zh: '音视频制作与审美终审：17 支成片 / 30+ TVC 比稿实战', en: 'Video Production & Taste QA: 17 Shipped Films / 30+ TVC Pitches' },
+    role: { zh: '独立脚本 · 分镜 · 现场提案 · 跟组与后期验收', en: 'Script · Storyboard · Pitch · On-Set & Post QA' },
     outcome: {
-      zh: '服务联合利华（力士/奥妙）、西门子、顺丰、德业、台铃、中远海运、林内等头部品牌，锤炼 15 秒核心卖点穿透力与高级视觉审美。',
-      en: 'Delivered pitches and scripts for Unilever, Siemens, SF Express, Deye, and Rinnai—honing 15-second message clarity and visual taste.',
+      zh: '4A 出身叠加 5 年科技产品片实战，覆盖顺丰同城（苏炳添 15s）、德业（海清央视 TVC）、西门子超声及多款科技产品片，能亲自写脚本、盯拍摄、把控 15 秒核心卖点穿透力与视觉质感。',
+      en: 'Hands-on script-to-final-cut execution across SF Express (Su Bingtian 15s), Deye CCTV TVC, Siemens Ultrasound, and tech launch reels—bringing 15s hook precision to AI video marketing.',
     },
     image: assetUrl('/assets/opt/agency-tvc.webp'),
     imageAlt: {
@@ -757,7 +706,7 @@ export const SECONDARY_WORKS: SecondaryWorkItem[] = [
     imageBgClass: 'bg-zinc-950',
     originalLinks: [
       {
-        label: { zh: '查看原站视频与 TVC 页', en: 'View Video & TVC Reel' },
+        label: { zh: '查看原站视频与 TVC 成片', en: 'View Video & TVC Reel' },
         href: ORIGINAL_URLS.videoTvc,
       },
     ],
@@ -766,96 +715,129 @@ export const SECONDARY_WORKS: SecondaryWorkItem[] = [
 
 export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
   {
+    id: 'ai-native',
+    period: '2026.06 — 至今',
+    company: { zh: '独立品牌营销顾问 · AI 原生营销', en: 'Independent Brand & GTM Consultant · AI-Native Marketing' },
+    role: { zh: 'AI 产品营销方法论研究 · Vibe Coding 原型实作', en: 'AI Product Marketing Strategy & Hands-On Prototyping' },
+    location: { zh: '上海', en: 'Shanghai' },
+    keyMetrics: {
+      zh: '5 个可交互 AI 原型在线体验 · 拆解 OpenAI / 火山 FORCE / 云栖 / re:Invent',
+      en: '5 Live Interactive AI Prototypes · Global AI Launch Event Teardowns',
+    },
+    roleFocus: {
+      zh: 'AI 叙事边界定义 · 四段式内容脚本 · 模板化自然增长与多模态实测',
+      en: 'AI Promise Boundaries · 4-Beat Content Scripts · Organic Remix Loops',
+    },
+    summary: {
+      zh: '聚焦大模型产品冷启动，把核心矛盾定义为「Demo 惊艳 vs 首次使用稳定」，独立输出周更脚本与 5 个活原型。',
+      en: 'Focused on LLM cold-start activation ("Demo vs. First Run"), shipping weekly scripts and 5 clickable prototypes.',
+    },
+    highlights: [
+      {
+        zh: '【四段式 AI 脚本与失败样本】围绕「痛点 → 实录 → 失败兜底 → 付费」实测海螺/即梦/Claude，沉淀真实崩坏边界。',
+        en: '[4-Beat Scripts & Failure Cases] Tested AI video & agents hands-on to codify real failure boundaries.',
+      },
+      {
+        zh: '【事件拆解与活原型】拆解 OpenAI / 火山 FORCE / 云栖 / re:Invent，并用 Vibe Coding 独立交付 5 个可点开工具。',
+        en: '[Event Teardowns & Live Tools] Deconstructed major AI launches and shipped 5 interactive web tools solo.',
+      },
+    ],
+    agentFit: {
+      zh: '入职第 1 周即可投入内容测水、失败边界梳理与轻量化承接页交付。',
+      en: 'Ready in Week 1 for rapid content testing, failure audits, and lightweight conversion pages.',
+    },
+  },
+  {
     id: '70mai',
     period: '2020.11 — 2026.05',
     company: { zh: '七十迈数字科技有限公司（小米生态链）', en: '70mai Digital Technology (Xiaomi Ecosystem)' },
     role: { zh: '市场策划主管 · 核心新品 GTM 负责人', en: 'Marketing Planning Lead · Flagship GTM Owner' },
     location: { zh: '上海', en: 'Shanghai' },
     keyMetrics: {
-      zh: '11 款 S 级首发 · 详情页转化率京东 +270% / 天猫 +115% · 6,000 万+ 联宣 PV',
-      en: '11 S-Tier Launches · Verified PDP CVR +270% JD / +115% Tmall · 60M+ PV',
+      zh: '11 款 S 级首发 · 6,000 万+ 联宣 PV · 详情页转化京东 +269.85% / 天猫 +115.63%',
+      en: '11 S-Tier Launches · 60M+ Campaign PV · PDP CVR +269.85% JD / +115.63% Tmall',
     },
     roleFocus: {
-      zh: '产品定位与承诺边界 · 详情页转化归因与分渠道迭代 · 商业定价分层 · 海内外首发与 AI 原型交付',
-      en: 'Positioning & Trust Boundaries · PDP Conversion Attribution · Pricing & Tiering · Global GTM & AI Prototyping',
+      zh: '官方多平台内容矩阵 · 卖点提炼与转化验证 · 用户调研反哺产品 · 国内+海外双线 GTM',
+      en: 'Multi-Platform Content Matrix · Value Translation & CVR · Research-to-Product Feedback · Global GTM',
     },
     summary: {
-      zh: '统筹小米、米家及 70mai 自研智能硬件（智能安防、智能宠物、车载 4K 影像）从 0 到 1 上市全链路，直接面向产品、研发、视觉、渠道与小米平台方统一对外叙事与转化闭环。',
-      en: 'Led end-to-end 0-to-1 GTM across Xiaomi, Mijia, and 70mai smart security, pet, and 4K imaging product lines—unifying positioning, pricing, creative production, and channel alignment.',
+      zh: '承接小米/米家 S 级新品与 70mai 自研品牌上市，走通小米五道审核闭环（交付评分 93.37）。',
+      en: 'Led Xiaomi/Mijia S-tier & 70mai flagships across content matrices, conversion pages, research, and global GTM (93.37 score).',
     },
     highlights: [
       {
-        zh: '【多版本分层与高压交付】主导 11 款 S 级新品上市，多款常居品类热卖榜第一；小米门铃 4 & 4 Pro 以 1.3 倍单品预算同步推出双 SKU 并提前 1 个月交付；BW500 并发 4 项目临危接手，直连小米负责人切换战略一级供应商，守住国内众筹与 Global 同步窗口。',
-        en: '[Tiering & High-Pressure Execution] Led 11 S-tier launches with multiple #1 best-sellers; shipped Doorbell 4 & 4 Pro 1 month early on 1.3× single-SKU budget; rescued BW500 across 4 concurrent projects via direct Xiaomi alignment and tier-1 vendor recovery.',
+        zh: '【内容与矩阵】统筹抖音/小红书/微博/公众号 BGC；主导 A810 联宣 6,000 万+ PV（4K 首期销量第一）、M800 400 万+ PV 及 MaiX IP 0→1（19.6 万声量）。',
+        en: '[Content & Matrix] Managed 4 official channels; led A810 (60M+ PV, #1 4K sales), M800 (4M+ PV) & MaiX IP 0→1 (196K buzz).',
       },
       {
-        zh: '【商业账本与场景转化】针对米家宠物饮水机 2 与喂食器 2 可视版建立 4 维定价毛利模型（BOM / 扣点 / 竞品锚点 / 净利），提炼“碗上俯拍 0 盲区”核心记忆点并推动水粮套餐联购；主导 70mai 国内官网重构与首个 4K 影像平台，联合宣发累计沉淀 6,000 万+ PV。',
-        en: '[Unit Economics & Ecosystem Growth] Built a 4-factor margin model for Mijia Pet Fountain 2 and drove Feeder 2 Visual differentiation + bundle adoption; rebuilt 70mai China website and 4K footage hub (60M+ combined campaign PV).',
+        zh: '【卖点与转化】去参数化改版后，A810 Pro 京东转化 5.03%（+269.85%）、天猫 +115.63%（跳出 -18.20%）；A400 Pro 京东 +106.69%，复盘天猫 -31.25% 推动抖音分渠道改版。',
+        en: '[Value & CVR] Spec-to-benefit rewrite lifted A810 Pro JD CVR +269.85% & Tmall +115.63% (bounce -18.20%); diagnosed A400 Tmall dip to drive Douyin iterations.',
       },
       {
-        zh: '【落地页转化验证与分渠道迭代】推动旗舰详情页从参数堆砌转向「用户语言 + 卖点可视化」：A810 Pro 首月对比 M800，天猫转化率提升 115.63%（跳失率降 18.20%、停留缩 27.97%），京东转化率提升 269.85%；A400 Pro 4K 京东转化率提升 106.69%（6.49% vs 3.14%），并复盘天猫负向波动（-31.25%）驱动分渠道内容迭代（含抖音 M310X-3K 兴趣电商卖点重排、20+ 车型专用适配与品牌信任背书）。',
-        en: '[Verified Conversion Lift & Channel Iteration] Shifted flagship PDPs from spec lists to user-language visual proof: A810 Pro vs. M800 lifted Tmall CVR +115.63% (bounce -18.20%) and JD CVR +269.85%; A400 Pro 4K lifted JD CVR +106.69% (6.49% vs 3.14%) while diagnosing a -31.25% Tmall dip to drive channel-specific iterations (Douyin M310X-3K, 20+ car-model pages).',
+        zh: '【调研反哺产品】访谈锁定 65% 老客换代否掉「全能 AI」；按 PCWorld 实测回改产品宣称，并将 4 处断点与高频客诉前置写进新版 FAQ 与详情页。',
+        en: '[Research → Product] 65% upgrade cohort killed "All-in-One AI"; pushed PCWorld spec fixes back to product claims and pre-sale FAQs.',
       },
       {
-        zh: '【Vibe Coding 实战落地】深度引入 Cursor / Claude / Codex / Gemini 工具链，将定价测算、并发风控、手势视觉交互与 Personal Agent 卖点校验独立转化为可在线体验的网页原型，把营销验证周期压缩至天级。',
-        en: '[Vibe Coding Shipping] Adopted Cursor, Claude, Codex, and Gemini to independently ship live interactive pricing sandboxes, gesture web demos, and launch validation tools in days.',
+        zh: '【分层与复杂交付】门铃 4/4 Pro 1.3× 预算提前 1 月登顶；建立宠物四维定价；统管 10+ 团队沉淀 1,000+ 物料与 17 支成片，兼顾东南亚/欧洲双语传播。',
+        en: '[Tiering & Delivery] Shipped Doorbell 4/4 Pro 1mo early to #1; built 4-factor pricing; orchestrated 10+ partners for 1,000+ assets & 17 films across CN & SEA/EU.',
       },
     ],
     agentFit: {
-      zh: '详情页转化率/跳出率归因与分渠道迭代 → Personal Agent 落地页主张 A/B 测试与新用户首用转化优化；多 SKU 错位分层 → Free/Pro 订阅价值阶梯；Vibe Coding 独立上线 → 天级交付可交互验证页。',
-      en: 'PDP conversion/bounce attribution → Personal Agent landing-page A/B testing & first-task activation; dual-SKU tiering → Free/Pro clarity; Vibe Coding → day-level interactive pages.',
+      zh: '官方矩阵 BGC + 6,000 万级内容模板 → 大模型社媒内容增长；详情页去参数化改版 +269.85% → 模型卖点转译与落地页转化；PCWorld 回改产品宣称 → 市场调研直接反哺大模型研发与产品边界。',
+      en: 'Official matrix + 60M+ replicable content → LLM social growth; +269.85% spec-to-benefit rewrite → landing-page activation; PCWorld claim fix → research feeding directly back to product & R&D.',
     },
   },
   {
     id: 'shundong',
     period: '2019.09 — 2020.11',
     company: { zh: '顺动国际传媒（4A 广告）', en: 'Shundong International Media (4A Agency)' },
-    role: { zh: '创意策划 · 品牌 TVC 与核心卖点脚本', en: 'Creative Planner · Brand TVC & Positioning Scripts' },
+    role: { zh: '创意策划 · 音视频脚本与品牌比稿', en: 'Creative Planner · Commercial Video & Brand Pitches' },
     location: { zh: '上海', en: 'Shanghai' },
     keyMetrics: {
-      zh: '30+ 头部品牌比稿 · 15 秒核心卖点穿透 · 顶级商业影视审美',
-      en: '30+ Tier-1 Brand Pitches · 15s Hook Precision · Commercial Film Craft',
+      zh: '30+ 比稿 · 17 支成片底子 · 15 秒核心卖点穿透力',
+      en: '30+ Brand Pitches · 17 Commercial Films · 15s Hook Precision',
     },
     roleFocus: {
-      zh: '一句话核心主张提炼 · 15s / 60s 影视分镜脚本 · 消费品与科技大客户提案',
-      en: 'Single-Minded Propositions · 15s/60s Video Scripts · Tier-1 Pitch Strategy',
+      zh: 'TVC 与产品片脚本分镜 · 现场提案 · 跟组与后期审美验收',
+      en: 'TVC & Product Film Scripts · Live Pitching · On-Set & Post QA',
     },
     summary: {
-      zh: '负责头部消费品与工业科技品牌的 TVC 创意比稿、单一核心卖点提炼与分镜脚本撰写，在高密度比稿节奏下锤炼出“15 秒让普通人记住产品价值”的克制表达力。',
-      en: 'Owned TVC concept pitches, single-minded value propositions, and storyboards for tier-one consumer and industrial brands—honing crisp 15-second clarity and high visual taste.',
+      zh: '负责头部消费品与工业科技品牌的音视频脚本、分镜提案与跟组交付，在高密度比稿下锤炼出“15 秒让大众记住单一核心价值”的文案功底与 4A 级视觉终审标准。',
+      en: 'Owned commercial scripts, storyboards, live pitches, and production QA across consumer and B2B tech brands—building sharp 15-second clarity and visual taste.',
     },
     highlights: [
       {
-        zh: '累计主导及参与 30+ 品牌广告与产品片比稿，落地代表作包括顺丰同城（苏炳添 15s 极速心智片）、德业（海清品牌 TVC）等。',
-        en: 'Led and contributed to 30+ brand film pitches, shipping flagship campaigns including SF Express (Su Bingtian 15s) and Deye (Hai Qing TVC).',
+        zh: '30+ 品牌比稿实战，落地顺丰同城（苏炳添 15s）、德业（海清央视 TVC）及西门子超声、中联重科（宝马展首发）等 To C + To B 标杆片。',
+        en: '30+ pitches shipping SF Express (Su Bingtian 15s), Deye CCTV TVC, Siemens Ultrasound, and Zoomlion flagship B2B films.',
       },
       {
-        zh: '服务联合利华（力士、奥妙）、西门子、台铃、中远海运、林内、中联重科等跨行业头部客户，建立严谨的视觉把控标准与大众消费语境直觉。',
-        en: 'Served Unilever (Lux, OMO), Siemens, Tailg, COSCO, Rinnai, and Zoomlion—building sharp consumer language instincts and high visual quality bars.',
+        zh: '独立胜任脚本、分镜、现场提案、跟组拍摄与后期剪辑验收全流程，直接覆盖 JD 音视频拍摄制作优先项。',
+        en: 'End-to-end ownership from script and storyboard to on-set direction and post-production QA.',
       },
     ],
     agentFit: {
-      zh: '将 4A 级“15 秒讲透单一价值”的脚本功底与视觉审美标准，直接用于 Personal Agent 首发演示视频、官网首屏 Slogan 与社媒破圈钩子。',
-      en: 'Brings 4A-grade 15-second clarity and visual direction directly into Personal Agent launch demos, hero headlines, and social video hooks.',
+      zh: '把 4A 级 15 秒钩子脚本与跟组验收功底，直接转化为大模型产品宣传片、短视频素材与多模态视频能力演示的质感壁垒。',
+      en: 'Translates 4A 15-second storytelling and production QA directly into high-craft LLM product films and short-form social hooks.',
     },
   },
   {
     id: 'frontop',
     period: '2018.03 — 2019.07',
-    company: { zh: '凡拓数创（A 股创业板）', en: 'Frontop Digital Creative (Listed)' },
-    role: { zh: '影视策划 · 三维可视化叙事', en: 'Film & Content Strategist · 3D Visual Narrative' },
+    company: { zh: '凡拓数创（A 股创业板上市）', en: 'Frontop Digital Creative (Listed)' },
+    role: { zh: '影视策划 · 三维分镜与高层提案', en: 'Film Strategist · 3D Storyboards & Executive Pitches' },
     location: { zh: '广州 / 上海', en: 'Guangzhou / Shanghai' },
     keyMetrics: {
-      zh: '大型标杆客户三维叙事 · 复杂结构可视化转译',
-      en: 'Enterprise 3D Visualization · Complex Information Architecture',
+      zh: '独立影片文案与三维分镜 · 客户高层现场提案与中标交付',
+      en: 'Solo Film Scripts & 3D Storyboards · Executive Pitch Delivery',
     },
     roleFocus: {
-      zh: '三维可视化脚本 · 复杂空间/系统信息结构化呈现 · 跨制片团队协作',
-      en: '3D Storyboarding · Complex System Visualization · Production Alignment',
+      zh: '三维可视化叙事 · 复杂抽象概念具象化呈现 · 制片跟组交付',
+      en: '3D Visual Storytelling · Complex Concept Translation · Production Delivery',
     },
     summary: {
-      zh: '负责大型地产与城市规划项目的数字影视策略、文案撰写及三维视觉分镜对接，将复杂抽象的工程规划转化为直观易懂的视听叙事。',
-      en: 'Owned digital film strategy, narrative structure, and 3D storyboard alignment for large-scale real estate and urban planning clients.',
+      zh: '服务万科、中建、碧桂园、华侨城、港中旅等大型客户，独立完成影片文案、三维分镜与高层现场提案，中标后全程跟组交付。',
+      en: 'Served Vanke, CSCEC, and major enterprise clients—owning film scripts, 3D storyboards, executive pitches, and post-win delivery.',
     },
     highlights: [
       {
@@ -877,7 +859,7 @@ export const OPERATING_PHASES: OperatingPhase[] = [
     title: { zh: '定位定义与承诺边界', en: 'Positioning & Promise Boundary' },
     subtitle: { zh: '给谁用 · 办成什么事 · 能承诺到什么程度', en: 'Who It Serves · Job Done · Trust Limit' },
     principle: {
-      zh: '反空泛 AI 话术：从用户真实委派痛点、竞品盲区与当前模型稳定边界出发，把「为什么选阶跃」写成一句普通人一听就想试的话，并在上线前主动标出不能过度承诺的雷区。',
+      zh: '反空泛 AI 话术：从用户真实委派痛点、竞品盲区与当前模型稳定边界出发，把「为什么选我们」写成一句普通人一听就想试的话，并在上线前主动标出不能过度承诺的雷区。',
       en: 'Skip AI buzzwords. Ground positioning in real delegation jobs, rival blind spots, and reliable capability boundaries—writing one plain-language reason to try while explicitly guarding against overpromises.',
     },
     hardwareProof: {
@@ -885,8 +867,8 @@ export const OPERATING_PHASES: OperatingPhase[] = [
       en: 'On 70mai A810, skipped generic AI hype to own verifiable 4K night clarity—and audited front-vs-rear expectation gaps to protect buyer trust.',
     },
     agentPlaybook: {
-      zh: '面向阶跃 Personal Agent：把“全自动替你接管一切”收束为具体高频刚需（如“周一 1 分钟审完周报”“停在付款前的 3 套机酒方案”），让用户敢交出第一次任务。',
-      en: 'For StepFun Personal Agent: Replace vague "fully autonomous" claims with concrete high-frequency jobs ("1-minute Monday digest review", "3 travel options paused before checkout") so users dare delegate task #1.',
+      zh: '面向 Personal Agent：把“全自动替你接管一切”收束为具体高频刚需（如“周一 1 分钟审完周报”“停在付款前的 3 套机酒方案”），让用户敢交出第一次任务。',
+      en: 'For Personal Agents: Replace vague "fully autonomous" claims with concrete high-frequency jobs ("1-minute Monday digest review", "3 travel options paused before checkout") so users dare delegate task #1.',
     },
     deliverables: [
       { zh: '目标人群分层与高频委派场景优先级矩阵', en: 'Audience segmentation & high-frequency delegation matrix' },
@@ -912,8 +894,8 @@ export const OPERATING_PHASES: OperatingPhase[] = [
       en: 'Shipped Xiaomi Doorbell 4 & 4 Pro 1 month early on 1.3× budget with a 5-second tier ladder; rescued BW500 across 4 concurrent projects for domestic + global sync launch.',
     },
     agentPlaybook: {
-      zh: '面向阶跃 Personal Agent：为首版发布及关键版本设计「高频痛点 → 真实跨端操作演示 → 失败兜底说明 → Pro 订阅解锁价值」四段式脚本，统一官网、社媒与客服口径。',
-      en: 'For StepFun Personal Agent: Structure launch scripts around real pain → cross-device task execution → graceful fallback → clear Pro upgrade value, unified across web, social, and support.',
+      zh: '面向 Personal Agent：为首版发布及关键版本设计「高频痛点 → 真实跨端操作演示 → 失败兜底说明 → Pro 订阅解锁价值」四段式脚本，统一官网、社媒与客服口径。',
+      en: 'For Personal Agents: Structure launch scripts around real pain → cross-device task execution → graceful fallback → clear Pro upgrade value, unified across web, social, and support.',
     },
     deliverables: [
       { zh: '首发/大版本整体发布方案与 W1–W8 倒推排期', en: 'End-to-end launch plan & W1–W8 milestone schedule' },
@@ -939,8 +921,8 @@ export const OPERATING_PHASES: OperatingPhase[] = [
       en: 'Led 70mai China website rebuild end to end; independently turned Mijia 4-factor margin modeling and BW500 launch risk triage into live interactive web sandboxes above.',
     },
     agentPlaybook: {
-      zh: '面向阶跃 Personal Agent：用 Cursor / Claude / Codex 快速产出可交互的功能体验落地页、可分享的 Agent 任务结果卡片原型与对比工具，拿真实链接直接测用户点击与反馈。',
-      en: 'For StepFun Personal Agent: Build interactive landing pages, shareable task-result card prototypes, and scenario demos with Cursor/Claude/Codex to test real user reactions immediately.',
+      zh: '面向 Personal Agent：用 Cursor / Claude / Codex 快速产出可交互的功能体验落地页、可分享的 Agent 任务结果卡片原型与对比工具，拿真实链接直接测用户点击与反馈。',
+      en: 'For Personal Agents: Build interactive landing pages, shareable task-result card prototypes, and scenario demos with Cursor/Claude/Codex to test real user reactions immediately.',
     },
     deliverables: [
       { zh: '可独立上线访问的高审美交互落地页与多模态体验页', en: 'Production-grade interactive landing pages & multimodal demos' },
@@ -966,8 +948,8 @@ export const OPERATING_PHASES: OperatingPhase[] = [
       en: 'A810 Pro overhaul (user language + visual proof) vs. M800 Month-1: JD CVR +269.85% (5.03% vs 1.36%), Tmall +115.63% (2.76% vs 1.28%), bounce -18.20%; A400 Pro lifted JD +106.69% while isolating a -31.25% Tmall bounce gap to drive channel-specific iterations.',
     },
     agentPlaybook: {
-      zh: '面向阶跃 Personal Agent：按流量来源（官网直访 / 社媒种草 / 科技社区）拆分「主张 → 点击 → 落地页转化 → 首次成功完成任务」漏斗，避免一套文案通吃所有触点，并用英语持续追踪海外头部 Agent 打法。',
-      en: 'For StepFun Personal Agent: Split claim → click → landing-page CVR → first-task success by acquisition channel (direct, social, tech communities) instead of forcing one message everywhere, while tracking global AI agent launches.',
+      zh: '面向 Personal Agent：按流量来源（官网直访 / 社媒种草 / 科技社区）拆分「主张 → 点击 → 落地页转化 → 首次成功完成任务」漏斗，避免一套文案通吃所有触点，并用英语持续追踪海外头部 Agent 打法。',
+      en: 'For Personal Agents: Split claim → click → landing-page CVR → first-task success by acquisition channel (direct, social, tech communities) instead of forcing one message everywhere, while tracking global AI agent launches.',
     },
     deliverables: [
       { zh: '落地页主张改版前后对照与分渠道转化/跳出归因复盘', en: 'Before/after landing-page CVR & bounce attribution audits' },
@@ -1063,8 +1045,8 @@ export const CONVERSION_EXPERIMENTS: ConversionExperiment[] = [
       en: 'Standardized the user-language + visual-proof architecture as the default PDP template and rolled updates back into M800 and Double-11 launch pages.',
     },
     agentTransfer: {
-      zh: '迁移至阶跃 Personal Agent：官网与投放落地页不堆砌模型参数，而是用真实任务完成前后的可视化对照，缩短用户从「理解能干什么」到「点下首次试用」的犹豫时间。',
-      en: 'For StepFun Personal Agent: Skip model benchmark walls on landing pages—lead with visual before/after task outcomes to shorten time-to-first-try.',
+      zh: '迁移至 AI Personal Agent：官网与投放落地页不堆砌模型参数，而是用真实任务完成前后的可视化对照，缩短用户从「理解能干什么」到「点下首次试用」的犹豫时间。',
+      en: 'For AI Personal Agents: Skip model benchmark walls on landing pages—lead with visual before/after task outcomes to shorten time-to-first-try.',
     },
   },
   {
@@ -1148,8 +1130,8 @@ export const CONVERSION_EXPERIMENTS: ConversionExperiment[] = [
       en: 'Kept the high-density visual proof for JD while rebuilding first-screen order for Tmall and Douyin (e.g., M310X-3K 3-step impulse structure + trust-proof modules for cold traffic).',
     },
     agentTransfer: {
-      zh: '迁移至阶跃 Personal Agent：科技社区冷启动流量看重「能力边界与真实录屏」，大众社媒信息流流量更需要「3 秒看懂替我省掉什么麻烦」——必须分渠道做落地页 A/B 对照而非一稿通发。',
-      en: 'For StepFun Personal Agent: Tech-community visitors want real screen recordings and reliability limits, while broad social traffic needs a 3-second pain hook—demanding channel-split landing pages.',
+      zh: '迁移至 AI Personal Agent：科技社区冷启动流量看重「能力边界与真实录屏」，大众社媒信息流流量更需要「3 秒看懂替我省掉什么麻烦」——必须分渠道做落地页 A/B 对照而非一稿通发。',
+      en: 'For AI Personal Agents: Tech-community visitors want real screen recordings and reliability limits, while broad social traffic needs a 3-second pain hook—demanding channel-split landing pages.',
     },
   },
 ];

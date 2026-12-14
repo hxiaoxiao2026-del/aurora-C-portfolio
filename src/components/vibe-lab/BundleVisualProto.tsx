@@ -89,7 +89,6 @@ export function BundleVisualProto({ lang }: BundleVisualProtoProps) {
   const toggleItem = (id: string) => {
     setSelectedMap((prev) => {
       const next = { ...prev, [id]: !prev[id] };
-      // Prevent unchecking all items so the model always stays meaningful
       const activeCount = Object.values(next).filter(Boolean).length;
       if (activeCount === 0) return prev;
       return next;
@@ -118,20 +117,19 @@ export function BundleVisualProto({ lang }: BundleVisualProtoProps) {
       aria-labelledby="tab-bundle"
       className="space-y-6"
     >
-      <div className="border-b border-white/10 pb-5">
-        <p className="text-xs font-medium text-blue-400">
+      <div className="border-b border-[#E6EDF6] pb-5">
+        <p className="font-mono text-xs font-semibold text-[#1449B8]">
           {lang === 'zh'
             ? '源自米家智能宠物喂食器 2 可视版 · 视觉差异化与生态联购实战'
-            : 'Grounded in Mijia Smart Pet Feeder 2 Visual · Visual USP & Bundle GTM'}
+            : 'GROUNDED IN MIJIA SMART PET FEEDER 2 VISUAL · VISUAL USP & BUNDLE GTM'}
         </p>
-        <h3 className="mt-1 text-lg font-semibold text-white">
+        <h3 className="mt-1 text-lg font-extrabold tracking-[-0.02em] text-[#12151C] sm:text-xl">
           {lang === 'zh'
             ? '「黄金眼俯拍」盲区对比与多爆品套餐打包测算'
             : 'Overhead Camera Blind-Spot Comparator & Multi-SKU Bundle Model'}
         </h3>
       </div>
 
-      {/* 3-Column Context / Challenge / Solution Brief */}
       <ProtoBriefStrip
         lang={lang}
         columns={[
@@ -162,17 +160,17 @@ export function BundleVisualProto({ lang }: BundleVisualProtoProps) {
         ]}
       />
 
-      {/* Interactive Dual Workspace: Left = Optical FOV Comparator, Right = Multi-SKU Bundle Calculator */}
+      {/* Interactive Dual Workspace */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        {/* Module A: Camera Viewpoint Visual Comparator */}
-        <div className="flex flex-col justify-between rounded-xl border border-white/10 bg-[#141418] p-5 lg:col-span-6">
+        {/* Module A: Camera Viewpoint Visual Comparator (Light Architectural Blueprint) */}
+        <div className="flex flex-col justify-between rounded-[20px] border border-[#E6EDF6] bg-[#F7FAFF] p-5 lg:col-span-6">
           <div>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-xs font-semibold text-white">
+                <p className="text-xs font-bold text-[#12151C]">
                   {lang === 'zh' ? '差异化卖点可视化 · 镜头视角对比' : 'Differentiation Visual · Camera FOV'}
                 </p>
-                <p className="mt-0.5 text-[11px] text-zinc-400">
+                <p className="mt-0.5 text-[11px] text-[#7D889B]">
                   {lang === 'zh'
                     ? '点击切换查看为何“镜头位置”决定了用户的核心安心感'
                     : 'Toggle to inspect why camera placement solves the core buyer anxiety'}
@@ -181,16 +179,16 @@ export function BundleVisualProto({ lang }: BundleVisualProtoProps) {
               <div
                 role="group"
                 aria-label={lang === 'zh' ? '切换镜头视角对比模式' : 'Toggle camera viewpoint comparison'}
-                className="inline-flex self-start rounded-lg border border-white/10 bg-[#0C0C0F] p-1 sm:self-auto"
+                className="inline-flex self-start rounded-full border border-[#DCE6F5] bg-white p-1 sm:self-auto"
               >
                 <button
                   type="button"
                   aria-pressed={cameraMode === 'rival'}
                   onClick={() => setCameraMode('rival')}
-                  className={`min-h-8 rounded-md px-3 py-1 text-xs font-medium whitespace-nowrap transition-colors ${
+                  className={`min-h-8 rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap transition-colors ${
                     cameraMode === 'rival'
-                      ? 'bg-white text-zinc-950'
-                      : 'text-zinc-400 hover:text-white'
+                      ? 'bg-[#12151C] text-white'
+                      : 'text-[#525D70] hover:text-[#12151C]'
                   }`}
                 >
                   {lang === 'zh' ? '竞品侧置镜头' : 'Rival Side Cam'}
@@ -199,10 +197,10 @@ export function BundleVisualProto({ lang }: BundleVisualProtoProps) {
                   type="button"
                   aria-pressed={cameraMode === 'mijia'}
                   onClick={() => setCameraMode('mijia')}
-                  className={`min-h-8 rounded-md px-3 py-1 text-xs font-medium whitespace-nowrap transition-colors ${
+                  className={`min-h-8 rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap transition-colors ${
                     cameraMode === 'mijia'
-                      ? 'bg-blue-600 text-white'
-                      : 'text-zinc-400 hover:text-white'
+                      ? 'bg-[#1449B8] text-white'
+                      : 'text-[#525D70] hover:text-[#12151C]'
                   }`}
                 >
                   {lang === 'zh' ? '米家碗上俯拍' : 'Mijia Top-Down'}
@@ -210,8 +208,8 @@ export function BundleVisualProto({ lang }: BundleVisualProtoProps) {
               </div>
             </div>
 
-            {/* Clean Architectural CAD SVG Front-View Schematic (Dark Obsidian Blueprint) */}
-            <div className="mt-4 overflow-hidden rounded-xl border border-white/10 bg-[#0B0B0E] p-4">
+            {/* Light Architectural Drafting Blueprint SVG */}
+            <div className="mt-4 overflow-hidden rounded-[18px] border border-[#DCE6F5] bg-white p-4">
               <svg
                 viewBox="0 0 360 192"
                 role="img"
@@ -226,60 +224,58 @@ export function BundleVisualProto({ lang }: BundleVisualProtoProps) {
                 }
                 className="h-44 w-full"
               >
-                {/* Architectural View Tag */}
                 <text
                   x="12"
                   y="18"
                   fontSize="9"
                   fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-                  fill="#71717A"
+                  fill="#7D889B"
                 >
                   {lang === 'zh' ? '正视图 · FRONT VIEW' : 'FRONT ELEVATION'}
                 </text>
 
-                {/* Subtle Vertical Center Symmetry Axis */}
+                {/* Center Symmetry Axis */}
                 <line
                   x1="180"
                   y1="10"
                   x2="180"
                   y2="176"
-                  stroke={cameraMode === 'mijia' ? '#3B82F6' : '#27272A'}
-                  strokeOpacity={cameraMode === 'mijia' ? '0.6' : '1'}
+                  stroke={cameraMode === 'mijia' ? '#1449B8' : '#DCE6F5'}
+                  strokeOpacity={cameraMode === 'mijia' ? '0.45' : '1'}
                   strokeWidth="1"
                   strokeDasharray="3 3"
                 />
 
                 {/* Ground Baseline */}
-                <line x1="28" y1="164" x2="332" y2="164" stroke="#3F3F46" strokeWidth="1.5" />
+                <line x1="28" y1="164" x2="332" y2="164" stroke="#C8D8EE" strokeWidth="1.5" />
 
-                {/* Feeder Upper Body (Front Elevation) */}
+                {/* Feeder Upper Body */}
                 <rect
                   x="114"
                   y="20"
                   width="132"
                   height="100"
                   rx="14"
-                  fill="#141418"
-                  stroke="#D4D4D8"
-                  strokeWidth="1.5"
+                  fill="#F7FAFF"
+                  stroke="#12151C"
+                  strokeWidth="1.4"
                 />
-                {/* Minimal Top Lid Seam */}
-                <line x1="115" y1="31" x2="245" y2="31" stroke="#3F3F46" strokeWidth="1.25" />
+                <line x1="115" y1="31" x2="245" y2="31" stroke="#DCE6F5" strokeWidth="1.25" />
 
                 {/* Recessed Lower Dispensing Alcove */}
                 <path
                   d="M126 120 L126 95 Q126 86 135 86 L225 86 Q234 86 234 95 L234 120"
-                  fill="#0B0B0E"
-                  stroke="#71717A"
-                  strokeWidth="1.35"
+                  fill="#EDF3FC"
+                  stroke="#7D889B"
+                  strokeWidth="1.25"
                 />
 
-                {/* Food Bowl Base Tray (Front Elevation) */}
+                {/* Food Bowl Base Tray */}
                 <path
                   d="M96 125 Q96 117 108 117 L252 117 Q264 117 264 125 L270 156 Q270 164 258 164 L102 164 Q90 164 90 156 Z"
-                  fill="#141418"
-                  stroke="#D4D4D8"
-                  strokeWidth="1.5"
+                  fill="#F7FAFF"
+                  stroke="#12151C"
+                  strokeWidth="1.4"
                 />
 
                 {/* Inner Stainless Steel Bowl Basin */}
@@ -289,118 +285,103 @@ export function BundleVisualProto({ lang }: BundleVisualProtoProps) {
                   width="144"
                   height="26"
                   rx="12"
-                  fill="#1C1C22"
-                  stroke="#71717A"
-                  strokeWidth="1.25"
+                  fill="#FFFFFF"
+                  stroke="#7D889B"
+                  strokeWidth="1.2"
                 />
-                {/* Subtle Kibble Mound Inside Bowl */}
                 <path
                   d="M124 143 Q152 132 180 137 Q208 132 236 143"
                   fill="none"
-                  stroke="#52525B"
+                  stroke="#94A3B8"
                   strokeWidth="1.25"
                   strokeLinecap="round"
                 />
 
                 {cameraMode === 'mijia' ? (
                   <>
-                    {/* Centered Mijia Golden-Eye Lens Housing on Center Axis */}
                     <rect
                       x="166"
                       y="88"
                       width="28"
                       height="13"
                       rx="6.5"
-                      fill="#27272A"
-                      stroke="#60A5FA"
+                      fill="#12151C"
+                      stroke="#1449B8"
                       strokeWidth="1"
                     />
-                    <circle cx="180" cy="94.5" r="4.2" fill="#3B82F6" />
+                    <circle cx="180" cy="94.5" r="4.2" fill="#1449B8" />
                     <circle cx="180" cy="94.5" r="1.6" fill="#FFFFFF" />
 
-                    {/* Symmetric Wide-Angle FOV Cone Covering 100% of Bowl */}
                     <polygon
                       points="180,99 88,160 272,160"
-                      fill="#3B82F6"
-                      fillOpacity="0.18"
-                      stroke="#60A5FA"
+                      fill="#1449B8"
+                      fillOpacity="0.12"
+                      stroke="#1449B8"
                       strokeWidth="1.5"
                       strokeDasharray="4 3"
                     />
 
-                    {/* Lens Position Pointer */}
-                    <line x1="196" y1="94" x2="256" y2="70" stroke="#60A5FA" strokeWidth="1" />
-                    <text
-                      x="260"
-                      y="73"
-                      fontSize="10"
-                      fontWeight="600"
-                      fill="#60A5FA"
-                    >
+                    <line x1="196" y1="94" x2="256" y2="70" stroke="#1449B8" strokeWidth="1" />
+                    <text x="260" y="73" fontSize="10" fontWeight="700" fill="#1449B8">
                       {lang === 'zh' ? '食盆正中央镜头' : 'Bowl-Center Lens'}
                     </text>
 
-                    {/* Full Coverage Label */}
                     <text
                       x="180"
                       y="139"
                       textAnchor="middle"
                       fontSize="10.5"
-                      fontWeight="600"
-                      fill="#93C5FD"
+                      fontWeight="700"
+                      fill="#1449B8"
                     >
                       {lang === 'zh' ? '对称俯瞰 · 食盆 100% 全覆盖' : 'Symmetric View · 100% Bowl'}
                     </text>
                   </>
                 ) : (
                   <>
-                    {/* Rival Central Chute (Occupied by Dispenser, Pushing Lens to Side) */}
                     <rect
                       x="166"
                       y="90"
                       width="28"
                       height="16"
                       rx="3"
-                      fill="#27272A"
-                      stroke="#52525B"
+                      fill="#E6EDF6"
+                      stroke="#7D889B"
                       strokeWidth="1"
                     />
 
-                    {/* Rival Side-Offset Lens Housing on Left Side */}
                     <rect
                       x="128"
                       y="89"
                       width="22"
                       height="12"
                       rx="6"
-                      fill="#27272A"
-                      stroke="#F87171"
+                      fill="#12151C"
+                      stroke="#DC2626"
                       strokeWidth="1"
                     />
-                    <circle cx="136" cy="95" r="4" fill="#EF4444" />
+                    <circle cx="136" cy="95" r="4" fill="#DC2626" />
                     <circle cx="136" cy="95" r="1.4" fill="#FFFFFF" />
 
-                    {/* Asymmetric Oblique FOV Cone Skewed to Left */}
                     <polygon
                       points="136,99 44,158 198,154"
-                      fill="#EF4444"
-                      fillOpacity="0.16"
-                      stroke="#F87171"
+                      fill="#DC2626"
+                      fillOpacity="0.1"
+                      stroke="#DC2626"
                       strokeWidth="1.35"
                       strokeDasharray="4 3"
                     />
 
-                    {/* Clear Right-Side Bowl Blind Spot */}
                     <rect
                       x="192"
                       y="124"
                       width="58"
                       height="24"
                       rx="8"
-                      fill="#7F1D1D"
-                      fillOpacity="0.45"
-                      stroke="#F87171"
-                      strokeWidth="1.25"
+                      fill="#FEE2E2"
+                      fillOpacity="0.85"
+                      stroke="#DC2626"
+                      strokeWidth="1.2"
                       strokeDasharray="3 3"
                     />
                     <text
@@ -408,41 +389,32 @@ export function BundleVisualProto({ lang }: BundleVisualProtoProps) {
                       y="139"
                       textAnchor="middle"
                       fontSize="9.5"
-                      fontWeight="600"
-                      fill="#FCA5A5"
+                      fontWeight="700"
+                      fill="#B91C1C"
                     >
                       {lang === 'zh' ? '右侧盲区' : 'Blind Spot'}
                     </text>
 
-                    {/* Side-Lens Position Pointer */}
-                    <line x1="126" y1="95" x2="88" y2="70" stroke="#F87171" strokeWidth="1" />
-                    <text
-                      x="16"
-                      y="73"
-                      fontSize="10"
-                      fontWeight="600"
-                      fill="#FCA5A5"
-                    >
+                    <line x1="126" y1="95" x2="88" y2="70" stroke="#DC2626" strokeWidth="1" />
+                    <text x="16" y="73" fontSize="10" fontWeight="700" fill="#B91C1C">
                       {lang === 'zh' ? '侧面偏置镜头' : 'Side-Offset Lens'}
                     </text>
                   </>
                 )}
 
-                {/* Body & Bowl Captions */}
-                <text x="180" y="60" textAnchor="middle" fontSize="10" fill="#A1A1AA">
+                <text x="180" y="60" textAnchor="middle" fontSize="10" fill="#525D70">
                   {lang === 'zh' ? '主机储粮舱' : 'Feeder Body'}
                 </text>
-                <text x="180" y="180" textAnchor="middle" fontSize="10" fill="#A1A1AA">
+                <text x="180" y="180" textAnchor="middle" fontSize="10" fill="#525D70">
                   {lang === 'zh' ? '正视图 · 不锈钢食盆区' : 'Front View · Stainless Bowl'}
                 </text>
               </svg>
             </div>
           </div>
 
-          {/* Visibility Score Bar & Copy */}
-          <div className="mt-4 border-t border-white/10 pt-4">
+          <div className="mt-4 border-t border-[#E6EDF6] pt-4">
             <div className="flex items-baseline justify-between text-xs">
-              <span className="font-semibold text-white">
+              <span className="font-bold text-[#12151C]">
                 {cameraMode === 'mijia'
                   ? lang === 'zh'
                     ? '米家正中碗上主摄 · 正视图食盆中央 0 盲区'
@@ -452,22 +424,22 @@ export function BundleVisualProto({ lang }: BundleVisualProtoProps) {
                     : 'Rival Side-Offset Lens · Off-Axis Occlusion'}
               </span>
               <span
-                className={`font-mono font-semibold tabular-nums ${
-                  cameraMode === 'mijia' ? 'text-blue-400' : 'text-rose-400'
+                className={`font-mono font-bold tabular-nums ${
+                  cameraMode === 'mijia' ? 'text-[#1449B8]' : 'text-rose-600'
                 }`}
               >
                 {cameraMode === 'mijia' ? '100%' : '42%'}
               </span>
             </div>
-            <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/10">
+            <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#DCE6F5]">
               <div
-                className={`h-full transition-all duration-200 ${
-                  cameraMode === 'mijia' ? 'bg-blue-500' : 'bg-rose-500'
+                className={`h-full transition-all duration-220 ${
+                  cameraMode === 'mijia' ? 'bg-[#1449B8]' : 'bg-rose-600'
                 }`}
                 style={{ width: cameraMode === 'mijia' ? '100%' : '42%' }}
               />
             </div>
-            <p className="mt-2.5 text-xs leading-relaxed text-zinc-400">
+            <p className="mt-2.5 text-xs leading-[1.7] text-[#525D70]">
               {cameraMode === 'mijia'
                 ? lang === 'zh'
                   ? '摄像头位于正视图食盆正中央上方，对称广角均匀覆盖整个不锈钢食碗与宠物正脸，让“远程看清出粮与余粮”成为 3 秒看懂的单一购买理由。'
@@ -480,35 +452,34 @@ export function BundleVisualProto({ lang }: BundleVisualProtoProps) {
         </div>
 
         {/* Module B: Multi-SKU Bundle Valuation Calculator */}
-        <div className="flex flex-col justify-between rounded-xl border border-white/10 bg-[#141418] p-5 lg:col-span-6">
+        <div className="flex flex-col justify-between rounded-[20px] border border-[#E6EDF6] bg-[#F7FAFF] p-5 lg:col-span-6">
           <div>
             <div className="flex items-baseline justify-between gap-2">
-              <p className="text-xs font-semibold text-white">
+              <p className="text-xs font-bold text-[#12151C]">
                 {lang === 'zh'
                   ? '多爆品矩阵套餐打包测算器'
                   : 'Multi-SKU Smart Pet Bundle Calculator'}
               </p>
-              <span className="font-mono text-[11px] text-zinc-500">
+              <span className="font-mono text-[11px] text-[#7D889B]">
                 {lang === 'zh' ? '脱敏模拟推演' : 'Simulated Model'}
               </span>
             </div>
-            <p className="mt-0.5 text-[11px] text-zinc-400">
+            <p className="mt-0.5 text-[11px] text-[#7D889B]">
               {lang === 'zh'
                 ? '勾选组合 SKU（2 件模拟 10% 套装折扣，3 件模拟 15% 组合折扣），观察客单与决策价值变化'
                 : 'Toggle items (2 items = 10% simulated bundle, 3 items = 15%) to inspect basket value'}
             </p>
 
-            {/* Interactive Checkboxes */}
             <div className="mt-4 space-y-2.5">
               {BUNDLE_CATALOG.map((item) => {
                 const checked = Boolean(selectedMap[item.id]);
                 return (
                   <label
                     key={item.id}
-                    className={`flex cursor-pointer items-center justify-between gap-3 rounded-xl border px-4 py-3 transition-colors ${
+                    className={`flex cursor-pointer items-center justify-between gap-3 rounded-[16px] border px-4 py-3 transition-all duration-200 ${
                       checked
-                        ? 'border-white/35 bg-white/[0.07]'
-                        : 'border-white/10 bg-[#0E0E12] hover:border-white/25'
+                        ? 'border-[#1449B8] bg-white shadow-xs'
+                        : 'border-[#E6EDF6] bg-white/60 hover:border-[#C8D8EE] hover:bg-white'
                     }`}
                   >
                     <span className="flex items-start gap-3">
@@ -516,18 +487,18 @@ export function BundleVisualProto({ lang }: BundleVisualProtoProps) {
                         type="checkbox"
                         checked={checked}
                         onChange={() => toggleItem(item.id)}
-                        className="mt-0.5 h-4 w-4 accent-blue-500"
+                        className="mt-0.5 h-4 w-4 accent-[#1449B8]"
                       />
                       <span>
-                        <span className="block text-sm font-medium text-white">
+                        <span className="block text-sm font-bold text-[#12151C]">
                           {t(item.title, lang)}
                         </span>
-                        <span className="block text-[11px] text-zinc-400">
+                        <span className="block text-[11px] text-[#525D70]">
                           {t(item.role, lang)}
                         </span>
                       </span>
                     </span>
-                    <span className="font-mono text-sm font-semibold text-zinc-200 tabular-nums shrink-0">
+                    <span className="font-mono text-sm font-bold text-[#1449B8] tabular-nums shrink-0">
                       ¥{item.price}
                     </span>
                   </label>
@@ -536,21 +507,20 @@ export function BundleVisualProto({ lang }: BundleVisualProtoProps) {
             </div>
           </div>
 
-          {/* Bundle Pricing Readout */}
-          <div className="mt-5 rounded-xl border border-white/10 bg-[#0C0C0F] p-4">
+          <div className="mt-5 rounded-[18px] border border-[#DCE6F5] bg-white p-4.5">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <div>
-                <p className="text-[11px] font-medium text-zinc-400">
+                <p className="text-[11px] font-semibold text-[#7D889B]">
                   {lang === 'zh'
                     ? `已选 ${bundle.selectedCount} 件 · 模拟套装到手价`
                     : `${bundle.selectedCount} Selected · Simulated Bundle Price`}
                 </p>
                 <div className="mt-1 flex items-baseline gap-2.5">
-                  <span className="font-mono text-3xl font-semibold text-white tabular-nums">
+                  <span className="font-mono text-3xl font-bold text-[#1449B8] tabular-nums">
                     ¥{bundle.bundlePrice}
                   </span>
                   {bundle.savings > 0 && (
-                    <span className="font-mono text-sm text-zinc-500 line-through tabular-nums">
+                    <span className="font-mono text-sm text-[#7D889B] line-through tabular-nums">
                       ¥{bundle.originalTotal}
                     </span>
                   )}
@@ -559,44 +529,44 @@ export function BundleVisualProto({ lang }: BundleVisualProtoProps) {
 
               <div className="grid grid-cols-2 gap-4 text-right">
                 <div>
-                  <p className="text-[11px] text-zinc-400">
+                  <p className="text-[11px] text-[#7D889B]">
                     {lang === 'zh' ? '套装立省' : 'Savings'}
                   </p>
-                  <p className="mt-0.5 font-mono text-base font-semibold text-emerald-400 tabular-nums">
+                  <p className="mt-0.5 font-mono text-base font-bold text-[#D4830A] tabular-nums">
                     {bundle.savings > 0
                       ? `¥${bundle.savings} (-${Math.round(bundle.discountRate * 100)}%)`
                       : '¥0'}
                   </p>
                 </div>
                 <div>
-                  <p className="text-[11px] text-zinc-400">
+                  <p className="text-[11px] text-[#7D889B]">
                     {lang === 'zh' ? '客单价提升' : 'AOV Lift'}
                   </p>
-                  <p className="mt-0.5 font-mono text-base font-semibold text-blue-400 tabular-nums">
+                  <p className="mt-0.5 font-mono text-base font-bold text-[#1449B8] tabular-nums">
                     {bundle.aovMultiple.toFixed(2)}×
                   </p>
                 </div>
               </div>
             </div>
 
-            <p className="mt-3 border-t border-white/10 pt-3 text-xs leading-relaxed text-zinc-400">
+            <p className="mt-3 border-t border-[#E6EDF6] pt-3 text-xs leading-[1.7] text-[#525D70]">
               {t(tierInsight[bundle.tierKey], lang)}
             </p>
           </div>
         </div>
       </div>
 
-      {/* 4-Stage 3-Month Cross-Spring-Festival Timeline */}
-      <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+      {/* 4-Stage 3-Month Timeline */}
+      <div className="grid grid-cols-1 gap-px overflow-hidden rounded-[20px] border border-[#E6EDF6] bg-[#E6EDF6] sm:grid-cols-2 lg:grid-cols-4">
         {FEEDER_TIMELINE.map((step) => (
-          <div key={step.phase} className="bg-[#141418] p-4">
-            <p className="font-mono text-[11px] font-medium text-blue-400">
+          <div key={step.phase} className="bg-[#F7FAFF] p-4.5">
+            <p className="font-mono text-[11px] font-bold text-[#D4830A]">
               {lang === 'zh' ? step.phase : step.phaseEn}
             </p>
-            <p className="mt-1.5 text-sm font-semibold text-white">
+            <p className="mt-1.5 text-sm font-bold text-[#12151C]">
               {t(step.title, lang)}
             </p>
-            <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+            <p className="mt-1 text-xs leading-[1.68] text-[#525D70]">
               {t(step.detail, lang)}
             </p>
           </div>

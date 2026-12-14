@@ -229,7 +229,7 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
     const current = manualRisks ?? autoDetectedRisks;
     const exists = current.includes(tag);
     if (exists) {
-      if (current.length <= 1) return; // keep at least one risk dimension active
+      if (current.length <= 1) return;
       setManualRisks(current.filter((item) => item !== tag));
     } else {
       setManualRisks([...current, tag]);
@@ -246,7 +246,6 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
 
   const shortTask = shortenTask(taskText, lang);
 
-  // Live tailored messaging comparison reflecting both stance and typed task
   const activeClaimCopy = useMemo(() => {
     if (promiseStance === 'overpromise') {
       if (matchedScenario) return t(matchedScenario.overpromisedCopy, lang);
@@ -287,9 +286,9 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
         lang === 'zh'
           ? '对外话术把用户预期拉得过高，但当前稳定度与高风险动作缺少确认兜底——虽然初期点击吸引度高，一旦首次翻车极易被直接卸载。'
           : 'Marketing hype pushes expectations far above real-world reliability on high-stakes actions—boosting raw clicks while triggering immediate churn on error #1.',
-      borderClass: 'border-rose-500/40 bg-rose-950/25',
-      textClass: 'text-rose-300',
-      barClass: 'bg-rose-500',
+      borderClass: 'border-rose-200 bg-rose-50/80',
+      textClass: 'text-rose-700',
+      barClass: 'bg-rose-600',
       Icon: AlertTriangle,
     },
     friction_watch: {
@@ -298,9 +297,9 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
         lang === 'zh'
           ? '尚未触发严重反噬，但用户对“能否放心交权”仍有犹豫；建议进一步收敛对外承诺或开启「人工确认闸门 + 原文溯源」拉高信任感。'
           : 'Avoids outright collapse, yet users still hesitate to hand over control. Tighten the promise or turn on approval gates and citations to unlock retention.',
-      borderClass: 'border-amber-400/35 bg-amber-950/20',
-      textClass: 'text-amber-300',
-      barClass: 'bg-amber-400',
+      borderClass: 'border-amber-200 bg-amber-50/80',
+      textClass: 'text-[#B36B04]',
+      barClass: 'bg-[#D4830A]',
       Icon: SlidersHorizontal,
     },
     sweet_spot: {
@@ -309,9 +308,9 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
         lang === 'zh'
           ? '克制边界把预期锚定在当前模型可稳定兑现的区间内，同时保留清晰的省时利益点——兼顾首屏转化与 7 日持续委派留存。'
           : 'Restrained positioning anchors expectations within reliable execution while keeping clear time-saving value—protecting both activation and Day-7 retention.',
-      borderClass: 'border-emerald-400/35 bg-emerald-950/20',
-      textClass: 'text-emerald-300',
-      barClass: 'bg-emerald-400',
+      borderClass: 'border-[#C8D8EE] bg-[#EDF3FC]',
+      textClass: 'text-[#1449B8]',
+      barClass: 'bg-[#1449B8]',
       Icon: CheckCircle2,
     },
   }[sim.verdictKey];
@@ -355,15 +354,15 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
       aria-labelledby="tab-agent"
       className="space-y-6"
     >
-      {/* Header + 1-Click Presets */}
-      <div className="flex flex-col gap-4 border-b border-white/10 pb-5 lg:flex-row lg:items-end lg:justify-between">
+      {/* Header + Reset */}
+      <div className="flex flex-col gap-4 border-b border-[#E6EDF6] pb-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="text-xs font-medium text-blue-400">
+          <p className="font-mono text-xs font-semibold text-[#1449B8]">
             {lang === 'zh'
-              ? '阶跃星辰 Personal Agent 专项推演 · 现场可输入任意任务试玩'
-              : 'StepFun Personal Agent Interactive Lab · Test Any Task Live'}
+              ? 'PERSONAL AGENT 专项推演 · 现场可输入任意任务试玩'
+              : 'PERSONAL AGENT INTERACTIVE LAB · TEST ANY TASK LIVE'}
           </p>
-          <h3 className="mt-1 text-lg font-semibold text-white sm:text-xl">
+          <h3 className="mt-1 text-lg font-extrabold tracking-[-0.02em] text-[#12151C] sm:text-xl">
             {lang === 'zh'
               ? 'Personal Agent 承诺边界 × 预期满意度模拟器'
               : 'Personal Agent Promise-Boundary & Trust Simulator'}
@@ -373,7 +372,7 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
         <button
           type="button"
           onClick={handleResetDemo}
-          className="inline-flex min-h-8 items-center gap-1.5 self-start rounded-lg border border-white/15 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-white/35 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 lg:self-auto"
+          className="inline-flex min-h-9 items-center gap-1.5 self-start rounded-full border border-[#DCE6F5] bg-white px-4 py-1.5 text-xs font-semibold text-[#525D70] transition-colors hover:border-[#1449B8] hover:text-[#1449B8] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1449B8] lg:self-auto"
         >
           <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{lang === 'zh' ? '重置默认场景' : 'Reset'}</span>
@@ -381,17 +380,17 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
       </div>
 
       {/* Live Task Input + Presets + Interactive Risk Detector */}
-      <div className="rounded-xl border border-white/12 bg-[#141418] p-4 sm:p-5">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="rounded-[20px] border border-[#E6EDF6] bg-[#F7FAFF] p-5">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <label
             htmlFor="agent-task-input"
-            className="text-xs font-semibold text-white"
+            className="text-xs font-bold text-[#12151C]"
           >
             {lang === 'zh'
               ? '输入任意 Personal Agent 用户委派任务（或点选下方典型场景）'
               : 'Type any Personal Agent delegation task (or pick a preset)'}
           </label>
-          <span className="font-mono text-[11px] text-zinc-400">
+          <span className="font-mono text-[11px] text-[#7D889B]">
             {isCustomEdited
               ? lang === 'zh'
                 ? '自定义任务实时推演中'
@@ -402,7 +401,7 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
           </span>
         </div>
 
-        <div className="mt-2.5">
+        <div className="mt-3">
           <input
             id="agent-task-input"
             type="text"
@@ -413,7 +412,7 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
                 ? '例如：帮我把本月打车和酒店发票归集并提交报销 / 盯住明天机票低价直接下单'
                 : 'e.g., Gather my taxi & hotel receipts and submit expense report automatically'
             }
-            className="w-full rounded-lg border border-white/15 bg-[#0C0C0F] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 transition-colors focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-400/30"
+            className="w-full rounded-xl border border-[#DCE6F5] bg-white px-4 py-2.5 text-sm text-[#12151C] placeholder:text-[#7D889B] transition-colors focus:border-[#1449B8] focus:outline-none focus:ring-2 focus:ring-[#1449B8]/20"
           />
         </div>
 
@@ -421,9 +420,9 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
         <div
           role="group"
           aria-label={lang === 'zh' ? '快速填充典型 Agent 任务' : 'Quick preset Agent tasks'}
-          className="mt-3 flex flex-wrap items-center gap-1.5"
+          className="mt-3 flex flex-wrap items-center gap-2"
         >
-          <span className="mr-1 text-[11px] text-zinc-500">
+          <span className="text-[11px] font-medium text-[#7D889B]">
             {lang === 'zh' ? '试一试：' : 'Presets:'}
           </span>
           {QUICK_PRESETS.map((preset) => {
@@ -434,10 +433,10 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => handleSelectPreset(preset)}
-                className={`min-h-8 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
+                className={`min-h-8 rounded-full border px-3.5 py-1 text-xs font-semibold transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1449B8] ${
                   isActive
-                    ? 'border-white bg-white text-zinc-950'
-                    : 'border-white/12 bg-white/[0.03] text-zinc-300 hover:border-white/30 hover:text-white'
+                    ? 'border-[#12151C] bg-[#12151C] text-white'
+                    : 'border-[#DCE6F5] bg-white text-[#525D70] hover:border-[#1449B8] hover:text-[#1449B8]'
                 }`}
               >
                 {t(preset.label, lang)}
@@ -446,9 +445,9 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
           })}
         </div>
 
-        {/* Auto-detected Risk Dimensions (Interactive Toggles) */}
-        <div className="mt-3.5 flex flex-wrap items-center gap-2 border-t border-white/10 pt-3.5">
-          <span className="text-[11px] font-medium text-zinc-400">
+        {/* Auto-detected Risk Dimensions */}
+        <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#E6EDF6] pt-3.5">
+          <span className="text-[11px] font-medium text-[#7D889B]">
             {lang === 'zh'
               ? '自动识别风险面（可点击微调）：'
               : 'Detected risk dimensions (click to toggle):'}
@@ -461,10 +460,10 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
                 type="button"
                 aria-pressed={isOn}
                 onClick={() => handleToggleRisk(tag)}
-                className={`inline-flex min-h-7 items-center gap-1.5 rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
+                className={`inline-flex min-h-7 items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1449B8] ${
                   isOn
-                    ? 'border-blue-400/50 bg-blue-500/15 text-blue-200'
-                    : 'border-white/10 bg-transparent text-zinc-500 hover:border-white/25 hover:text-zinc-300'
+                    ? 'border-[#1449B8]/35 bg-[#EDF3FC] text-[#1449B8]'
+                    : 'border-[#E6EDF6] bg-white text-[#7D889B] hover:border-[#C8D8EE] hover:text-[#12151C]'
                 }`}
               >
                 <span>{t(RISK_META[tag].label, lang)}</span>
@@ -477,14 +476,14 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
         </div>
       </div>
 
-      {/* Interactive Main Simulator Stage: Controls (Left) + Live Trust Dashboard (Right) */}
+      {/* Main Simulator Stage: Controls (Left) + Live Trust Dashboard (Right) */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         {/* Left Control Console */}
-        <div className="flex flex-col justify-between gap-5 rounded-xl border border-white/10 bg-[#141418] p-5 lg:col-span-5">
+        <div className="flex flex-col justify-between gap-5 rounded-[20px] border border-[#E6EDF6] bg-[#F7FAFF] p-5 lg:col-span-5">
           {/* 01. Promise Stance */}
           <div>
-            <p className="font-mono text-[11px] text-zinc-400">
-              {lang === 'zh' ? '01 · 选择对外承诺口径' : '01 · Messaging Stance'}
+            <p className="font-mono text-[11px] font-bold text-[#D4830A]">
+              {lang === 'zh' ? '01 · 选择对外承诺口径' : '01 · MESSAGING STANCE'}
             </p>
             <div
               role="group"
@@ -499,19 +498,19 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => setPromiseStance(opt.id)}
-                    className={`w-full rounded-lg border p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
+                    className={`w-full rounded-[16px] border p-3.5 text-left transition-all duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1449B8] ${
                       isSelected
-                        ? 'border-white bg-white text-zinc-950'
-                        : 'border-white/10 bg-[#101014] text-zinc-200 hover:border-white/30'
+                        ? 'border-[#12151C] bg-[#12151C] text-white'
+                        : 'border-[#E6EDF6] bg-white text-[#12151C] hover:border-[#C8D8EE]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-semibold">
+                      <span className="text-xs font-bold">
                         {t(opt.label, lang)}
                       </span>
                       <span
                         className={`font-mono text-[11px] ${
-                          isSelected ? 'text-[#1D4ED8] font-medium' : 'text-zinc-500'
+                          isSelected ? 'font-semibold text-[#F0A52B]' : 'text-[#7D889B]'
                         }`}
                       >
                         {t(opt.shortTag, lang)}
@@ -519,7 +518,7 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
                     </div>
                     <p
                       className={`mt-1 text-[11px] leading-snug ${
-                        isSelected ? 'text-zinc-600' : 'text-zinc-400'
+                        isSelected ? 'text-slate-300' : 'text-[#525D70]'
                       }`}
                     >
                       {t(opt.hint, lang)}
@@ -531,17 +530,17 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
           </div>
 
           {/* 02. Model Reliability Slider */}
-          <div className="border-t border-white/10 pt-4">
+          <div className="border-t border-[#E6EDF6] pt-4">
             <div className="flex items-baseline justify-between gap-2">
               <label
                 htmlFor="agent-reliability-slider"
-                className="font-mono text-[11px] text-zinc-400"
+                className="font-mono text-[11px] font-bold text-[#D4830A]"
               >
                 {lang === 'zh'
                   ? '02 · 当前模型首跑真实稳定度'
-                  : '02 · Current Model First-Run Reliability'}
+                  : '02 · MODEL FIRST-RUN RELIABILITY'}
               </label>
-              <span className="font-mono text-sm font-semibold text-white tabular-nums">
+              <span className="font-mono text-sm font-bold text-[#1449B8] tabular-nums">
                 {modelReliability}%
               </span>
             </div>
@@ -553,9 +552,9 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
               step={1}
               value={modelReliability}
               onChange={(e) => setModelReliability(Number(e.target.value))}
-              className="obsidian-range mt-3 w-full"
+              className="gallery-range mt-3 w-full"
             />
-            <div className="mt-1.5 flex justify-between font-mono text-[10px] text-zinc-500 tabular-nums">
+            <div className="mt-1.5 flex justify-between font-mono text-[10px] text-[#7D889B] tabular-nums">
               <span>{lang === 'zh' ? '40% 早期 Demo' : '40% Early Demo'}</span>
               <span>{lang === 'zh' ? '68% 首版常态' : '68% v1 Baseline'}</span>
               <span>{lang === 'zh' ? '95% 理想稳态' : '95% Ideal'}</span>
@@ -563,28 +562,28 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
           </div>
 
           {/* 03. UX Guardrail Toggles */}
-          <div className="border-t border-white/10 pt-4">
-            <p className="font-mono text-[11px] text-zinc-400">
-              {lang === 'zh' ? '03 · 首用产品兜底机制' : '03 · First-Run UX Guardrails'}
+          <div className="border-t border-[#E6EDF6] pt-4">
+            <p className="font-mono text-[11px] font-bold text-[#D4830A]">
+              {lang === 'zh' ? '03 · 首用产品兜底机制' : '03 · FIRST-RUN UX GUARDRAILS'}
             </p>
             <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1">
               <button
                 type="button"
                 aria-pressed={hasApprovalGate}
                 onClick={() => setHasApprovalGate((prev) => !prev)}
-                className={`flex min-h-10 items-center justify-between gap-3 rounded-lg border px-3 py-2 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
+                className={`flex min-h-10 items-center justify-between gap-3 rounded-xl border px-3.5 py-2 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1449B8] ${
                   hasApprovalGate
-                    ? 'border-blue-400/50 bg-blue-500/12 text-white'
-                    : 'border-white/10 bg-[#101014] text-zinc-400 hover:border-white/25'
+                    ? 'border-[#1449B8]/35 bg-[#EDF3FC] text-[#12151C]'
+                    : 'border-[#E6EDF6] bg-white text-[#7D889B] hover:border-[#C8D8EE]'
                 }`}
               >
-                <span className="inline-flex items-center gap-2 font-medium">
-                  <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-blue-400" aria-hidden="true" />
+                <span className="inline-flex items-center gap-2 font-semibold">
+                  <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#1449B8]" aria-hidden="true" />
                   <span>
                     {lang === 'zh' ? '关键动作前人工确认闸门' : 'Human Approval Gate'}
                   </span>
                 </span>
-                <span className="font-mono text-[11px] font-semibold shrink-0">
+                <span className="font-mono text-[11px] font-bold text-[#1449B8] shrink-0">
                   {hasApprovalGate
                     ? lang === 'zh'
                       ? '已开启'
@@ -599,19 +598,19 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
                 type="button"
                 aria-pressed={hasSourceCitations}
                 onClick={() => setHasSourceCitations((prev) => !prev)}
-                className={`flex min-h-10 items-center justify-between gap-3 rounded-lg border px-3 py-2 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
+                className={`flex min-h-10 items-center justify-between gap-3 rounded-xl border px-3.5 py-2 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1449B8] ${
                   hasSourceCitations
-                    ? 'border-blue-400/50 bg-blue-500/12 text-white'
-                    : 'border-white/10 bg-[#101014] text-zinc-400 hover:border-white/25'
+                    ? 'border-[#1449B8]/35 bg-[#EDF3FC] text-[#12151C]'
+                    : 'border-[#E6EDF6] bg-white text-[#7D889B] hover:border-[#C8D8EE]'
                 }`}
               >
-                <span className="inline-flex items-center gap-2 font-medium">
-                  <Sparkles className="h-3.5 w-3.5 shrink-0 text-blue-400" aria-hidden="true" />
+                <span className="inline-flex items-center gap-2 font-semibold">
+                  <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#1449B8]" aria-hidden="true" />
                   <span>
                     {lang === 'zh' ? '结果附原文溯源 + 一键回退' : 'Source Links + 1-Tap Undo'}
                   </span>
                 </span>
-                <span className="font-mono text-[11px] font-semibold shrink-0">
+                <span className="font-mono text-[11px] font-bold text-[#1449B8] shrink-0">
                   {hasSourceCitations
                     ? lang === 'zh'
                       ? '已开启'
@@ -629,45 +628,45 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
         <div
           data-testid="agent-sim-output"
           data-verdict={sim.verdictKey}
-          className="flex flex-col justify-between gap-5 rounded-xl border border-white/10 bg-[#141418] p-5 lg:col-span-7"
+          className="flex flex-col justify-between gap-5 rounded-[20px] border border-[#E6EDF6] bg-white p-5 lg:col-span-7"
         >
           {/* Dynamic Verdict Banner */}
-          <div className={`rounded-xl border p-4 transition-colors ${verdictConfig.borderClass}`}>
+          <div className={`rounded-[16px] border p-4 transition-colors ${verdictConfig.borderClass}`}>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className={`inline-flex items-center gap-2 text-xs font-semibold ${verdictConfig.textClass}`}>
+              <div className={`inline-flex items-center gap-2 text-xs font-bold ${verdictConfig.textClass}`}>
                 <VerdictIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{verdictConfig.badge}</span>
               </div>
               <div className="flex items-baseline gap-1.5 font-mono text-xs tabular-nums">
-                <span className="text-zinc-400">
+                <span className="text-[#7D889B]">
                   {lang === 'zh' ? '预期落差' : 'Expectation Gap'}
                 </span>
-                <span className={`font-semibold ${verdictConfig.textClass}`}>
+                <span className={`font-bold ${verdictConfig.textClass}`}>
                   {formattedGap}
                 </span>
               </div>
             </div>
-            <p className="mt-2 text-xs leading-relaxed text-zinc-200">
+            <p className="mt-2 text-xs leading-[1.7] text-[#12151C]">
               {verdictConfig.diagnosis}
             </p>
           </div>
 
           {/* 3 Live Outcome Gauges */}
-          <div className="space-y-3.5">
+          <div className="space-y-4">
             <div>
               <div className="flex items-baseline justify-between gap-2 text-xs">
-                <span className="text-zinc-300">
+                <span className="text-[#525D70]">
                   {lang === 'zh'
                     ? '落地页点击吸引力（初期流量钩子）'
                     : 'Landing-Page Click Appeal (Initial Hook)'}
                 </span>
-                <span className="font-mono font-semibold text-zinc-100 tabular-nums">
+                <span className="font-mono font-bold text-[#12151C] tabular-nums">
                   {sim.clickAppeal}%
                 </span>
               </div>
-              <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-white/10">
+              <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#EDF3FC]">
                 <div
-                  className="h-full bg-zinc-400 transition-all duration-300"
+                  className="h-full bg-[#7D889B] transition-all duration-240 ease-[cubic-bezier(0.16,1,0.3,1)]"
                   style={{ width: `${sim.clickAppeal}%` }}
                 />
               </div>
@@ -675,18 +674,18 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
 
             <div>
               <div className="flex items-baseline justify-between gap-2 text-xs">
-                <span className="font-medium text-white">
+                <span className="font-bold text-[#12151C]">
                   {lang === 'zh'
                     ? '新用户首次预期满意度（首用信任兑现）'
                     : 'First-Run Expectation Satisfaction'}
                 </span>
-                <span className={`font-mono text-sm font-semibold tabular-nums ${verdictConfig.textClass}`}>
+                <span className={`font-mono text-sm font-bold tabular-nums ${verdictConfig.textClass}`}>
                   {sim.firstRunSatisfaction}%
                 </span>
               </div>
-              <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-white/10">
+              <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#EDF3FC]">
                 <div
-                  className={`h-full transition-all duration-300 ${verdictConfig.barClass}`}
+                  className={`h-full transition-all duration-240 ease-[cubic-bezier(0.16,1,0.3,1)] ${verdictConfig.barClass}`}
                   style={{ width: `${sim.firstRunSatisfaction}%` }}
                 />
               </div>
@@ -694,52 +693,52 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
 
             <div>
               <div className="flex items-baseline justify-between gap-2 text-xs">
-                <span className="font-medium text-blue-300">
+                <span className="font-bold text-[#1449B8]">
                   {lang === 'zh'
                     ? '7 日持续委派留存预期（愿交出下一次任务）'
                     : 'Projected Day-7 Delegation Retention'}
                 </span>
-                <span className="font-mono text-sm font-semibold text-blue-300 tabular-nums">
+                <span className="font-mono text-sm font-bold text-[#1449B8] tabular-nums">
                   {sim.day7Retention}%
                 </span>
               </div>
-              <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-white/10">
+              <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#EDF3FC]">
                 <div
-                  className="h-full bg-blue-500 transition-all duration-300"
+                  className="h-full bg-[#1449B8] transition-all duration-240 ease-[cubic-bezier(0.16,1,0.3,1)]"
                   style={{ width: `${sim.day7Retention}%` }}
                 />
               </div>
             </div>
           </div>
 
-          {/* Live Copy Comparison tailored to current task */}
-          <div className="grid grid-cols-1 gap-3 border-t border-white/10 pt-4 sm:grid-cols-2">
-            <div className="rounded-lg border border-white/10 bg-[#0E0E12] p-3.5">
+          {/* Live Copy Comparison */}
+          <div className="grid grid-cols-1 gap-3 border-t border-[#E6EDF6] pt-4 sm:grid-cols-2">
+            <div className="rounded-[16px] border border-[#E6EDF6] bg-[#F7FAFF] p-4">
               <p
-                className={`text-[11px] font-semibold ${
+                className={`text-[11px] font-bold ${
                   promiseStance === 'overpromise'
-                    ? 'text-rose-400'
+                    ? 'text-rose-600'
                     : promiseStance === 'vague'
-                      ? 'text-amber-300'
-                      : 'text-blue-300'
+                      ? 'text-[#D4830A]'
+                      : 'text-[#1449B8]'
                 }`}
               >
                 {lang === 'zh'
                   ? `当前所选口径 · ${t(STANCE_OPTIONS.find((o) => o.id === promiseStance)!.label, lang)}`
                   : `Active Claim · ${t(STANCE_OPTIONS.find((o) => o.id === promiseStance)!.label, lang)}`}
               </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-zinc-300">
+              <p className="mt-1.5 text-xs leading-[1.7] text-[#525D70]">
                 {activeClaimCopy}
               </p>
             </div>
 
-            <div className="rounded-lg border border-emerald-400/30 bg-[#101C18] p-3.5">
-              <p className="text-[11px] font-semibold text-emerald-400">
+            <div className="rounded-[16px] border border-[#C8D8EE] bg-[#EDF3FC] p-4">
+              <p className="text-[11px] font-bold text-[#1449B8]">
                 {lang === 'zh'
                   ? '建议上线口径 · 守住信任底线'
                   : 'Recommended Launch Copy · Trust-Safe'}
               </p>
-              <p className="mt-1.5 text-xs font-medium leading-relaxed text-white">
+              <p className="mt-1.5 text-xs font-medium leading-[1.7] text-[#12151C]">
                 {recommendedRestrainedCopy}
               </p>
             </div>
@@ -747,7 +746,7 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
         </div>
       </div>
 
-      {/* Bottom 3-Lens Deep Dive (Syncs with preset or custom risk detection) */}
+      {/* Bottom 3-Lens Deep Dive */}
       <div className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           {(
@@ -771,10 +770,10 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
               type="button"
               aria-pressed={agentLens === lens.id}
               onClick={() => setAgentLens(lens.id)}
-              className={`min-h-8 rounded-lg border px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
+              className={`min-h-8 rounded-full border px-4 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1449B8] ${
                 agentLens === lens.id
-                  ? 'border-white bg-white text-zinc-950'
-                  : 'border-white/15 bg-white/[0.03] text-zinc-300 hover:border-white/35 hover:text-white'
+                  ? 'border-[#12151C] bg-[#12151C] text-white'
+                  : 'border-[#DCE6F5] bg-[#F7FAFF] text-[#525D70] hover:border-[#1449B8] hover:text-[#1449B8]'
               }`}
             >
               {lens.label}
@@ -784,19 +783,19 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
 
         {agentLens === 'boundary' && (
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-            <div className="rounded-xl border border-white/10 bg-[#141418] p-4 sm:p-5">
-              <p className="text-xs font-semibold text-zinc-400">
+            <div className="rounded-[18px] border border-[#E6EDF6] bg-[#F7FAFF] p-5">
+              <p className="text-xs font-bold text-[#7D889B]">
                 {lang === 'zh' ? '能演示（Demo 理想环境）' : 'Can Demo (Ideal Conditions)'}
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-300">
+              <p className="mt-2 text-sm leading-[1.74] text-[#525D70]">
                 {dynamicCanDemo}
               </p>
             </div>
-            <div className="rounded-xl border border-blue-400/35 bg-[#131926] p-4 sm:p-5">
-              <p className="text-xs font-semibold text-blue-400">
+            <div className="rounded-[18px] border border-[#C8D8EE] bg-[#EDF3FC] p-5">
+              <p className="text-xs font-bold text-[#1449B8]">
                 {lang === 'zh' ? '能承诺（对外可稳定兑现）' : 'Can Promise (Reliable Public Claim)'}
               </p>
-              <p className="mt-2 text-sm font-medium leading-relaxed text-white">
+              <p className="mt-2 text-sm font-medium leading-[1.74] text-[#12151C]">
                 {dynamicCanPromise}
               </p>
             </div>
@@ -804,16 +803,16 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
         )}
 
         {agentLens === 'failure' && (
-          <div className="rounded-xl border border-white/10 bg-[#141418] p-4 sm:p-5">
-            <p className="text-xs font-semibold text-white">
+          <div className="rounded-[18px] border border-[#E6EDF6] bg-[#F7FAFF] p-5">
+            <p className="text-xs font-bold text-[#12151C]">
               {lang === 'zh'
                 ? '当前任务最容易触发“首用翻车”的高发断点'
                 : 'Highest-Risk First-Run Failure Modes for This Task'}
             </p>
-            <ul className="mt-3 space-y-2.5 text-xs leading-relaxed text-zinc-300">
+            <ul className="mt-3 space-y-2.5 text-xs leading-[1.72] text-[#525D70]">
               {dynamicFailures.map((line, i) => (
                 <li key={line} className="flex gap-2.5">
-                  <span className="font-mono text-[11px] font-semibold text-rose-400 tabular-nums">
+                  <span className="font-mono text-[11px] font-bold text-[#D4830A] tabular-nums">
                     0{i + 1}.
                   </span>
                   <span>{line}</span>
@@ -824,16 +823,16 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
         )}
 
         {agentLens === 'activation' && (
-          <div className="rounded-xl border border-white/10 bg-[#141418] p-4 sm:p-5">
-            <p className="text-xs font-semibold text-white">
+          <div className="rounded-[18px] border border-[#E6EDF6] bg-[#F7FAFF] p-5">
+            <p className="text-xs font-bold text-[#12151C]">
               {lang === 'zh'
                 ? '围绕「新用户首次使用成功率」的落地页与产品配合建议'
                 : 'Landing Page & Onboarding Checklist for First-Task Success'}
             </p>
-            <ol className="mt-3 space-y-2.5 text-xs leading-relaxed text-zinc-300">
+            <ol className="mt-3 space-y-2.5 text-xs leading-[1.72] text-[#525D70]">
               {dynamicChecklist.map((step, i) => (
                 <li key={step} className="flex gap-2.5">
-                  <span className="font-mono text-[11px] font-semibold text-blue-400 tabular-nums">
+                  <span className="font-mono text-[11px] font-bold text-[#1449B8] tabular-nums">
                     0{i + 1}.
                   </span>
                   <span>{step}</span>
@@ -851,8 +850,8 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
           en: 'Move Promise-Boundary Audits into Pre-Launch Reviews Instead of Post-Launch Damage Control',
         }}
         detail={{
-          zh: '面向阶跃星辰 Personal Agent，每次发版前与产研对齐当前稳定度、高风险动作与兜底节点，把「能演示」和「能承诺」拆清，直接保护首用口碑与 7 日持续委派留存。',
-          en: 'For StepFun Personal Agent launches, aligning real reliability, risk points, and UX gates before shipping keeps claims honest and directly protects Day-7 delegation retention.',
+          zh: '面向 AI Personal Agent 每次发版，提前与产研对齐当前稳定度、高风险动作与兜底节点，把「能演示」和「能承诺」拆清，直接保护首用口碑与 7 日持续委派留存。',
+          en: 'For every AI Personal Agent release, aligning real reliability, risk points, and UX gates before shipping keeps claims honest and directly protects Day-7 delegation retention.',
         }}
       />
     </div>

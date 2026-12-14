@@ -62,22 +62,22 @@ export function PricingSandboxProto({ lang }: PricingSandboxProtoProps) {
     aggressive: {
       zh: '击穿价优胜区（显著低于 ¥149 竞品且保持健康毛利）',
       en: 'Penetration Sweet Spot (Well below ¥149 rival with healthy margin)',
-      tone: 'text-emerald-400',
+      tone: 'text-[#1449B8]',
     },
     balanced: {
       zh: '稳健平衡区间（兼顾价格竞争力与生态链净利）',
       en: 'Balanced Commercial Band (Competitive price & sustainable margin)',
-      tone: 'text-zinc-100',
+      tone: 'text-[#12151C]',
     },
     premium: {
       zh: '溢价区间（高于 ¥149 锚点，需强差异化场景支撑转化）',
       en: 'Premium Tier (Above ¥149 benchmark—requires clear feature edge)',
-      tone: 'text-amber-400',
+      tone: 'text-[#D4830A]',
     },
     negative: {
       zh: '亏损红线预警（扣除平台扣点与 BOM 后单台净利为负）',
       en: 'Margin Alert (Negative unit margin after platform fee & BOM)',
-      tone: 'text-rose-400',
+      tone: 'text-rose-600',
     },
   };
 
@@ -91,14 +91,14 @@ export function PricingSandboxProto({ lang }: PricingSandboxProtoProps) {
       aria-labelledby="tab-pricing"
       className="space-y-6"
     >
-      <div className="flex flex-col gap-2 border-b border-white/10 pb-5 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-2 border-b border-[#E6EDF6] pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-medium text-blue-400">
+          <p className="font-mono text-xs font-semibold text-[#1449B8]">
             {lang === 'zh'
               ? '源自米家智能宠物饮水机 2 · 4 维定价与毛利框架'
-              : 'Grounded in Mijia Smart Pet Fountain 2 · 4-Factor Pricing Framework'}
+              : 'GROUNDED IN MIJIA SMART PET FOUNTAIN 2 · 4-FACTOR PRICING MODEL'}
           </p>
-          <h3 className="mt-1 text-lg font-semibold text-white">
+          <h3 className="mt-1 text-lg font-extrabold tracking-[-0.02em] text-[#12151C] sm:text-xl">
             {lang === 'zh'
               ? '红海众筹定价、平台扣点与成本结构沙盘'
               : 'Red-Ocean Pricing, Platform Commission & Cost Structure Sandbox'}
@@ -111,13 +111,12 @@ export function PricingSandboxProto({ lang }: PricingSandboxProtoProps) {
             setCrowdfundingPrice(129);
             setCommissionRate(0.2);
           }}
-          className="self-start rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-zinc-200 whitespace-nowrap transition-colors hover:border-white/40 hover:bg-white/[0.1] hover:text-white sm:self-auto"
+          className="self-start rounded-full border border-[#DCE6F5] bg-white px-4 py-1.5 text-xs font-semibold text-[#525D70] whitespace-nowrap transition-colors hover:border-[#1449B8] hover:text-[#1449B8] active:scale-95 sm:self-auto"
         >
           {lang === 'zh' ? '恢复 ¥129 黄金测算点' : 'Reset to ¥129 Benchmark'}
         </button>
       </div>
 
-      {/* Context / Challenge / Solution 3-Column Brief */}
       <ProtoBriefStrip
         lang={lang}
         columns={[
@@ -148,15 +147,15 @@ export function PricingSandboxProto({ lang }: PricingSandboxProtoProps) {
         ]}
       />
 
-      {/* 3-Column Horizontal Controls Deck (with tactile -/+ steppers) */}
-      <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 lg:grid-cols-3">
+      {/* 3-Column Controls Deck */}
+      <div className="grid grid-cols-1 gap-px overflow-hidden rounded-[20px] border border-[#E6EDF6] bg-[#E6EDF6] lg:grid-cols-3">
         {/* Control 1: BOM Cost */}
-        <div className="bg-[#141418] p-5">
+        <div className="bg-[#F7FAFF] p-5">
           <div className="flex items-center justify-between gap-2">
-            <label htmlFor="bom-slider" className="text-xs font-semibold text-zinc-200">
+            <label htmlFor="bom-slider" className="text-xs font-bold text-[#12151C]">
               {lang === 'zh' ? '1. 零部件制造成本 (BOM)' : '1. Unit BOM Cost'}
             </label>
-            <span className="font-mono text-base font-semibold text-white tabular-nums">
+            <span className="font-mono text-base font-bold text-[#12151C] tabular-nums">
               ¥{bomCost}
             </span>
           </div>
@@ -165,7 +164,7 @@ export function PricingSandboxProto({ lang }: PricingSandboxProtoProps) {
               type="button"
               aria-label={lang === 'zh' ? '降低 BOM 成本 1 元' : 'Decrease BOM cost by 1'}
               onClick={() => clampBom(bomCost - 1)}
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/15 bg-[#0C0C0F] font-mono text-sm font-medium text-zinc-200 transition-colors hover:border-white/40 hover:text-white"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#DCE6F5] bg-white font-mono text-sm font-semibold text-[#12151C] transition-colors hover:border-[#1449B8] hover:text-[#1449B8] active:scale-95"
             >
               -
             </button>
@@ -177,18 +176,18 @@ export function PricingSandboxProto({ lang }: PricingSandboxProtoProps) {
               step={1}
               value={bomCost}
               onChange={(e) => setBomCost(Number(e.target.value))}
-              className="obsidian-range w-full"
+              className="gallery-range w-full"
             />
             <button
               type="button"
               aria-label={lang === 'zh' ? '增加 BOM 成本 1 元' : 'Increase BOM cost by 1'}
               onClick={() => clampBom(bomCost + 1)}
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/15 bg-[#0C0C0F] font-mono text-sm font-medium text-zinc-200 transition-colors hover:border-white/40 hover:text-white"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#DCE6F5] bg-white font-mono text-sm font-semibold text-[#12151C] transition-colors hover:border-[#1449B8] hover:text-[#1449B8] active:scale-95"
             >
               +
             </button>
           </div>
-          <p className="mt-2.5 text-[11px] text-zinc-400">
+          <p className="mt-2.5 text-[11px] text-[#7D889B]">
             {lang === 'zh'
               ? '模拟无线低电压水泵、滤芯与包材工艺成本（¥45–¥95）'
               : 'Simulated wireless pump, filter & packaging cost (¥45–¥95)'}
@@ -196,12 +195,12 @@ export function PricingSandboxProto({ lang }: PricingSandboxProtoProps) {
         </div>
 
         {/* Control 2: Target Launch Price */}
-        <div className="bg-[#141418] p-5">
+        <div className="bg-[#F7FAFF] p-5">
           <div className="flex items-center justify-between gap-2">
-            <label htmlFor="price-slider" className="text-xs font-semibold text-zinc-200">
+            <label htmlFor="price-slider" className="text-xs font-bold text-[#12151C]">
               {lang === 'zh' ? '2. 拟定众筹零售价' : '2. Target Launch Price'}
             </label>
-            <span className="font-mono text-base font-semibold text-blue-400 tabular-nums">
+            <span className="font-mono text-base font-bold text-[#1449B8] tabular-nums">
               ¥{crowdfundingPrice}
             </span>
           </div>
@@ -210,7 +209,7 @@ export function PricingSandboxProto({ lang }: PricingSandboxProtoProps) {
               type="button"
               aria-label={lang === 'zh' ? '降低零售价 1 元' : 'Decrease launch price by 1'}
               onClick={() => clampPrice(crowdfundingPrice - 1)}
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/15 bg-[#0C0C0F] font-mono text-sm font-medium text-zinc-200 transition-colors hover:border-white/40 hover:text-white"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#DCE6F5] bg-white font-mono text-sm font-semibold text-[#12151C] transition-colors hover:border-[#1449B8] hover:text-[#1449B8] active:scale-95"
             >
               -
             </button>
@@ -222,18 +221,18 @@ export function PricingSandboxProto({ lang }: PricingSandboxProtoProps) {
               step={1}
               value={crowdfundingPrice}
               onChange={(e) => setCrowdfundingPrice(Number(e.target.value))}
-              className="obsidian-range w-full"
+              className="gallery-range w-full"
             />
             <button
               type="button"
               aria-label={lang === 'zh' ? '提高零售价 1 元' : 'Increase launch price by 1'}
               onClick={() => clampPrice(crowdfundingPrice + 1)}
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/15 bg-[#0C0C0F] font-mono text-sm font-medium text-zinc-200 transition-colors hover:border-white/40 hover:text-white"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#DCE6F5] bg-white font-mono text-sm font-semibold text-[#12151C] transition-colors hover:border-[#1449B8] hover:text-[#1449B8] active:scale-95"
             >
               +
             </button>
           </div>
-          <p className="mt-2.5 text-[11px] text-zinc-400">
+          <p className="mt-2.5 text-[11px] text-[#7D889B]">
             {lang === 'zh'
               ? '行业主流竞品常规定价锚点：¥149（拖动验证价格弹性）'
               : 'Category rival anchor: ¥149 (drag to test price elasticity)'}
@@ -241,33 +240,33 @@ export function PricingSandboxProto({ lang }: PricingSandboxProtoProps) {
         </div>
 
         {/* Control 3: Platform Commission */}
-        <div className="bg-[#141418] p-5">
+        <div className="bg-[#F7FAFF] p-5">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-xs font-semibold text-zinc-200">
+            <p className="text-xs font-bold text-[#12151C]">
               {lang === 'zh' ? '3. 平台服务分成比例' : '3. Platform Commission'}
             </p>
-            <span className="font-mono text-base font-semibold text-white tabular-nums">
+            <span className="font-mono text-base font-bold text-[#12151C] tabular-nums">
               {Math.round(commissionRate * 100)}%
             </span>
           </div>
-          <div className="mt-3 grid grid-cols-3 gap-1 rounded-lg border border-white/10 bg-[#0C0C0F] p-1">
+          <div className="mt-3 grid grid-cols-3 gap-1 rounded-full border border-[#DCE6F5] bg-white p-1">
             {[0.15, 0.2, 0.25].map((rate) => (
               <button
                 key={rate}
                 type="button"
                 aria-pressed={commissionRate === rate}
                 onClick={() => setCommissionRate(rate)}
-                className={`min-h-8 rounded-md font-mono text-xs font-medium tabular-nums whitespace-nowrap transition-colors ${
+                className={`min-h-8 rounded-full font-mono text-xs font-semibold tabular-nums whitespace-nowrap transition-colors ${
                   commissionRate === rate
-                    ? 'bg-white text-zinc-950'
-                    : 'text-zinc-400 hover:text-white'
+                    ? 'bg-[#12151C] text-white'
+                    : 'text-[#525D70] hover:text-[#12151C]'
                 }`}
               >
                 {Math.round(rate * 100)}%
               </button>
             ))}
           </div>
-          <p className="mt-2.5 text-[11px] text-zinc-400">
+          <p className="mt-2.5 text-[11px] text-[#7D889B]">
             {lang === 'zh'
               ? '模拟平台基础流转与生态渠道扣点比例'
               : 'Simulated platform fulfillment & channel commission tier'}
@@ -275,37 +274,37 @@ export function PricingSandboxProto({ lang }: PricingSandboxProtoProps) {
         </div>
       </div>
 
-      {/* Live Output Panel: Cost Waterfall Bar + 4 KPI Cards */}
-      <div className="rounded-xl border border-white/10 bg-[#141418] p-6">
+      {/* Live Output Panel: Cost Waterfall Bar + 4 KPI Tiles */}
+      <div className="rounded-[20px] border border-[#E6EDF6] bg-white p-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
           <div>
-            <p className="text-xs font-medium text-zinc-400">
+            <p className="text-xs font-semibold text-[#7D889B]">
               {lang === 'zh' ? '实时定价诊断结论' : 'Live Commercial Assessment'}
             </p>
-            <p className={`mt-1 text-sm font-semibold ${verdictCopy[pricing.verdictKey].tone}`}>
+            <p className={`mt-1 text-sm font-bold ${verdictCopy[pricing.verdictKey].tone}`}>
               {t(verdictCopy[pricing.verdictKey], lang)}
             </p>
           </div>
-          <p className="text-[11px] text-zinc-500">
+          <p className="text-[11px] text-[#7D889B]">
             {lang === 'zh' ? '脱敏模拟推演 · 非保密实际财报数据' : 'Anonymized simulation model'}
           </p>
         </div>
 
         {/* Visual Stacked Price Breakdown Bar */}
         <div className="mt-5">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-300">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#525D70]">
             <span className="flex items-center gap-1.5 font-mono tabular-nums">
-              <span className="h-2 w-2 rounded-xs bg-zinc-200" />
+              <span className="h-2.5 w-2.5 rounded-xs bg-[#12151C]" />
               {lang === 'zh' ? `BOM 占比 ${pricing.bomSharePct}%` : `BOM ${pricing.bomSharePct}%`}
             </span>
             <span className="flex items-center gap-1.5 font-mono tabular-nums">
-              <span className="h-2 w-2 rounded-xs bg-zinc-500" />
+              <span className="h-2.5 w-2.5 rounded-xs bg-[#94A3B8]" />
               {lang === 'zh' ? `平台扣点 ${pricing.feeSharePct}%` : `Platform Fee ${pricing.feeSharePct}%`}
             </span>
             <span className="flex items-center gap-1.5 font-mono tabular-nums">
               <span
-                className={`h-2 w-2 rounded-xs ${
-                  pricing.unitMargin <= 0 ? 'bg-rose-500' : 'bg-blue-500'
+                className={`h-2.5 w-2.5 rounded-xs ${
+                  pricing.unitMargin <= 0 ? 'bg-rose-600' : 'bg-[#1449B8]'
                 }`}
               />
               {lang === 'zh' ? `生态链毛利 ${pricing.marginSharePct}%` : `Net Margin ${pricing.marginSharePct}%`}
@@ -313,85 +312,85 @@ export function PricingSandboxProto({ lang }: PricingSandboxProtoProps) {
           </div>
           <div
             aria-hidden="true"
-            className="mt-2 flex h-3 w-full overflow-hidden rounded-full bg-white/10"
+            className="mt-2 flex h-3 w-full overflow-hidden rounded-full bg-[#EDF3FC]"
           >
             <div
-              className="h-full bg-zinc-200 transition-all duration-200"
+              className="h-full bg-[#12151C] transition-all duration-220"
               style={{ width: `${pricing.bomSharePct}%` }}
             />
             <div
-              className="h-full bg-zinc-500 transition-all duration-200"
+              className="h-full bg-[#94A3B8] transition-all duration-220"
               style={{ width: `${pricing.feeSharePct}%` }}
             />
             <div
-              className="h-full bg-blue-500 transition-all duration-200"
+              className="h-full bg-[#1449B8] transition-all duration-220"
               style={{ width: `${pricing.marginSharePct}%` }}
             />
           </div>
         </div>
 
-        {/* 4 Metric Tiles (Hairline Architectural Grid) */}
-        <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 lg:grid-cols-4">
-          <div className="bg-[#0E0E12] p-4">
-            <p className="text-xs text-zinc-400">
+        {/* 4 Metric Tiles */}
+        <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-[18px] border border-[#E6EDF6] bg-[#E6EDF6] lg:grid-cols-4">
+          <div className="bg-[#F7FAFF] p-4">
+            <p className="text-xs text-[#525D70]">
               {lang === 'zh' ? '对比 ¥149 竞品价差' : 'Delta vs. ¥149 Rival'}
             </p>
-            <p className="mt-1.5 font-mono text-2xl font-semibold text-white tabular-nums">
+            <p className="mt-1.5 font-mono text-2xl font-bold text-[#1449B8] tabular-nums">
               {pricing.deltaPctVsCompetitor > 0
                 ? `+${pricing.deltaPctVsCompetitor}%`
                 : `${pricing.deltaPctVsCompetitor}%`}
             </p>
-            <p className="mt-1 font-mono text-xs text-zinc-500 tabular-nums">
+            <p className="mt-1 font-mono text-xs text-[#7D889B] tabular-nums">
               {pricing.deltaVsCompetitor > 0
                 ? `+¥${pricing.deltaVsCompetitor}`
                 : `¥${pricing.deltaVsCompetitor}`}
             </p>
           </div>
 
-          <div className="bg-[#0E0E12] p-4">
-            <p className="text-xs text-zinc-400">
+          <div className="bg-[#F7FAFF] p-4">
+            <p className="text-xs text-[#525D70]">
               {lang === 'zh' ? '平台单台扣点' : 'Platform Fee / Unit'}
             </p>
-            <p className="mt-1.5 font-mono text-2xl font-semibold text-white tabular-nums">
+            <p className="mt-1.5 font-mono text-2xl font-bold text-[#12151C] tabular-nums">
               ¥{pricing.platformFee.toFixed(1)}
             </p>
-            <p className="mt-1 text-xs text-zinc-500">
+            <p className="mt-1 text-xs text-[#7D889B]">
               {lang === 'zh' ? '渠道基础流转费' : 'Channel cut per unit'}
             </p>
           </div>
 
-          <div className="bg-[#0E0E12] p-4">
-            <p className="text-xs text-zinc-400">
+          <div className="bg-[#F7FAFF] p-4">
+            <p className="text-xs text-[#525D70]">
               {lang === 'zh' ? '生态链单台净利' : 'Ecosystem Unit Margin'}
             </p>
             <p
-              className={`mt-1.5 font-mono text-2xl font-semibold tabular-nums ${
-                pricing.unitMargin <= 0 ? 'text-rose-400' : 'text-white'
+              className={`mt-1.5 font-mono text-2xl font-bold tabular-nums ${
+                pricing.unitMargin <= 0 ? 'text-rose-600' : 'text-[#12151C]'
               }`}
             >
               ¥{pricing.unitMargin.toFixed(1)}
             </p>
-            <p className="mt-1 text-xs text-zinc-500">
+            <p className="mt-1 text-xs text-[#7D889B]">
               {lang === 'zh' ? '扣除 BOM 与平台分成' : 'After BOM & channel cut'}
             </p>
           </div>
 
-          <div className="bg-[#0E0E12] p-4">
-            <p className="text-xs text-zinc-400">
+          <div className="bg-[#F7FAFF] p-4">
+            <p className="text-xs text-[#525D70]">
               {lang === 'zh' ? '综合硬件毛利率' : 'Hardware Gross Margin'}
             </p>
             <p
-              className={`mt-1.5 font-mono text-2xl font-semibold tabular-nums ${
+              className={`mt-1.5 font-mono text-2xl font-bold tabular-nums ${
                 pricing.grossMarginPct < 20
-                  ? 'text-rose-400'
+                  ? 'text-rose-600'
                   : pricing.grossMarginPct >= 28
-                    ? 'text-emerald-400'
-                    : 'text-white'
+                    ? 'text-[#1449B8]'
+                    : 'text-[#12151C]'
               }`}
             >
               {pricing.grossMarginPct}%
             </p>
-            <p className="mt-1 text-xs text-zinc-500">
+            <p className="mt-1 text-xs text-[#7D889B]">
               {lang === 'zh' ? '单台净利 / 零售价' : 'Unit margin / retail price'}
             </p>
           </div>
@@ -399,17 +398,17 @@ export function PricingSandboxProto({ lang }: PricingSandboxProtoProps) {
       </div>
 
       {/* 4-Stage 8-Week Launch Roadmap */}
-      <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-px overflow-hidden rounded-[20px] border border-[#E6EDF6] bg-[#E6EDF6] sm:grid-cols-2 lg:grid-cols-4">
         {FOUNTAIN_ROADMAP.map((step) => (
-          <div key={step.stage} className="bg-[#141418] p-4">
-            <div className="flex items-center justify-between font-mono text-[11px] text-zinc-500">
-              <span className="font-medium text-blue-400">{step.stage}</span>
+          <div key={step.stage} className="bg-[#F7FAFF] p-4.5">
+            <div className="flex items-center justify-between font-mono text-[11px] text-[#7D889B]">
+              <span className="font-bold text-[#D4830A]">{step.stage}</span>
               <span>{step.weeks}</span>
             </div>
-            <p className="mt-1.5 text-sm font-semibold text-white">
+            <p className="mt-1.5 text-sm font-bold text-[#12151C]">
               {t(step.title, lang)}
             </p>
-            <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+            <p className="mt-1 text-xs leading-[1.68] text-[#525D70]">
               {t(step.detail, lang)}
             </p>
           </div>
