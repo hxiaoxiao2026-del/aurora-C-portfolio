@@ -48,8 +48,8 @@ export function AgentTransferBar({ lang, headline, detail }: AgentTransferBarPro
       <div className="min-w-0">
         <p className="font-mono text-[11px] font-bold tracking-[0.04em] text-[#1449B8]">
           {lang === 'zh'
-            ? '能力迁移 · AI PERSONAL AGENT 产品营销应用'
-            : 'TRANSFERABILITY · AI PERSONAL AGENT PRODUCT MARKETING'}
+            ? '能力迁移 · 大模型产品营销应用'
+            : 'TRANSFERABILITY · LLM PRODUCT MARKETING'}
         </p>
         <p className="mt-1 text-sm font-bold text-[#12151C]">
           {t(headline, lang)}

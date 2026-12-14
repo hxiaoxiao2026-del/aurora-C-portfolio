@@ -283,7 +283,7 @@ export function detectAgentTaskRisks(
 }
 
 /**
- * Deterministic Personal Agent Product Marketing simulator.
+ * Deterministic LLM Product Marketing simulator.
  * Models the real tension between landing-page click appeal vs. first-run
  * expectation satisfaction and Day-7 delegation retention under different
  * messaging stances, model reliability levels, and UX guardrails.

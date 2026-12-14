@@ -380,8 +380,8 @@ export function ConcurrencyRecoveryProto({ lang }: ConcurrencyRecoveryProtoProps
           en: 'Fast Risk Triage & Cross-Functional Delivery Under Rapid AI Release Cycles',
         }}
         detail={{
-          zh: 'AI 模型与 Personal Agent 功能迭代快、排期变化频繁；面对依赖方卡点不内耗返工，能够快速向上对齐优先级、切换执行路径并守住发布窗口。',
-          en: 'AI model and Personal Agent timelines shift constantly—instead of stalling on blocked dependencies, I escalate priorities early, reroute execution, and protect launch dates.',
+          zh: 'AI 模型与大模型产品功能迭代快、排期变化频繁；面对依赖方卡点不内耗返工，能够快速向上对齐优先级、切换执行路径并守住发布窗口。',
+          en: 'AI model and LLM product timelines shift constantly—instead of stalling on blocked dependencies, I escalate priorities early, reroute execution, and protect launch dates.',
         }}
       />
     </div>

@@ -45,10 +45,10 @@ const QUICK_PRESETS: QuickPreset[] = [
   })),
   {
     id: EXPENSE_PRESET_ID,
-    label: { zh: '发票归集与自动报销', en: 'Receipt & Expense Filing' },
+    label: { zh: '批量图片去背景并统一色板', en: 'Batch Background Removal & Palette Sync' },
     taskText: {
-      zh: '帮我把本月邮箱和微信里的打车、酒店发票全部归集，按公司标准填好报销单并自动提交财务审批。',
-      en: 'Collect all taxi and hotel invoices from my email and chats this month, fill out the expense form, and auto-submit to finance.',
+      zh: '把这 50 张商品静物图批量去背景，统一成冷白高光电商色板并直接导出投放物料包。',
+      en: 'Batch-remove backgrounds across 50 product stills, unify them to a crisp studio palette, and export ad-ready packs.',
     },
   },
 ];
@@ -62,47 +62,47 @@ const RISK_META: Record<
   }
 > = {
   financial: {
-    label: { zh: '涉及资金 / 票据', en: 'Money / Billing' },
+    label: { zh: '涉及版权 / IP 授权', en: 'Copyright / IP Rights' },
     failure: {
-      zh: '金额、退改规则或发票抬头一旦出错即引发不可逆损失，自动提交/扣款客诉代价极高',
-      en: 'Wrong totals, cancellation rules, or invoice details create irreversible financial liability',
+      zh: '生成画面或音频若触发未授权字体、品牌 Logo 变形或第三方 IP 版权风险，直接商用极易引发法务与客诉事故',
+      en: 'Unlicensed fonts, warped brand logos, or third-party IP artifacts create severe legal liability if shipped directly',
     },
     guardrail: {
-      zh: '在提交付款或财务审批前设置硬性「确认预览卡」，把最终拍板权留在用户指尖',
-      en: 'Add a mandatory pre-checkout/pre-submission approval card so the user owns the final tap',
+      zh: '在商用导出前设置硬性「授权素材核验与终审预览卡」，确保仅使用已授权品牌资产并由人拍板导出',
+      en: 'Add a mandatory pre-export rights check & preview card so only cleared brand assets leave the workspace',
     },
   },
   external_comms: {
-    label: { zh: '对外发送 / 沟通', en: 'External Send' },
+    label: { zh: '对外发布 / 投放', en: 'Public Release / Ad Spend' },
     failure: {
-      zh: '未经确认直接代发消息，哪怕仅有一处事实偏差或语气生硬，也会损害用户个人职业信誉',
-      en: 'Auto-sending a single wrong detail or robotic reply damages the user’s personal reputation',
+      zh: '未经人工质检直接自动发布到社媒或投放渠道，一处穿帮镜头或事实错误就会拉低品牌口碑与转化',
+      en: 'Auto-publishing unreviewed clips or copy to social/ad channels damages brand credibility on a single artifact',
     },
     guardrail: {
-      zh: '默认进入「只写草稿不代发」安全模式，支持 1 键改两字后再由本人确认发出',
-      en: 'Default to draft-only mode with 1-tap edits before anything leaves the user’s account',
+      zh: '默认输出「可编辑草稿与分镜包」而非直接代发，支持 1 键微调文案或替换镜头后再由人确认发布',
+      en: 'Default to editable drafts and storyboard packs with 1-tap tweaks before anything goes live publicly',
     },
   },
   cross_app: {
-    label: { zh: '跨应用 / 跨端执行', en: 'Cross-App Flow' },
+    label: { zh: '跨工具长任务执行', en: 'Multi-Tool Long Tasks' },
     failure: {
-      zh: '外部 App 弹窗、验证码或登录态过期随时打断长链路脚本，若无接管提示会让用户以为“卡死”',
-      en: 'Third-party popups, CAPTCHAs, or expired sessions break long chains without clear handoff',
+      zh: '多步调用仓库、测试环境或外部工具链时易因超时、依赖冲突或环境变化中断，黑盒等待会直接劝退用户',
+      en: 'Multi-step repo, test, or tool chains stall on timeouts or dependency shifts—opaque waits drive instant drop-off',
     },
     guardrail: {
-      zh: '拆解为可视化分步进度，遇到验证码或异常 1 秒高亮「需你接管这一步」避免黑盒焦虑',
-      en: 'Expose step-by-step status and hand back control within 1 second on CAPTCHA or login walls',
+      zh: '拆解为可视化分步进度与 diff 日志，遇到环境异常 1 秒高亮「需你接管这一步」避免黑盒焦虑',
+      en: 'Expose step-by-step execution logs and diffs, handing back control in 1 second whenever a tool step blocks',
     },
   },
   privacy: {
-    label: { zh: '个人隐私 / 账号授权', en: 'Privacy / Auth' },
+    label: { zh: '素材 / 角色记忆边界', en: 'Asset & Persona Memory' },
     failure: {
-      zh: '首用即要求开放全部聊天记录与账号权限，心理门槛过高导致大量新用户在授权页直接流失',
-      en: 'Demanding full inbox/chat access upfront scares new users away before task #1 finishes',
+      zh: '首用即要求开放整个代码库或全量私有素材，或长对话中角色记忆串线，都会瞬间打破用户信任与沉浸感',
+      en: 'Demanding full repo/asset access upfront—or leaking character memory across turns—breaks trust and immersion',
     },
     guardrail: {
-      zh: '首次任务仅申请最小单源权限（如单个文件夹/近期日程），先跑出可见结果再逐步放权',
-      en: 'Request minimum single-source access on run #1—earn deeper permissions after proving value',
+      zh: '首次任务仅申请最小单目录/单素材权限，并明确标注记忆生效范围，先跑出可见结果再逐步放权',
+      en: 'Request minimum single-folder or single-asset scope on run #1 and clarify memory boundaries before scaling up',
     },
   },
 };
@@ -125,8 +125,8 @@ const STANCE_OPTIONS: {
     label: { zh: '激进全自动口径', en: 'Overpromised Autonomy' },
     shortTag: { zh: '高点击 · 易反噬', en: 'High Click · High Churn' },
     hint: {
-      zh: '「一句话全权接管，彻底告别手动操作」',
-      en: '"Fully hands-free—takes over everything in one prompt"',
+      zh: '「一句话出片，彻底告别拍摄与剪辑」',
+      en: '"One prompt ships final footage—goodbye shoots and edits"',
     },
   },
   {
@@ -134,8 +134,8 @@ const STANCE_OPTIONS: {
     label: { zh: '模糊泛化 AI 口径', en: 'Vague AI Buzzwords' },
     shortTag: { zh: '记忆点弱 · 预期不清', en: 'Weak Hook · Unclear' },
     hint: {
-      zh: '「你的全能智能伙伴，懂你所需、高效赋能」',
-      en: '"Your all-in-one smart AI companion for every task"',
+      zh: '「全能大模型创作伙伴，懂你所需、高效赋能」',
+      en: '"Your all-in-one AI creation partner for every workflow"',
     },
   },
   {
@@ -143,8 +143,8 @@ const STANCE_OPTIONS: {
     label: { zh: '克制边界 + 确认节点', en: 'Restrained + Human Gate' },
     shortTag: { zh: '信任优先 · 高留存', en: 'Trust-First · High Retention' },
     hint: {
-      zh: '「替你跑完繁琐前期工作，停在关键确认前交给你拍板」',
-      en: '"Handles the heavy prep, then pauses before critical actions for your tap"',
+      zh: '「替你跑完生成与初剪，关键镜头与交付留给你拍板」',
+      en: '"Handles generation and rough cuts; you own the final cut & sign-off"',
     },
   },
 ];
@@ -152,7 +152,7 @@ const STANCE_OPTIONS: {
 function shortenTask(raw: string, lang: Lang): string {
   const cleaned = raw.trim().replace(/[。！!.?？]+$/, '');
   if (!cleaned) {
-    return lang === 'zh' ? '跨应用整理并推进手头任务' : 'complete your cross-app workflow';
+    return lang === 'zh' ? '完成本次生成与执行任务' : 'complete your generation or execution task';
   }
   const limit = lang === 'zh' ? 28 : 54;
   return cleaned.length > limit ? `${cleaned.slice(0, limit)}…` : cleaned;
@@ -255,13 +255,13 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
     }
     if (promiseStance === 'vague') {
       return lang === 'zh'
-        ? `「你的全能 Personal Agent，智能理解并高效赋能“${shortTask}”等各类日常需求。」`
-        : `"Your all-in-one Personal Agent—intelligently empowering '${shortTask}' and every daily workflow."`;
+        ? `「你的全能大模型产品，智能理解并高效赋能“${shortTask}”等各类创作与执行需求。」`
+        : `"Your all-in-one LLM product—intelligently empowering '${shortTask}' and every creative or coding workflow."`;
     }
     if (matchedScenario) return t(matchedScenario.restrainedCopy, lang);
     return lang === 'zh'
-      ? `「替你先跑完“${shortTask}”的资料归集、核对与填表，停在最后确认前等你点一下${hasSourceCitations ? '，每条结果可回溯原文' : ''}。」`
-      : `"Handles the prep, checks, and form-filling for '${shortTask}', then pauses right before final submission${hasSourceCitations ? ' with source links attached' : ''}."`;
+      ? `「替你先跑完“${shortTask}”的生成、批量处理与初检，停在导出或发布前等你确认${hasSourceCitations ? '，每步变更可回溯比对' : ''}。」`
+      : `"Handles the generation, batch prep, and checks for '${shortTask}', pausing before export or release${hasSourceCitations ? ' with full diff & source previews' : ''}."`;
   }, [promiseStance, matchedScenario, lang, shortTask, hasSourceCitations]);
 
   const recommendedRestrainedCopy = useMemo(() => {
@@ -271,12 +271,12 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
       sim.detectedRisks.includes('external_comms');
     if (lang === 'zh') {
       return hasHighRisk
-        ? `「替你完成“${shortTask}”的跨端整理与草稿准备，关键提交/对外发送前明确暂停等你 1 键拍板，每项附原始出处。」`
-        : `「把“${shortTask}”里最耗时的跨应用检索与整理压缩到 1 分钟，输出可核对的结构化草稿由你确认采纳。」`;
+        ? `「替你完成“${shortTask}”的素材生成与初剪准备，商用导出/对外投放前明确暂停等你 1 键拍板，每项附可核对预览。」`
+        : `「把“${shortTask}”里最耗时的生成与多工具处理压缩到 1 分钟，输出可核对的成片或代码草稿由你确认采纳。」`;
     }
     return hasHighRisk
-      ? `"Prepares the cross-app legwork and draft for '${shortTask}', pausing cleanly before payment or external send with verifiable sources."`
-      : `"Compresses the tedious gathering for '${shortTask}' into a 1-minute verifiable draft ready for your final approval."`;
+      ? `"Prepares the generation and batch legwork for '${shortTask}', pausing cleanly before commercial export or release with verifiable previews."`
+      : `"Compresses the heavy generation and multi-tool work for '${shortTask}' into a 1-minute verifiable draft ready for your sign-off."`;
   }, [matchedScenario, lang, shortTask, sim.detectedRisks]);
 
   const verdictConfig = {
@@ -325,14 +325,14 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
   const dynamicCanDemo = matchedScenario
     ? t(matchedScenario.canDemo, lang)
     : lang === 'zh'
-      ? `演示环境：预置干净账号与固定权限，一句话触发后台全自动跑完「${shortTask}」并直接完成最终提交。`
-      : `In Demo: Pre-authenticated clean accounts complete '${shortTask}' end-to-end with silent auto-submission.`;
+      ? `演示环境：预置干净素材与固定模板，一句话触发后台全自动跑完「${shortTask}」并直接导出商用成品。`
+      : `In Demo: Clean sample assets and locked templates complete '${shortTask}' end-to-end with one-click export.`;
 
   const dynamicCanPromise = matchedScenario
     ? t(matchedScenario.canPromise, lang)
     : lang === 'zh'
-      ? `对外承诺：自动完成「${shortTask}」的前置检索、跨端整理与草稿填表，在最终确认前暂停交给你 1 键核对与放行。`
-      : `Safe Promise: Automates gathering, cross-app structuring, and form prep for '${shortTask}', pausing before final action for your 1-tap approval.`;
+      ? `对外承诺：自动完成「${shortTask}」的批量生成、初检与版本整理，在最终导出或对外发布前暂停交给你 1 键核对与放行。`
+      : `Safe Promise: Automates batch generation, checks, and draft prep for '${shortTask}', pausing before export or release for your 1-tap approval.`;
 
   const dynamicFailures: string[] = matchedScenario
     ? matchedScenario.failureModes.map((fm) => t(fm, lang))
@@ -359,14 +359,19 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
         <div>
           <p className="font-mono text-xs font-semibold text-[#1449B8]">
             {lang === 'zh'
-              ? 'PERSONAL AGENT 专项推演 · 现场可输入任意任务试玩'
-              : 'PERSONAL AGENT INTERACTIVE LAB · TEST ANY TASK LIVE'}
+              ? '大模型产品专项推演 · 现场可输入任意任务试玩'
+              : 'LLM PRODUCT INTERACTIVE LAB · TEST ANY TASK LIVE'}
           </p>
-          <h3 className="mt-1 text-lg font-extrabold tracking-[-0.02em] text-[#12151C] sm:text-xl">
-            {lang === 'zh'
-              ? 'Personal Agent 承诺边界 × 预期满意度模拟器'
-              : 'Personal Agent Promise-Boundary & Trust Simulator'}
-          </h3>
+          <div className="mt-1 flex flex-wrap items-center gap-2.5">
+            <h3 className="text-lg font-extrabold tracking-[-0.02em] text-[#12151C] sm:text-xl">
+              {lang === 'zh'
+                ? '大模型产品「承诺边界 × 预期满意度」模拟器'
+                : 'LLM Product Promise-Boundary & Trust Simulator'}
+            </h3>
+            <span className="inline-flex items-center rounded-full border border-[#DCE6F5] bg-[#F7FAFF] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#525D70]">
+              {lang === 'zh' ? '示意模型 · 非实测' : 'Illustrative Model · Non-Empirical'}
+            </span>
+          </div>
         </div>
 
         <button
@@ -387,8 +392,8 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
             className="text-xs font-bold text-[#12151C]"
           >
             {lang === 'zh'
-              ? '输入任意 Personal Agent 用户委派任务（或点选下方典型场景）'
-              : 'Type any Personal Agent delegation task (or pick a preset)'}
+              ? '输入任意大模型产品用户下达的生成 / 执行任务（或点选下方典型场景）'
+              : 'Type any LLM product generation or execution task (or pick a preset)'}
           </label>
           <span className="font-mono text-[11px] text-[#7D889B]">
             {isCustomEdited
@@ -409,8 +414,8 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
             onChange={(e) => handleTaskInputChange(e.target.value)}
             placeholder={
               lang === 'zh'
-                ? '例如：帮我把本月打车和酒店发票归集并提交报销 / 盯住明天机票低价直接下单'
-                : 'e.g., Gather my taxi & hotel receipts and submit expense report automatically'
+                ? '例如：用海螺生成 15s 雨夜东京商业素材 / 让 MiniMax Agent 读仓库改 bug 跑测试提 PR'
+                : 'e.g., Generate a 15s rainy Tokyo ad clip in Hailuo / Ask MiniMax Agent to fix a bug & open a PR'
             }
             className="w-full rounded-xl border border-[#DCE6F5] bg-white px-4 py-2.5 text-sm text-[#12151C] placeholder:text-[#7D889B] transition-colors focus:border-[#1449B8] focus:outline-none focus:ring-2 focus:ring-[#1449B8]/20"
           />
@@ -743,6 +748,12 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
               </p>
             </div>
           </div>
+
+          <p className="text-[11px] leading-[1.6] text-[#7D889B]">
+            {lang === 'zh'
+              ? '以上百分比为示意值，仅用于说明判断逻辑，非真实调研或投放结果。'
+              : 'Percentages above are illustrative values demonstrating decision logic, not empirical survey or campaign results.'}
+          </p>
         </div>
       </div>
 
@@ -850,8 +861,8 @@ export function AgentBoundaryProto({ lang }: AgentBoundaryProtoProps) {
           en: 'Move Promise-Boundary Audits into Pre-Launch Reviews Instead of Post-Launch Damage Control',
         }}
         detail={{
-          zh: '面向 AI Personal Agent 每次发版，提前与产研对齐当前稳定度、高风险动作与兜底节点，把「能演示」和「能承诺」拆清，直接保护首用口碑与 7 日持续委派留存。',
-          en: 'For every AI Personal Agent release, aligning real reliability, risk points, and UX gates before shipping keeps claims honest and directly protects Day-7 delegation retention.',
+          zh: '面向海螺 AI / MiniMax Agent 等大模型产品每次发版，提前与产研对齐当前稳定度、高风险动作与兜底节点，把「能演示」和「能承诺」拆清，直接保护首用口碑与 7 日留存。',
+          en: 'For every Hailuo AI or MiniMax Agent release, aligning real reliability, risk points, and UX gates before shipping keeps claims honest and directly protects Day-7 retention.',
         }}
       />
     </div>

@@ -102,7 +102,7 @@ export const CONTENT_BLUEPRINT_NODES: ContentBlueprintNode[] = [
   {
     step: '04',
     label: { zh: '验收结果', en: 'Outcome' },
-    hardwareValue: { zh: '6,000 万+ PV · 首期 4K 销量第一', en: '60M+ PV · #1 4K Launch Sales' },
+    hardwareValue: { zh: '影像联合营销 6,000 万+ PV · 首期 4K 销量第一', en: '60M+ Imaging Campaign PV · #1 4K Launch Sales' },
     aiValue: { zh: '二创数 + 首次试用转化 + Pro 订阅', en: 'Remixes + First-Try + Pro Upgrades' },
   },
 ];
@@ -189,8 +189,8 @@ export const TRANSLATION_CASES: TranslationCase[] = [
       en: 'Side-mounted wide camera + feeding detection; compact 4K body.',
     },
     humanPromise: {
-      zh: '「碗上 0 盲区，一眼看清吃了几口」；「4K 魔方，昼夜出彩」。',
-      en: '"Zero blind spots over the bowl"; "4K Cube, sharp day & night."',
+      zh: '「俯拍碗底 0 死角，一眼看清吃了几口」；「4K 魔方，昼夜出彩」。',
+      en: '"Zero bowl blind spots—see every bite"; "4K Cube, sharp day & night."',
     },
     resultBadge: { zh: '拉开 ¥149 竞品区隔 · A400 京东 +106.69%', en: 'Beat ¥149 Rival · JD +106.69%' },
     resultDetail: {
@@ -220,7 +220,7 @@ export const RESEARCH_DECISIONS: ResearchDecisionRow[] = [
     finding: { zh: '竞品标签已被占满：盯盯拍=互联 / 海康=安防 / 360=AI 辅助。', en: 'Rivals owned Connectivity, Security, and AI Assist slots.' },
     rejected: { zh: '否掉跟风堆砌同质化功能词', en: 'Killed feature-me-too copy' },
     pivotedTo: { zh: '错位抢占「4K 影像旗舰」空位', en: 'Claimed "4K Imaging Flagship" slot' },
-    outcome: { zh: '6,000 万+ PV · 稳住高客单溢价', en: '60M+ PV · flagship pricing power' },
+    outcome: { zh: '影像联合营销 6,000 万+ PV · 稳住高客单溢价', en: '60M+ Imaging Campaign PV · flagship pricing power' },
   },
   {
     id: 'pcworld-claim-fix',
@@ -434,6 +434,7 @@ export const THIRTY_DAY_PLAN: SprintWeekPlan[] = [
     actions: [
       { zh: '亲自实测跑出 10+ 成功与失败样本，拒绝二手转述参数。', en: 'Log 10+ firsthand success & failure cases vs. rivals.' },
       { zh: '拉齐产研、客服与社区吐槽，定稿全团队共用《能力—承诺对照表》。', en: 'Align R&D & support on one shared Capability-vs-Promise matrix.' },
+      { zh: '同步盘点创作者与开发者两类高频任务（海螺成片 / MiniMax Agent / M 系列 API），排定首月二创母题。', en: 'Map creator & developer workflows (Hailuo, MiniMax Agent, M-series API) to prioritize Month-1 remix themes.' },
     ],
     metrics: { zh: '产研口径 100% 一致 · 锁定 3 个最高胜率场景', en: '100% Claim Alignment · 3 Top Launch Scenarios' },
     deliverables: [
@@ -478,7 +479,7 @@ export const THIRTY_DAY_PLAN: SprintWeekPlan[] = [
       { zh: '2 套爆款《场景模板卡》× 6 条变体', en: '2 Validated Scene Template Cards × 6 Clips' },
       { zh: '1 个在线承接微落地页（Vibe Coding）', en: '1 Live Conversion Micro-Site (Vibe-Coded)' },
     ],
-    provenAnchor: { zh: '锚点：MaiX IP 0→1（19.6 万自然声量）+ A810 6,000 万+ PV 结构。', en: 'Anchor: MaiX IP 0→1 (196K buzz) + A810 60M+ engine.' },
+    provenAnchor: { zh: '锚点：MaiX IP 0→1（19.6 万自然声量）+ A810 影像联合营销 6,000 万+ PV 结构。', en: 'Anchor: MaiX IP 0→1 (196K buzz) + A810 60M+ imaging campaign engine.' },
   },
   {
     id: 'week-4',

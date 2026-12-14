@@ -14,7 +14,7 @@ const BUNDLE_CATALOG = [
     id: 'feeder',
     price: 399,
     title: { zh: '米家智能宠物喂食器 2 可视版', en: 'Mijia Smart Pet Feeder 2 Visual' },
-    role: { zh: '核心主品 · 碗上黄金俯拍 0 盲区', en: 'Anchor SKU · Top-down zero-blind-spot cam' },
+    role: { zh: '核心主品 · 俯拍碗底 0 死角', en: 'Anchor SKU · Top-down zero-blind-spot cam' },
   },
   {
     id: 'fountain',
@@ -97,7 +97,7 @@ export function BundleVisualProto({ lang }: BundleVisualProtoProps) {
 
   const tierInsight: Record<typeof bundle.tierKey, { zh: string; en: string }> = {
     single: {
-      zh: '单品选购态：聚焦「碗上俯拍 0 盲区」单一痛点建立信任，适合首次尝鲜用户。',
+      zh: '单品选购态：聚焦「俯拍碗底 0 死角」单一痛点建立信任，适合首次尝鲜用户。',
       en: 'Single-SKU entry: Anchors trust on the zero-blind-spot overhead camera for first-time buyers.',
     },
     duo: {
@@ -153,8 +153,8 @@ export function BundleVisualProto({ lang }: BundleVisualProtoProps) {
             label: { zh: '03 · 突围方案', en: '03 · Resolution' },
             title: { zh: '碗上黄金俯拍 + 水粮矩阵打包', en: 'Top-Down Bowl Cam + Ecosystem Bundle' },
             body: {
-              zh: '直击竞品侧装镜头易遮挡的硬伤，提炼“0° 盲区俯拍碗底”记忆点，并联手饮水机 2 推出水粮套装。',
-              en: 'Contrasted rival side-camera occlusion against top-down visibility and bundled with Fountain 2 to simplify buying.',
+              zh: '直击竞品侧装镜头易遮挡的硬伤，提炼「俯拍碗底 0 死角」记忆点，并联手饮水机 2 推出水粮套装。',
+              en: 'Contrasted rival side-camera occlusion against zero-blind-spot top-down bowl visibility and bundled with Fountain 2 to simplify buying.',
             },
           },
         ]}
@@ -417,8 +417,8 @@ export function BundleVisualProto({ lang }: BundleVisualProtoProps) {
               <span className="font-bold text-[#12151C]">
                 {cameraMode === 'mijia'
                   ? lang === 'zh'
-                    ? '米家正中碗上主摄 · 正视图食盆中央 0 盲区'
-                    : 'Mijia Centered Lens · 0° Asymmetric Blind Spot'
+                    ? '米家正中碗上主摄 · 俯拍碗底 0 死角'
+                    : 'Mijia Centered Lens · Zero Bowl Blind Spot'
                   : lang === 'zh'
                     ? '常见竞品侧置镜头 · 偏离中轴导致一侧盲区'
                     : 'Rival Side-Offset Lens · Off-Axis Occlusion'}
@@ -576,12 +576,12 @@ export function BundleVisualProto({ lang }: BundleVisualProtoProps) {
       <AgentTransferBar
         lang={lang}
         headline={{
-          zh: '用“一图看懂的结构差异 + 场景化打包”破解 Personal Agent 同质化竞争',
-          en: 'Beat AI Agent Commoditization with One Visual Proof Point + Scenario Packaging',
+          zh: '用“一图看懂的结构差异 + 场景化打包”破解大模型产品同质化竞争',
+          en: 'Beat LLM Product Commoditization with One Visual Proof Point + Scenario Packaging',
         }}
         detail={{
-          zh: '面对市面上同质化的 AI 助手宣传，用可对比的真实任务场景直观击穿竞品痛点，并将多端能力（桌面/手机/长记忆）打包成清晰的订阅组合，缩短用户的付费犹豫期。',
-          en: 'Instead of repeating generic AI buzzwords, anchor differentiation on one visual before/after workflow proof and package cross-device + memory features into an effortless upgrade tier.',
+          zh: '面对市面上同质化的大模型参数宣传，用可对比的真实任务场景（如海螺成片一致性、MiniMax Agent 代码交付）直观击穿竞品痛点，并将多模态与 API 能力打包成清晰的 Token Plan / 订阅组合，缩短用户的付费犹豫期。',
+          en: 'Instead of repeating generic AI buzzwords, anchor differentiation on one visual before/after workflow proof and package multimodal + API capabilities into an effortless Token Plan / subscription tier.',
         }}
       />
     </div>

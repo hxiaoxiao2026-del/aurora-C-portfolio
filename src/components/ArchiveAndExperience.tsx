@@ -61,17 +61,7 @@ export function ArchiveAndExperience({ lang }: ArchiveAndExperienceProps) {
                 {lang === 'zh' ? '05 · 职业履历与岗位匹配' : '05 · CAREER TRACK & CREDENTIALS'}
               </p>
               <h2 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-[#12151C] [text-wrap:balance] sm:text-3xl">
-                {lang === 'zh' ? (
-                  <>
-                    职业履历
-                    <span className="text-[#D4830A]">与岗位匹配度</span>
-                  </>
-                ) : (
-                  <>
-                    Career Track{' '}
-                    <span className="text-[#D4830A]">&amp; Role Fit</span>
-                  </>
-                )}
+                {lang === 'zh' ? '职业履历' : 'Career Track'}
               </h2>
               <p className="mt-2.5 text-sm leading-[1.7] text-[#525D70]">
                 {t(UI_COPY.sections.experienceSub, lang)}
@@ -83,7 +73,7 @@ export function ArchiveAndExperience({ lang }: ArchiveAndExperienceProps) {
               {[
                 { num: '01', metric: lang === 'zh' ? '8 年 GTM' : '8+ Yrs GTM', label: lang === 'zh' ? '5.5y 小米生态 + 2.5y 4A' : '5.5y Xiaomi + 2.5y 4A' },
                 { num: '02', metric: lang === 'zh' ? '17 支成片' : '17 Films', label: lang === 'zh' ? '30+ TVC 独立脚本跟组' : '30+ TVC Script-to-Post' },
-                { num: '03', metric: lang === 'zh' ? 'AI 深度用户' : 'AI Power User', label: lang === 'zh' ? '5 个活原型 + 失败实测' : '5 Live Apps + Audits' },
+                { num: '03', metric: lang === 'zh' ? 'AI 深度用户' : 'AI Power User', label: lang === 'zh' ? '1 AI 场景 + 4 沙盘 + 实测' : '1 AI + 4 Sandboxes + Audits' },
                 { num: '04', metric: lang === 'zh' ? '211 前 10%' : 'Top 10%', label: lang === 'zh' ? 'GPA 3.6 · 英语工作语言' : 'GPA 3.6 · Working EN' },
               ].map((item) => (
                 <div key={item.num} className="bg-white p-3.5">

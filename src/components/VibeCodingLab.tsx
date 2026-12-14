@@ -80,12 +80,12 @@ export function VibeCodingLab({ lang }: VibeCodingLabProps) {
             <h2 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-[#12151C] [text-wrap:balance] sm:text-[32px] sm:leading-[1.18]">
               {lang === 'zh' ? (
                 <>
-                  <span>5 个可点开的 AI 活原型，</span>
+                  <span>5 个可点开的交互原型，</span>
                   <span className="text-[#D4830A]">与 3 组真实失败样本剖析</span>
                 </>
               ) : (
                 <>
-                  <span>5 Live AI Prototypes </span>
+                  <span>5 Live Interactive Prototypes </span>
                   <span className="text-[#D4830A]">&amp; 3 Real Failure Audits</span>
                 </>
               )}

@@ -151,7 +151,7 @@ test('validateContactForm rejects empty or invalid inputs without silent fallbac
     name: '陈经理',
     company: 'AI 产品团队',
     email: 'hr@example.com',
-    message: '欢迎沟通 Personal Agent 产品营销岗位面试时间。',
+    message: '欢迎沟通大模型产品营销岗位面试时间。',
   });
 
   assert.equal(ok.valid, true);
@@ -162,7 +162,7 @@ test('validateContactForm rejects empty or invalid inputs without silent fallbac
       name: '陈经理',
       company: 'AI 产品团队',
       email: 'hr@example.com',
-      message: '欢迎沟通 Personal Agent 产品营销岗位面试时间。',
+      message: '欢迎沟通大模型产品营销岗位面试时间。',
     },
     'zh',
   );

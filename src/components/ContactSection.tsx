@@ -203,8 +203,8 @@ export function ContactSection({ lang, onLangChange }: ContactSectionProps) {
                     <span className="font-mono font-semibold text-[#D4830A] tabular-nums">03.</span>
                     <span>
                       {lang === 'zh'
-                        ? '11 款 S 级首发原稿、6,000 万+ 联宣拆解与 17 支音视频成片复盘'
-                        : 'Original GTM decks, 60M+ campaign teardowns & 17 commercial films'}
+                        ? '11 款 S 级首发原稿、A810 影像联合营销 6,000 万+ PV 拆解与 17 支音视频成片复盘'
+                        : 'Original GTM decks, A810 60M+ imaging campaign teardowns & 17 commercial films'}
                     </span>
                   </li>
                 </ul>
@@ -347,8 +347,8 @@ export function ContactSection({ lang, onLangChange }: ContactSectionProps) {
                           label: lang === 'zh' ? '查阅完整案例与成片' : 'Request Full Decks & Reels',
                           text:
                             lang === 'zh'
-                              ? '你好 Aurora，想进一步查阅 A810 6,000 万联宣复盘、详情页转化原稿及音视频成片作品，方便安排一次沟通吗？'
-                              : 'Hi Aurora, could we review the original A810 campaign deck, PDP conversion data, and commercial film reels?',
+                              ? '你好 Aurora，想进一步查阅 A810 影像联合营销 6,000 万 PV 复盘、详情页转化原稿及音视频成片作品，方便安排一次沟通吗？'
+                              : 'Hi Aurora, could we review the original A810 60M+ imaging campaign deck, PDP conversion data, and commercial film reels?',
                         },
                       ] as const
                     ).map((preset) => (

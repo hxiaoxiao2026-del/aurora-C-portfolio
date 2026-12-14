@@ -423,8 +423,8 @@ export function FloraGestureProto({ lang }: FloraGestureProtoProps) {
           en: 'Combines Daily Power-User Intuition with Solo Delivery of 3-Second Shareable AI Experiences',
         }}
         detail={{
-          zh: '面向 AI Personal Agent 与多模态能力发布，我不是站在岸边写稿的营销人——每天都在真实用 Agent 解决杂活、亲手用 Vibe Coding 搭互动原型，因此能把极客能力快速翻译成大众愿意上手并主动转发的产品故事。',
-          en: 'For AI Personal Agent launches, I market from inside the daily product habit—using Agents for real tasks and shipping interactive Vibe Coding demos solo to bridge raw model power and everyday adoption.',
+          zh: '面向大模型产品与多模态能力发布，我不是站在岸边写稿的营销人——每天都在真实用海螺、MiniMax Agent 等工具解决实际任务、亲手用 Vibe Coding 搭互动原型，因此能把极客能力快速翻译成大众愿意上手并主动转发的产品故事。',
+          en: 'For LLM and multimodal launches, I market from inside the daily product habit—using tools like Hailuo and MiniMax Agent on real workflows and shipping interactive Vibe Coding demos solo to bridge raw model power and everyday adoption.',
         }}
       />
     </div>

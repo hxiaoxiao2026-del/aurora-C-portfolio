@@ -70,7 +70,7 @@ export const UI_COPY = {
       en: '8+ yrs GTM across 11 S-tier launches (5.5y Xiaomi Ecosystem + 2.5y 4A), social matrices & 17 films. Daily AI power user shipping clickable prototypes solo in days.',
     },
     primaryCta: { zh: '60 秒看核心举证', en: 'Explore 60s Proof' },
-    secondaryCta: { zh: '体验 5 个 AI 原型', en: 'Try 5 AI Prototypes' },
+    secondaryCta: { zh: '体验 5 个交互原型', en: 'Try 5 Interactive Demos' },
     archiveCta: { zh: '原站视觉作品库', en: 'Visual Archive' },
     photoCaption: {
       zh: '小米生态链（70迈）市场策划主管 · 独立 AI 营销顾问',
@@ -105,12 +105,12 @@ export const UI_COPY = {
       en: 'Answering Q1 & Q2 upfront: replicable content growth and technical translation backed by verified conversion lift.',
     },
     vibeHeading: {
-      zh: 'Q5 · AI 深度用户实作：5 个活原型 × 失败样本',
-      en: 'Q5 · AI Power-User Proof: 5 Prototypes × Failure Cases',
+      zh: 'Q5 · AI 深度用户实作：5 个交互原型 × 失败样本',
+      en: 'Q5 · AI Power-User Proof: 5 Interactive Prototypes × Failure Cases',
     },
     vibeSub: {
-      zh: '核心判断：AI 产品营销最大的矛盾是「Demo 惊艳 vs 首次使用稳定」——下方可直接体验活原型，并切换查看真实模型崩坏剖析。',
-      en: 'Core thesis: "Stunning Demo vs. Reliable First Run." Switch between 5 live prototypes and 3 honest model failure audits.',
+      zh: '1 个 AI 场景 + 4 个营销决策沙盘。核心判断：大模型产品营销最大的矛盾是「Demo 惊艳 vs 首次使用稳定」——下方可直接体验交互原型，并切换查看真实模型崩坏剖析。',
+      en: '1 AI scenario + 4 marketing decision sandboxes. Core thesis: "Stunning Demo vs. Reliable First Run." Switch between 5 interactive prototypes and 3 real model failure audits.',
     },
     archiveHeading: { zh: '音视频实作与高审美背书', en: 'Video Craft & Visual Taste Proof' },
     archiveSub: {
@@ -124,8 +124,8 @@ export const UI_COPY = {
     },
     contactHeading: { zh: '预约沟通与现场原型演示', en: 'Book a Conversation & Live Demo' },
     contactSub: {
-      zh: '支持北京 / 上海全职，英文可作工作语言；现场可直接演示 5 个活原型与原始复盘。',
-      en: 'Open to Beijing / Shanghai full-time roles (CN/EN). Live prototypes and original decks ready.',
+      zh: '支持上海 / 北京全职，英文可作工作语言；现场可直接演示 5 个交互原型与原始复盘。',
+      en: 'Open to Shanghai / Beijing full-time roles (CN/EN). 5 interactive prototypes and original decks ready.',
     },
   },
 };
@@ -133,23 +133,23 @@ export const UI_COPY = {
 export const HERO_METRICS: MetricProof[] = [
   {
     value: { zh: '6,000万+', en: '60M+ PV' },
-    label: { zh: 'Q1 · A810 影像联宣累计 PV', en: 'Q1 · A810 Campaign PV' },
+    label: { zh: '内容 · A810 影像联合营销 PV', en: 'Content · A810 Campaign PV' },
     context: { zh: '6,000km 实测 · 首期 4K 销量第一', en: '6,000km test · #1 4K launch sales' },
   },
   {
     value: { zh: '+269.85%', en: '+269.85%' },
-    label: { zh: 'Q2 · 卖点翻译京东首月转化', en: 'Q2 · Month-1 JD CVR Lift' },
+    label: { zh: '卖点 · 详情页重构京东首月转化', en: 'Value · Month-1 JD CVR Lift' },
     context: { zh: '天猫 +115.63% · 跳出率 -18.20%', en: 'Tmall +115.63% · Bounce -18.20%' },
   },
   {
     value: { zh: '65%', en: '65% Cohort' },
-    label: { zh: 'Q3 · 调研定焦并回改产品宣称', en: 'Q3 · Research-Driven Pivot' },
+    label: { zh: '调研 · 定焦主卖点并回改宣称', en: 'Research · Survey-Driven Pivot' },
     context: { zh: '否掉「全能 AI」· 4 处断点倒推改版', en: 'Killed hype · 4 fixes sent to R&D' },
   },
   {
-    value: { zh: '5个', en: '5 Apps' },
-    label: { zh: 'Q5 · AI 活原型 × 音视频成片', en: 'Q5 · AI Demos × Video Films' },
-    context: { zh: 'Vibe Coding 日作 · 30+ TVC 脚本跟组', en: 'Solo web demos · 30+ TVC pitches' },
+    value: { zh: '5个', en: '5 Demos' },
+    label: { zh: '原型 · 交互原型 × 音视频成片', en: 'Demos · Prototypes × Video Films' },
+    context: { zh: '1 个 AI 场景 + 4 个沙盘 · 30+ TVC 脚本跟组', en: '1 AI demo + 4 sandboxes · 30+ TVC pitches' },
   },
 ];
 
@@ -220,8 +220,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       en: '70mai A810: Building 4K Flagship Trust via "Demo vs. Promise" Audits',
     },
     oneLiner: {
-      zh: '联宣沉淀 1,000 万+ PV；更关键的是上市后主动复盘 4 处体验预期差，把用户的「验证成本」压到 3 秒。',
-      en: 'Generated 10M+ co-branded PV, then audited 4 real post-launch expectation gaps to cut buyer proof friction down to 3 seconds.',
+      zh: '其中《南疆行》专题阅读 1,000 万+；更关键的是上市后主动复盘 4 处体验预期差，把用户的「验证成本」压到 3 秒。',
+      en: 'Its "Nanjiang Journey" feature drew 10M+ reads, and a post-launch audit of 4 expectation gaps cut buyer proof friction to 3 seconds.',
     },
     image: assetUrl('/assets/opt/a810-lead.webp'),
     imageAlt: {
@@ -242,8 +242,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
     ],
     metrics: [
-      { value: { zh: '6000万+', en: '60M+ PV' }, label: { zh: '《南疆行》联宣累计 PV', en: 'Co-Branded Campaign PV' } },
-      { value: { zh: '65%', en: '65%' }, label: { zh: '老客调研中 A800 升级意向', en: 'A800 Upgrade Intent (Survey)' } },
+      { value: { zh: '6,000万+', en: '60M+ PV' }, label: { zh: 'A810 影像联合营销 PV', en: 'A810 Imaging Campaign PV' } },
+      { value: { zh: '65%', en: '65%' }, label: { zh: '老客调研 A800 升级意向', en: 'A800 Upgrade Intent' } },
       { value: { zh: '6,000 km', en: '6,000 km' }, label: { zh: '跨场景实测与 13 项竞品对比', en: 'Road Test & 13 Comparisons' } },
     ],
     hrBullets: [
@@ -252,8 +252,8 @@ export const CASE_STUDIES: CaseStudy[] = [
         en: 'Used qualitative research (65% of returning buyers upgrading from A800) to anchor differentiation on Sony IMX678 + STARVIS 2 night imaging.',
       },
       {
-        zh: '策划中关村在线《南疆行》与索尼 4K 大师背书联合宣发，项目沉淀阅读量超 1,000 万 PV。',
-        en: 'Led ZOL "Nanjiang Journey" campaign with Sony 4K master endorsement, generating 10M+ PV.',
+        zh: '策划中关村在线《南疆行》专题与索尼 4K 大师背书联合宣发，《南疆行》专题阅读 1,000 万+ PV。',
+        en: 'Led ZOL\'s "Nanjiang Journey" feature with Sony 4K master endorsement; the feature drew 10M+ reads.',
       },
       {
         zh: '上市后主动完成跨模块复盘：定位并优化「实拍原片验证路径长」「前 4K / 后 1080P 预期差」与「价格 SKU 表达清晰度」三大转化卡点。',
@@ -288,8 +288,8 @@ export const CASE_STUDIES: CaseStudy[] = [
         {
           stage: { zh: '02. 真实路测与权威背书', en: '02. Real-World Proof & Authority' },
           detail: {
-            zh: '联合中关村在线打造《南疆行》6,000 公里多路况实测专题 + 索尼 4K 影像背书，产出 13 组实拍对比素材，累计 1,000 万+ PV。',
-            en: 'Partnered with ZOL on a 6,000 km multi-terrain showcase and Sony 4K endorsement, producing 13 head-to-head comparisons (10M+ PV).',
+            zh: '联合中关村在线打造《南疆行》6,000 公里多路况实测专题 + 索尼 4K 影像背书，产出 13 组实拍对比素材，《南疆行》专题阅读 1,000 万+ PV。',
+            en: 'Partnered with ZOL on a 6,000 km multi-terrain showcase and Sony 4K endorsement, producing 13 head-to-head comparisons ("Nanjiang Journey" feature: 10M+ reads).',
           },
         },
         {
@@ -321,12 +321,12 @@ export const CASE_STUDIES: CaseStudy[] = [
         },
       ],
       outcomes: [
-        { zh: '《南疆行》联合影像专题沉淀 1,000 万+ PV，稳固 70mai 在 4K 旗舰价位段的专业影像认知。', en: 'Generated 10M+ PV via the Nanjiang 4K showcase, anchoring 70mai as the night-imaging flagship.' },
+        { zh: '《南疆行》专题阅读 1,000 万+ PV，助推 A810 影像联合营销整体沉淀 6,000 万+ PV，稳固 70mai 在 4K 旗舰价位段的专业影像认知。', en: 'The "Nanjiang Journey" feature drew 10M+ reads within A810\'s 60M+ PV imaging campaign, anchoring 70mai as the 4K night-imaging flagship.' },
         { zh: '该方法论直接落地至迭代旗舰 A810 Pro 详情页改版（用户语言 + 卖点可视化）：上新首月对比 M800，天猫转化率提升 115.63%（2.76% vs 1.28%）、跳出率降 18.20%，京东转化率提升 269.85%（5.03% vs 1.36%）。', en: 'Carried this framework into the A810 Pro PDP overhaul (user language + visual proof): Month-1 vs. M800 lifted Tmall CVR +115.63% (2.76% vs 1.28%), cut bounce -18.20%, and lifted JD CVR +269.85% (5.03% vs 1.36%).' },
       ],
       reflection: {
-        zh: '这与 AI Personal Agent 极其相似：Demo 里最惊艳的能力，往往不是用户第一次上手最稳的体验。好的产品营销不是把话说满，而是把「能稳定兑现的价值」讲透，并用真实转化率与跳失率验证哪种说法有效。',
-        en: 'Just like an AI Personal Agent, the flashiest demo rarely equals the most reliable first-time experience. Strong product marketing clarifies what reliably works and verifies every claim through conversion and bounce data.',
+        zh: '这与大模型产品极其相似：Demo 里最惊艳的能力，往往不是用户第一次上手最稳的体验。好的产品营销不是把话说满，而是把「能稳定兑现的价值」讲透，并用真实转化率与跳失率验证哪种说法有效。',
+        en: 'Just like an LLM product, the flashiest demo rarely equals the most reliable first-time experience. Strong product marketing clarifies what reliably works and verifies every claim through conversion and bounce data.',
       },
       measurementFocus: [
         { zh: '实测已验证结果（A810 Pro 落地页改版首月）：天猫转化率 2.76%（+115.63%）、跳出率 49.16%（-18.20%）、停留缩短 27.97%；京东转化率 5.03%（+269.85%）、停留缩短 12.57%。', en: 'Verified outcome (A810 Pro Month-1): Tmall CVR 2.76% (+115.63%), bounce 49.16% (-18.20%), dwell -27.97%; JD CVR 5.03% (+269.85%), dwell -12.57%.' },
@@ -367,8 +367,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
     ],
     metrics: [
-      { value: { zh: '品类第一', en: '#1 Rank' }, label: { zh: '上市后稳居品类热卖榜前列', en: 'Category Best-Seller Rank' } },
-      { value: { zh: '1.3× 预算', en: '1.3× Budget' }, label: { zh: '撬动双旗舰 SKU 同步交付', en: 'Covered 2 Flagship SKUs' } },
+      { value: { zh: '品类第一', en: '#1 Rank' }, label: { zh: '品类热卖榜第一梯队', en: 'Category Best-Seller' } },
+      { value: { zh: '1.3× 预算', en: '1.3× Budget' }, label: { zh: '双旗舰 SKU 同步交付', en: '2 Flagship SKUs Shipped' } },
       { value: { zh: '提前 1 个月', en: '1 Mo Early' }, label: { zh: '压缩排期按质完成众筹首发', en: 'Pulled-Forward Crowdfunding' } },
     ],
     hrBullets: [
@@ -453,7 +453,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     timeframe: { zh: '2024 · 米家智能宠物双品', en: '2024 · Mijia Smart Pet Duo' },
     company: { zh: '七十迈 × 米家生态链', en: '70mai × Mijia Ecosystem' },
     title: {
-      zh: '米家智能宠物双品：红海 4 维定价算账与「俯拍 0 盲区」差异化突围',
+      zh: '米家智能宠物双品：红海 4 维定价算账与「俯拍 0 死角」差异化突围',
       en: 'Mijia Smart Pet Duo: 4-Factor Margin Math & Zero-Blind-Spot Differentiation',
     },
     oneLiner: {
@@ -479,8 +479,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
     ],
     metrics: [
-      { value: { zh: '4 维度', en: '4 Factors' }, label: { zh: 'BOM / 平台扣点 / 竞品 / 生态毛利模型', en: 'BOM, Platform Fee, Rival & Margin Model' } },
-      { value: { zh: '0° 盲区', en: '0° Blind Spot' }, label: { zh: '「黄金眼俯拍碗口」直击竞品遮挡痛点', en: 'Top-Down Bowl Cam vs. Side-Mount Rivals' } },
+      { value: { zh: '4 维度', en: '4 Factors' }, label: { zh: '4 维成本与毛利模型', en: '4-Factor Margin Model' } },
+      { value: { zh: '俯拍 0 死角', en: 'Zero Blind Spots' }, label: { zh: '黄金眼俯拍，破解侧装遮挡', en: 'Top-Down Bowl Cam' } },
       { value: { zh: '3 个月', en: '3 Months' }, label: { zh: '跨春节供应链停摆极限冲刺上市', en: 'Shipped Across Spring Festival Freeze' } },
     ],
     hrBullets: [
@@ -489,7 +489,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         en: 'Fountain 2: Built a 4-factor pricing calculator (BOM × platform fee × ¥149 rival anchor × net margin), recreated live in the interactive lab below.',
       },
       {
-        zh: '喂食器 2 可视版：捕捉竞品「侧装镜头易被食盆/宠头遮挡」痛点，提炼「黄金眼俯拍碗口 0 盲区」单一记忆点，推动喂食+饮水套餐联购。',
+        zh: '喂食器 2 可视版：捕捉竞品「侧装镜头易被食盆/宠头遮挡」痛点，提炼「黄金眼俯拍碗底 0 死角」单一记忆点，推动喂食+饮水套餐联购。',
         en: 'Feeder 2 Visual: Spotted side-mounted camera occlusion on rival feeders and coined the "Golden-Eye top-down zero-blind-spot" narrative to drive dual-product bundles.',
       },
       {
@@ -525,7 +525,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         {
           stage: { zh: '02. 竞品盲区拆解与「黄金眼」命名', en: '02. Rival Blind-Spot Audit & Naming' },
           detail: {
-            zh: '实测主流侧拍竞品画面，提炼俯拍碗口 0 盲区的直观对比画面，作为首图与视频前 3 秒钩子。',
+            zh: '实测主流侧拍竞品画面，提炼俯拍碗底 0 死角的直观对比画面，作为首图与视频前 3 秒钩子。',
             en: 'Compared rival side-view footage head-to-head to make the top-down bowl view the unmistakable 3-second hook.',
           },
         },
@@ -542,8 +542,8 @@ export const CASE_STUDIES: CaseStudy[] = [
         { zh: '「俯拍看碗」成为清晰差异化记忆点，有效拉开与同价位竞品的视觉与功能区隔。', en: 'Top-down bowl visibility established an immediately memorable edge against look-alike competitors.' },
       ],
       reflection: {
-        zh: '好的产品营销必须懂账本。无论是硬件众筹定价还是 AI Personal Agent 订阅定价，都要把“用户觉得值”和“商业算得过账”放在同一张表里推演。',
-        en: 'Great product marketing understands unit economics—whether pricing smart hardware or an AI Personal Agent subscription, user perceived value and margin math must live in the same model.',
+        zh: '好的产品营销必须懂账本。无论是硬件众筹定价还是 Token Plan / 订阅分层，都要把“用户觉得值”和“商业算得过账”放在同一张表里推演。',
+        en: 'Great product marketing understands unit economics—whether pricing smart hardware or Token Plan & subscription tiers, user perceived value and margin math must live in the same model.',
       },
       measurementFocus: [
         { zh: '商业健康度：跟踪不同众筹价档下的转化弹性、单台净毛利与退货率。', en: 'Unit economics: Track price elasticity, net margin per unit, and return rates across launch tiers.' },
@@ -556,104 +556,104 @@ export const CASE_STUDIES: CaseStudy[] = [
 export const AGENT_SCENARIOS: AgentScenario[] = [
   {
     id: 'weekly-brief',
-    label: { zh: '跨应用整理周报与待办', en: 'Cross-App Weekly Digest' },
+    label: { zh: '一句话生成 15s 商业素材', en: 'Generate a 15s Commercial Clip' },
     userNeed: {
-      zh: '周一早上自动汇总上周微信/邮件/日程中的关键结论，生成可发给老板的周报草稿与本周待办。',
-      en: 'Summarize last week’s chats, emails, and calendar notes every Monday into a manager-ready brief and action list.',
+      zh: '用一句话把一个画面交给海螺：雨夜东京街头，霓虹倒影，慢镜头推近，15 秒成片。',
+      en: 'Hand one scene to Hailuo AI in a single prompt: rainy Tokyo street at night, neon reflections, slow dolly-in, 15-second commercial clip.',
     },
     canDemo: {
-      zh: '演示环境：预置干净聊天记录与固定模板，30 秒一键生成结构化周报并自动发送至群聊。',
-      en: 'In Demo: Clean sample threads + fixed template → 30-second one-click report auto-sent to team chat.',
+      zh: '演示环境：预置精调提示词与固定参考图，30 秒一键输出 15 秒商业成片并直接导出投放。',
+      en: 'In Demo: Curated prompt + locked reference frame → 30-second one-click 15s ad clip exported directly.',
     },
     canPromise: {
-      zh: '对外承诺：汇总你授权的文档/邮件与日程，生成带原文溯源链接的周报草稿，由你确认后一键发送。',
-      en: 'Safe Promise: Synthesizes authorized emails, docs, and calendar events into a source-linked draft ready for your one-tap approval.',
+      zh: '对外承诺：用一句话快速跑出 3 条氛围分镜与动态样片，支持首尾帧锁定与风格微调，由你确认后导出商用。',
+      en: 'Safe Promise: Turns one sentence into 3 cinematic motion plates with start/end frame control, ready for your review before commercial export.',
     },
     failureModes: [
-      { zh: '多群上下文混杂导致把“未定方案”误写为“已拍板结论”', en: 'Mixing tentative chat ideas with finalized decisions' },
-      { zh: '未经人工确认自动群发，一旦出现数据错位即彻底摧毁用户信任', en: 'Auto-sending without review destroys trust on a single hallucinated number' },
-      { zh: '隐私授权范围模糊，用户不敢在首次使用时接入全部工作消息', en: 'Unclear permission scope blocks first-time onboarding' },
+      { zh: '长镜头多动作叠加导致人物五官漂移、物理水花穿帮或背景文字融化', en: 'Stacked actions in long clips trigger face drift, physics glitches, or warped background text' },
+      { zh: '直接宣称“1 句替代拍摄剪辑”，新用户首跑抽卡 3 次未中即判定“不能商用”流失', en: 'Claiming "replaces film shoots" drives immediate churn when first-time users burn 3 retries' },
+      { zh: '未提示品牌 Logo 与字体需静帧合成，导致投放素材出现版权或品牌规范事故', en: 'Failing to flag static logo compositing causes brand-guideline or IP artifacts' },
     ],
     overpromisedCopy: {
-      zh: '「全自动 AI 秘书，替你接管所有工作沟通，再也不用写周报。」（高风险：夸大自治度，首次出错即流失）',
-      en: '"Fully autonomous AI secretary—takes over all work comms so you never write reports again." (High churn risk on first error)',
+      zh: '「一句话直出 15 秒大片，彻底告别拍摄团队与后期剪辑。」（高风险：拉高首跑预期，抽卡翻车即流失）',
+      en: '"One sentence ships a 15-second commercial—goodbye shoots and post-production." (High churn risk on first retry)',
     },
     restrainedCopy: {
-      zh: '「周一花 1 分钟审稿，不再花 1 小时翻记录——每条结论都附原始来源，确认后才发。」',
-      en: '"Review in 1 minute instead of digging through threads for an hour—every bullet links to its source, sent only when you approve."',
+      zh: '「把脑子里的画面 30 秒跑成可剪动态样片——氛围镜头交给海螺，品牌字幕与终剪留给你拍板。」',
+      en: '"Turn the scene in your head into editable motion plates in 30 seconds—Hailuo runs the mood shots; you lock the logo & final cut."',
     },
     firstTaskChecklist: [
-      { zh: '新用户首次仅需连接 1 个数据源（如本周日程或单个文件夹）即可跑出第一份可见结果', en: 'Require only 1 data source on first run to produce immediate proof' },
-      { zh: '输出卡片默认高亮「来源引用」与「一键修改」，把控制感还给用户', en: 'Highlight source citations and 1-tap edits to preserve user control' },
-      { zh: '把“草稿采纳率”而非“生成字数”作为首周留存核心观测指标', en: 'Track draft adoption rate—not word count—as the core activation metric' },
+      { zh: '首屏提供 3 套「一键换主语」高频镜头模板卡，确保新用户首跑 30 秒必出可转发画面', en: 'Ship 3 one-click fill-in-the-subject template cards so run #1 always lands a shareable clip' },
+      { zh: '主动附 1 条「单镜单动作 + Logo 静帧合成」避坑提示，把抽卡焦虑变成可控工作流', en: 'Surface a clear "1 action per clip + static logo layer" tip to turn trial-and-error into craft' },
+      { zh: '把“首次导出 / 二创复用率”而非单纯“生成次数”作为首周留存核心观测指标', en: 'Track first export and template remix rate—not raw generation clicks—as activation KPIs' },
     ],
   },
   {
     id: 'travel-compare',
-    label: { zh: '跨平台比价与行程规划', en: 'Flight & Hotel Triage' },
+    label: { zh: '读仓库、改 bug、跑测试并提 PR', en: 'Read Repo, Fix Bug, Test & Open PR' },
     userNeed: {
-      zh: '告诉 Agent“下周三去北京出差两天、靠近国贸、预算 2500”，帮我挑出最省心的机酒组合。',
-      en: 'Ask the Agent for a 2-day Beijing trip near Guomao under ¥2,500 and get the cleanest flight + hotel shortlist.',
+      zh: '让 MiniMax Agent 读取前端仓库，定位登录态失效的 bug、补齐单测、本地跑通构建并整理好 PR 说明。',
+      en: 'Ask MiniMax Agent to read the repo, isolate an auth-state bug, add unit tests, verify the build, and prepare a clean PR.',
     },
     canDemo: {
-      zh: '演示环境：在电脑与手机间自动打开多个订票 App，完成筛选、填表并直接替用户完成支付锁单。',
-      en: 'In Demo: Opens multiple booking apps across desktop and phone, fills forms, and completes payment automatically.',
+      zh: '演示环境：在干净沙盒仓库里全自动定位、修改代码、通过测试并直接合并主干分支。',
+      en: 'In Demo: Automatically diagnoses, patches, passes tests, and merges straight to main inside a clean sandbox.',
     },
     canPromise: {
-      zh: '对外承诺：按你的时间、地段与报销标准筛选出 3 套可比方案并自动填好乘机人信息，停在支付确认页交给你拍板。',
-      en: 'Safe Promise: Filters 3 transparent options matching your schedule and budget, pre-fills passenger details, and pauses at checkout for your final tap.',
+      zh: '对外承诺：读懂上下文定位根因、输出最小改动 diff 与测试日志，停在提交 PR 前由你 Review 一键合入。',
+      en: 'Safe Promise: Traces root cause across the repo, outputs a minimal diff plus test logs, and pauses at the PR for your review.',
     },
     failureModes: [
-      { zh: 'OTA 动态票价与退改规则实时变化，自动扣款易引发高客单价客诉', en: 'Live fare/cancellation shifts make blind auto-checkout high liability' },
-      { zh: 'App 弹窗/登录态失效导致跨端脚本中断，用户看到“卡死”却不知进度', en: 'App popups or expired logins stall UI automation without clear fallback' },
-      { zh: '隐性偏好未显式确认（如红眼航班、发票类型），结果“符合预算但不合心意”', en: 'Unstated preferences (red-eye flights, invoice rules) lead to unusable picks' },
+      { zh: '长任务跨越 10+ 文件时易误改无关模块或破坏既有接口契约', en: 'Multi-file long runs risk touching unrelated modules or breaking existing contracts' },
+      { zh: '外部依赖版本或本地环境变量缺失导致测试卡死，无分步日志让开发者失去掌控感', en: 'Missing env vars or dependency conflicts stall execution; opaque logs erode developer trust' },
+      { zh: '未限制写入权限直接 push 主分支，一次回归故障即让团队禁用工具', en: 'Pushing directly without a PR review gate turns one regression into a team-wide ban' },
     ],
     overpromisedCopy: {
-      zh: '「一句话全自动订好机票酒店，彻底告别打开任何旅游 App。」（高风险：涉及资金与不可逆退改）',
-      en: '"Book flights and hotels completely hands-free in one sentence—never open a travel app again." (Financial liability risk)',
+      zh: '「全自动 AI 程序员，丢给它需求直接上线，再也不用写代码与 Review。」（高风险：代码回归与生产事故）',
+      en: '"Fully autonomous AI engineer—hand it a ticket and ship straight to prod with zero review." (High regression risk)',
     },
     restrainedCopy: {
-      zh: '「替你跑完比价、看退改和填表这些脏活，只留 3 套清楚方案在付款前等你点一下。」',
-      en: '"Handles the price checks, fine print, and form filling—delivering 3 clear options paused right before payment."',
+      zh: '「替你跑完读仓库、查根因、写补丁和跑测试的脏活，留一份干净 diff 与测试绿灯等你 1 分钟 Review 合入。」',
+      en: '"Handles repo reading, root-cause tracing, patching, and test runs—delivering a clean diff & green checks for your 1-minute PR review."',
     },
     firstTaskChecklist: [
-      { zh: '结果卡片清晰列出「总价 / 退改条件 / 通勤耗时」三栏对比，一眼可判', en: 'Display a scannable 3-column card: Total Price / Refund Policy / Commute Time' },
-      { zh: '遇到验证码或登录过期时，1 秒切换为清晰的「需你接管这一步」轻量提示', en: 'Gracefully hand back control in 1 second on CAPTCHA or login walls' },
-      { zh: '优先优化“首单方案点击进入下单页比例”，验证比价可信度', en: 'Measure shortlist-to-checkout click-through to validate trust in recommendations' },
+      { zh: '默认展示实时执行步骤、修改文件清单与单测输出，杜绝开发者最反感的黑盒等待', en: 'Stream step-by-step tool calls, touched files, and test output—never hide behind a black box' },
+      { zh: '首次接入支持单分支/只读诊断模式，遇到环境缺失 1 秒提示开发者接管补齐配置', en: 'Default to feature-branch or read-only audit mode with instant handoff on env gaps' },
+      { zh: '以“PR 直接合入率”与“M 系列 API / Token Plan 7 日复购”验证真实开发者价值', en: 'Measure PR merge rate and Day-7 M-series API / Token Plan repeat usage' },
     ],
   },
   {
     id: 'inbox-triage',
-    label: { zh: '高优先级消息筛选与回复草稿', en: 'Priority Inbox & Reply Drafts' },
+    label: { zh: '角色记忆与人格一致性测试', en: 'Roleplay Memory & Persona Consistency' },
     userNeed: {
-      zh: '每天上百封邮件与客户消息，帮我筛出今天必须回的 5 件事，并准备好符合我语气的回复草稿。',
-      en: 'Filter hundreds of daily emails/messages down to the 5 urgent items needing action today, with tone-matched reply drafts.',
+      zh: '在星野 / Talkie 多轮长剧情互动中，让角色准确记住 50 轮前的关键约定，并在冲突对话里保持不 OOC。',
+      en: 'Keep a character in Xingye / Talkie faithful to a promise made 50 turns ago without breaking persona during emotional twists.',
     },
     canDemo: {
-      zh: '演示环境：实时监控收件箱，自动分类并替用户秒回所有常规咨询与日程邀约。',
-      en: 'In Demo: Monitors inbox continuously and auto-replies to every routine inquiry and calendar invite.',
+      zh: '演示环境：精选 5 轮高甜对话截屏，展示角色秒懂潜台词且永远不遗忘任何细节。',
+      en: 'In Demo: Curated 5-turn highlight reel where the character catches every subtext with flawless infinite memory.',
     },
     canPromise: {
-      zh: '对外承诺：每天早晚两次把需要你拍板的高优消息聚合成一页清单，并为每条准备好 1 键可改的回复草稿。',
-      en: 'Safe Promise: Delivers a twice-daily digest of high-stakes messages with editable 1-click reply drafts tailored to your tone.',
+      zh: '对外承诺：支持核心设定锚定与关键记忆卡片手动置顶，长对话里稳住人设语气，随时可回溯或修正偏航回复。',
+      en: 'Safe Promise: Anchors core persona traits with pinnable memory cards—keeping voice consistent across long arcs with 1-tap regeneration.',
     },
     failureModes: [
-      { zh: '把老板或关键客户的委婉催促误判为普通通知，造成漏回事故', en: 'Misclassifying subtle urgent requests from executives or key clients' },
-      { zh: '“AI 味”过重的官腔回复让收件人反感，损害用户个人专业形象', en: 'Robotic AI-sounding replies damage the user’s personal credibility' },
-      { zh: '持续推送打扰反而增加焦虑，违背“省心”初衷', en: 'Constant notifications create noise instead of calm delegation' },
+      { zh: '超长对话窗口后角色忘记早期约定或称呼错乱，瞬间打破用户的沉浸感与情感连接', en: 'Forgetting early promises or mixing names in long threads instantly shatters immersion' },
+      { zh: '过度迎合导致回复套路化、“AI 味”变重，角色突然 OOC 劝退核心活跃用户', en: 'Generic sycophantic phrasing or sudden out-of-character replies drive loyal users away' },
+      { zh: '用户不知道哪些对话被写入长期记忆，触发隐私顾虑或记忆污染难以清理', en: 'Opaque memory storage creates privacy anxiety or polluted character states users cannot edit' },
     ],
     overpromisedCopy: {
-      zh: '「24 小时替你秒回所有重要消息，实现真正的零未读。」（高风险：漏判与语气翻车代价极高）',
-      en: '"Auto-replies 24/7 to every important message for effortless Inbox Zero." (High reputational risk)',
+      zh: '「拥有无限完美记忆的灵魂伴侣，永远懂你、绝不遗忘也不出戏。」（高风险：一次失忆即击碎沉浸）',
+      en: '"An AI soulmate with flawless infinite memory that never forgets or breaks character." (One slip shatters immersion)',
     },
     restrainedCopy: {
-      zh: '「把 100 条噪音缩成今天必须回的 5 件事，草稿按你的说话习惯写好，改两个字就能发。」',
-      en: '"Turns 100 noisy messages into the 5 that actually matter today—drafted in your voice, ready to tweak and send."',
+      zh: '「把重要约定写进可编辑的记忆卡片——长剧情稳住人设不串戏，走偏一句也能随时拉回你的故事线。」',
+      en: '"Pin key promises to editable memory cards—staying true to character over long arcs with effortless story steering."',
     },
     firstTaskChecklist: [
-      { zh: '首次体验提供「仅读不发」只读安全模式，消除用户授权顾虑', en: 'Offer a strict "Read-Only Draft Mode" on onboarding to remove permission fear' },
-      { zh: '允许用户一键标记“重要联系人名单”，3 次反馈内即可显著提升筛选准确度', en: 'Let users pin VIP contacts so triage accuracy noticeably improves within 3 uses' },
-      { zh: '观测指标聚焦「草稿未大幅重写直接发送率」与「7 日持续委派留存」', en: 'Measure low-edit send rate and Day-7 recurring delegation retention' },
+      { zh: '首次建角提供可视化「性格锚点 + 关键记忆槽」，让用户一眼明白系统记住了什么', en: 'Expose visible persona anchors and memory slots so users see exactly what the character remembers' },
+      { zh: '回复不合预期时提供 1 键「换个语气 / 修正记忆」，把可控感转化为创作者二创乐趣', en: 'Offer 1-tap tone reroll and memory edit to turn occasional slips into creative co-writing' },
+      { zh: '观测指标聚焦「30 轮以上深聊占比」与「角色卡分享/二创复用率」', en: 'Track 30+ turn deep-session share and character-card remix/share rate' },
     ],
   },
 ];
@@ -721,16 +721,16 @@ export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
     role: { zh: 'AI 产品营销方法论研究 · Vibe Coding 原型实作', en: 'AI Product Marketing Strategy & Hands-On Prototyping' },
     location: { zh: '上海', en: 'Shanghai' },
     keyMetrics: {
-      zh: '5 个可交互 AI 原型在线体验 · 拆解 OpenAI / 火山 FORCE / 云栖 / re:Invent',
-      en: '5 Live Interactive AI Prototypes · Global AI Launch Event Teardowns',
+      zh: '5 个交互原型（1 AI 场景 + 4 沙盘）· 拆解 OpenAI / 火山 FORCE / 云栖 / re:Invent',
+      en: '5 Interactive Prototypes (1 AI + 4 Sandboxes) · Global AI Launch Event Teardowns',
     },
     roleFocus: {
       zh: 'AI 叙事边界定义 · 四段式内容脚本 · 模板化自然增长与多模态实测',
       en: 'AI Promise Boundaries · 4-Beat Content Scripts · Organic Remix Loops',
     },
     summary: {
-      zh: '聚焦大模型产品冷启动，把核心矛盾定义为「Demo 惊艳 vs 首次使用稳定」，独立输出周更脚本与 5 个活原型。',
-      en: 'Focused on LLM cold-start activation ("Demo vs. First Run"), shipping weekly scripts and 5 clickable prototypes.',
+      zh: '聚焦大模型产品冷启动，把核心矛盾定义为「Demo 惊艳 vs 首次使用稳定」，独立输出周更脚本与 5 个交互原型。',
+      en: 'Focused on LLM cold-start activation ("Demo vs. First Run"), shipping weekly scripts and 5 interactive prototypes.',
     },
     highlights: [
       {
@@ -738,8 +738,8 @@ export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
         en: '[4-Beat Scripts & Failure Cases] Tested AI video & agents hands-on to codify real failure boundaries.',
       },
       {
-        zh: '【事件拆解与活原型】拆解 OpenAI / 火山 FORCE / 云栖 / re:Invent，并用 Vibe Coding 独立交付 5 个可点开工具。',
-        en: '[Event Teardowns & Live Tools] Deconstructed major AI launches and shipped 5 interactive web tools solo.',
+        zh: '【事件拆解与交互原型】拆解 OpenAI / 火山 FORCE / 云栖 / re:Invent，并用 Vibe Coding 独立交付 5 个可点开工具。',
+        en: '[Event Teardowns & Interactive Tools] Deconstructed major AI launches and shipped 5 interactive web tools solo.',
       },
     ],
     agentFit: {
@@ -754,8 +754,8 @@ export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
     role: { zh: '市场策划主管 · 核心新品 GTM 负责人', en: 'Marketing Planning Lead · Flagship GTM Owner' },
     location: { zh: '上海', en: 'Shanghai' },
     keyMetrics: {
-      zh: '11 款 S 级首发 · 6,000 万+ 联宣 PV · 详情页转化京东 +269.85% / 天猫 +115.63%',
-      en: '11 S-Tier Launches · 60M+ Campaign PV · PDP CVR +269.85% JD / +115.63% Tmall',
+      zh: '11 款 S 级首发 · A810 影像联合营销 6,000 万+ PV · 详情页转化京东 +269.85% / 天猫 +115.63%',
+      en: '11 S-Tier Launches · A810 60M+ Imaging Campaign PV · PDP CVR +269.85% JD / +115.63% Tmall',
     },
     roleFocus: {
       zh: '官方多平台内容矩阵 · 卖点提炼与转化验证 · 用户调研反哺产品 · 国内+海外双线 GTM',
@@ -767,8 +767,8 @@ export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
     },
     highlights: [
       {
-        zh: '【内容与矩阵】统筹抖音/小红书/微博/公众号 BGC；主导 A810 联宣 6,000 万+ PV（4K 首期销量第一）、M800 400 万+ PV 及 MaiX IP 0→1（19.6 万声量）。',
-        en: '[Content & Matrix] Managed 4 official channels; led A810 (60M+ PV, #1 4K sales), M800 (4M+ PV) & MaiX IP 0→1 (196K buzz).',
+        zh: '【内容与矩阵】统筹抖音/小红书/微博/公众号 BGC；主导 A810 影像联合营销 6,000 万+ PV（4K 首期销量第一）、M800 400 万+ PV 及 MaiX IP 0→1（19.6 万声量）。',
+        en: '[Content & Matrix] Managed 4 official channels; led A810 imaging campaign (60M+ PV, #1 4K sales), M800 (4M+ PV) & MaiX IP 0→1 (196K buzz).',
       },
       {
         zh: '【卖点与转化】去参数化改版后，A810 Pro 京东转化 5.03%（+269.85%）、天猫 +115.63%（跳出 -18.20%）；A400 Pro 京东 +106.69%，复盘天猫 -31.25% 推动抖音分渠道改版。',
@@ -784,8 +784,8 @@ export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
       },
     ],
     agentFit: {
-      zh: '官方矩阵 BGC + 6,000 万级内容模板 → 大模型社媒内容增长；详情页去参数化改版 +269.85% → 模型卖点转译与落地页转化；PCWorld 回改产品宣称 → 市场调研直接反哺大模型研发与产品边界。',
-      en: 'Official matrix + 60M+ replicable content → LLM social growth; +269.85% spec-to-benefit rewrite → landing-page activation; PCWorld claim fix → research feeding directly back to product & R&D.',
+      zh: '官方矩阵 BGC + A810 影像联合营销 6,000 万级内容模板 → 大模型社媒内容增长；详情页去参数化改版 +269.85% → 模型卖点转译与落地页转化；PCWorld 回改产品宣称 → 市场调研直接反哺大模型研发与产品边界。',
+      en: 'Official matrix + A810 60M+ imaging campaign engine → LLM social growth; +269.85% spec-to-benefit rewrite → landing-page activation; PCWorld claim fix → research feeding directly back to product & R&D.',
     },
   },
   {
@@ -867,8 +867,8 @@ export const OPERATING_PHASES: OperatingPhase[] = [
       en: 'On 70mai A810, skipped generic AI hype to own verifiable 4K night clarity—and audited front-vs-rear expectation gaps to protect buyer trust.',
     },
     agentPlaybook: {
-      zh: '面向 Personal Agent：把“全自动替你接管一切”收束为具体高频刚需（如“周一 1 分钟审完周报”“停在付款前的 3 套机酒方案”），让用户敢交出第一次任务。',
-      en: 'For Personal Agents: Replace vague "fully autonomous" claims with concrete high-frequency jobs ("1-minute Monday digest review", "3 travel options paused before checkout") so users dare delegate task #1.',
+      zh: '面向大模型产品：把“全自动替你接管一切”收束为具体高频刚需（如海螺「30 秒出可剪动态样片」、MiniMax Agent「停在 PR Review 前的干净 diff」），让用户敢跑通第一次任务。',
+      en: 'For LLM products: Replace vague "fully autonomous" claims with concrete high-frequency jobs (Hailuo 30-second motion plates, MiniMax Agent clean diffs paused before PR merge) so users dare run task #1.',
     },
     deliverables: [
       { zh: '目标人群分层与高频委派场景优先级矩阵', en: 'Audience segmentation & high-frequency delegation matrix' },
@@ -894,13 +894,13 @@ export const OPERATING_PHASES: OperatingPhase[] = [
       en: 'Shipped Xiaomi Doorbell 4 & 4 Pro 1 month early on 1.3× budget with a 5-second tier ladder; rescued BW500 across 4 concurrent projects for domestic + global sync launch.',
     },
     agentPlaybook: {
-      zh: '面向 Personal Agent：为首版发布及关键版本设计「高频痛点 → 真实跨端操作演示 → 失败兜底说明 → Pro 订阅解锁价值」四段式脚本，统一官网、社媒与客服口径。',
-      en: 'For Personal Agents: Structure launch scripts around real pain → cross-device task execution → graceful fallback → clear Pro upgrade value, unified across web, social, and support.',
+      zh: '面向大模型产品：为海螺 / MiniMax Agent / M 系列 API 关键发版设计「高频痛点 → 真实生成或执行实录 → 失败兜底说明 → Token Plan / 订阅分层价值」四段式脚本，统一官网、社媒与开发者社区口径。',
+      en: 'For LLM products: Structure major Hailuo / MiniMax Agent / M-series API launches around real pain → uncut output → graceful fallback → clear Token Plan / subscription tier value across web, social, and developer docs.',
     },
     deliverables: [
       { zh: '首发/大版本整体发布方案与 W1–W8 倒推排期', en: 'End-to-end launch plan & W1–W8 milestone schedule' },
       { zh: '发布会/官网/短视频统一演示脚本与高风险问答 FAQ', en: 'Unified demo scripts & objection-handling FAQ' },
-      { zh: '免费版 vs 订阅付费版场景化价值分层卡与商业测算', en: 'Scenario-driven Free vs. Pro subscription ladder & margin math' },
+      { zh: '免费版 vs Token Plan / 订阅分层场景化价值卡与商业测算', en: 'Scenario-driven Free vs. Token Plan / subscription ladder & margin math' },
     ],
     jdAlignment: {
       zh: '考察点：高压多线并发下的跨团队对齐能力，以及说清付费升级理由的商业化思维。',
@@ -921,12 +921,12 @@ export const OPERATING_PHASES: OperatingPhase[] = [
       en: 'Led 70mai China website rebuild end to end; independently turned Mijia 4-factor margin modeling and BW500 launch risk triage into live interactive web sandboxes above.',
     },
     agentPlaybook: {
-      zh: '面向 Personal Agent：用 Cursor / Claude / Codex 快速产出可交互的功能体验落地页、可分享的 Agent 任务结果卡片原型与对比工具，拿真实链接直接测用户点击与反馈。',
-      en: 'For Personal Agents: Build interactive landing pages, shareable task-result card prototypes, and scenario demos with Cursor/Claude/Codex to test real user reactions immediately.',
+      zh: '面向大模型产品：用 Cursor / Claude / Codex 快速产出可交互的功能体验落地页、可二创的模板结果卡片原型与对比工具，拿真实链接直接测创作者与开发者反馈。',
+      en: 'For LLM products: Build interactive landing pages, remixable template-card prototypes, and scenario demos with Cursor/Claude/Codex to test creator & developer reactions immediately.',
     },
     deliverables: [
       { zh: '可独立上线访问的高审美交互落地页与多模态体验页', en: 'Production-grade interactive landing pages & multimodal demos' },
-      { zh: '可分享的 Personal Agent 任务完成结果卡片原型', en: 'Shareable Personal Agent task-outcome card prototypes' },
+      { zh: '可分享的大模型产品任务结果与二创模板卡片原型', en: 'Shareable LLM task-outcome & remixable template card prototypes' },
       { zh: '用于内部评审与增长实验的轻量化互动小工具', en: 'Lightweight interactive tools for alignment & growth experiments' },
     ],
     jdAlignment: {
@@ -948,13 +948,13 @@ export const OPERATING_PHASES: OperatingPhase[] = [
       en: 'A810 Pro overhaul (user language + visual proof) vs. M800 Month-1: JD CVR +269.85% (5.03% vs 1.36%), Tmall +115.63% (2.76% vs 1.28%), bounce -18.20%; A400 Pro lifted JD +106.69% while isolating a -31.25% Tmall bounce gap to drive channel-specific iterations.',
     },
     agentPlaybook: {
-      zh: '面向 Personal Agent：按流量来源（官网直访 / 社媒种草 / 科技社区）拆分「主张 → 点击 → 落地页转化 → 首次成功完成任务」漏斗，避免一套文案通吃所有触点，并用英语持续追踪海外头部 Agent 打法。',
-      en: 'For Personal Agents: Split claim → click → landing-page CVR → first-task success by acquisition channel (direct, social, tech communities) instead of forcing one message everywhere, while tracking global AI agent launches.',
+      zh: '面向大模型产品：按流量来源（官网直访 / 创作者社媒 / 开发者社区）拆分「主张 → 点击 → 落地页转化 → 首次成功生成/调用」漏斗，避免一套文案通吃所有触点，并用英语持续追踪海内外大模型产品打法。',
+      en: 'For LLM products: Split claim → click → landing-page CVR → first successful generation/API call by acquisition channel (direct, creator social, developer communities) instead of forcing one message everywhere, while tracking global LLM launches.',
     },
     deliverables: [
       { zh: '落地页主张改版前后对照与分渠道转化/跳出归因复盘', en: 'Before/after landing-page CVR & bounce attribution audits' },
       { zh: '分平台/分人群首屏素材重排与首用漏斗迭代清单', en: 'Channel-split hero messaging & first-run funnel backlog' },
-      { zh: '海内外 Personal Agent 上市打法与用户认知双周观察', en: 'Biweekly global vs. domestic Personal Agent GTM teardowns' },
+      { zh: '海内外大模型产品上市打法与用户认知双周观察', en: 'Biweekly global vs. domestic LLM product GTM teardowns' },
     ],
     jdAlignment: {
       zh: '对应岗位要求 4：用落地页转化率、素材点击率与首用成功率验证说法有效性，并持续迭代。',
@@ -1045,8 +1045,8 @@ export const CONVERSION_EXPERIMENTS: ConversionExperiment[] = [
       en: 'Standardized the user-language + visual-proof architecture as the default PDP template and rolled updates back into M800 and Double-11 launch pages.',
     },
     agentTransfer: {
-      zh: '迁移至 AI Personal Agent：官网与投放落地页不堆砌模型参数，而是用真实任务完成前后的可视化对照，缩短用户从「理解能干什么」到「点下首次试用」的犹豫时间。',
-      en: 'For AI Personal Agents: Skip model benchmark walls on landing pages—lead with visual before/after task outcomes to shorten time-to-first-try.',
+      zh: '迁移至海螺 / MiniMax Agent：官网与投放落地页不堆砌模型参数，而是用真实生成成片或任务执行前后的可视化对照，缩短用户从「理解能干什么」到「点下首次试用」的犹豫时间。',
+      en: 'For Hailuo / MiniMax Agent: Skip model benchmark walls on landing pages—lead with visual before/after generation or execution outcomes to shorten time-to-first-try.',
     },
   },
   {
@@ -1130,8 +1130,8 @@ export const CONVERSION_EXPERIMENTS: ConversionExperiment[] = [
       en: 'Kept the high-density visual proof for JD while rebuilding first-screen order for Tmall and Douyin (e.g., M310X-3K 3-step impulse structure + trust-proof modules for cold traffic).',
     },
     agentTransfer: {
-      zh: '迁移至 AI Personal Agent：科技社区冷启动流量看重「能力边界与真实录屏」，大众社媒信息流流量更需要「3 秒看懂替我省掉什么麻烦」——必须分渠道做落地页 A/B 对照而非一稿通发。',
-      en: 'For AI Personal Agents: Tech-community visitors want real screen recordings and reliability limits, while broad social traffic needs a 3-second pain hook—demanding channel-split landing pages.',
+      zh: '迁移至海螺 / MiniMax Agent：开发者社区冷启动流量看重「能力边界与真实录屏」，大众创作者社媒信息流更需要「3 秒看懂替我省掉什么麻烦」——必须分渠道做落地页 A/B 对照而非一稿通发。',
+      en: 'For Hailuo / MiniMax Agent: Developer-community visitors want real screen recordings and reliability limits, while creator social feeds need a 3-second payoff hook—demanding channel-split landing pages.',
     },
   },
 ];
@@ -1278,7 +1278,7 @@ export const ORIGINAL_ARCHIVE_DIRS: ArchiveDirectoryGroup[] = [
     id: 'campaigns-video',
     num: '03',
     title: { zh: '联合宣发、IP 与影视成片原档', en: 'Campaigns, IP & Commercial Reels' },
-    countLabel: { zh: '6,000 万+ 联宣 · MaiX IP · 16+ 条成片', en: '60M+ Reach · MaiX IP · 16+ Films' },
+    countLabel: { zh: '6,000 万+ 影像联合营销 · MaiX IP · 16+ 条成片', en: '60M+ Imaging Campaign · MaiX IP · 16+ Films' },
     summary: {
       zh: '涵盖《南疆行》《云南色彩之旅》影像联合战役、MaiX 品牌 IP 全案，以及顺丰同城/德业/70mai 等 4A 与科技产品视频成片。',
       en: 'Nanjiang & Yunnan co-branded campaigns, MaiX brand IP ecosystem, and commercial TVCs for SF Express, Deye, and 70mai.',

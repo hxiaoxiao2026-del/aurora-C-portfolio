@@ -418,12 +418,12 @@ export function PricingSandboxProto({ lang }: PricingSandboxProtoProps) {
       <AgentTransferBar
         lang={lang}
         headline={{
-          zh: '同一套商业账本模型，直接适用于 Personal Agent 订阅定价与算力成本测算',
-          en: 'The Exact Same Unit-Economics Discipline Applies to Personal Agent Subscriptions',
+          zh: '同一套商业账本模型，直接适用于 Token Plan / 订阅分层与算力成本测算',
+          en: 'The Exact Same Unit-Economics Discipline Applies to Token Plans & Subscription Tiers',
         }}
         detail={{
-          zh: '将 BOM 替换为“单月人均模型推理算力成本”，将平台扣点替换为“应用商店/支付通道分成”，帮助 AI 产品营销在 Free 与 Pro 权益分层间算清转化与毛利平衡。',
-          en: 'Swap BOM for monthly token/inference cost and channel fee for App Store cut—giving AI product marketing a clean decision board for Free vs. Pro tier economics.',
+          zh: '将 BOM 替换为“单月人均模型推理算力成本”，将平台扣点替换为“应用商店/支付通道分成”，帮助大模型产品营销在 Free 与 Token Plan / Pro 权益分层间算清转化与毛利平衡。',
+          en: 'Swap BOM for monthly token/inference cost and channel fee for payment cuts—giving LLM product marketing a clean decision board for Free vs. Token Plan / Pro tier economics.',
         }}
       />
     </div>

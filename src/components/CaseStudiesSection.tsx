@@ -3,7 +3,6 @@ import { ArrowUpRight, ChevronDown, FolderOpen } from 'lucide-react';
 import {
   CASE_STUDIES,
   ORIGINAL_ARCHIVE_DIRS,
-  UI_COPY,
 } from '../data/portfolioData';
 import type { CaseStudy, Lang } from '../types/portfolio';
 import { t } from '../utils/pmmCalculators';
@@ -86,9 +85,6 @@ export function CaseStudiesSection({
                 </>
               )}
             </h2>
-            <p className="mt-2 text-sm leading-[1.7] text-[#525D70] sm:text-[15px]">
-              {t(UI_COPY.sections.casesSub, lang)}
-            </p>
           </div>
           <p className="font-mono text-xs text-[#7D889B] whitespace-nowrap shrink-0 tabular-nums">
             {lang === 'zh' ? '精简卡片 · 深度复盘点开即看' : 'Concise Cards · Deep Audits in Modal'}
