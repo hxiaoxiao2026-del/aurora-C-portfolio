@@ -330,8 +330,8 @@ export const PLATFORM_REWRITES: PlatformRewriteTab[] = [
       en: '3s Hold → Remix Count → Organic Growth',
     },
     provenAnchor: {
-      zh: '实绩：英文工作语言 + 东南亚/欧洲双语传播与海外媒体对接。',
-      en: 'Anchor: Working English + SEA/EU bilingual GTM & PCWorld alignment.',
+      zh: '东南亚/欧洲双语传播',
+      en: 'SEA/EU bilingual communications',
     },
   },
 ];
